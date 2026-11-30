@@ -18,11 +18,12 @@ python3.11 -m venv .venv
 Os dados brutos não estão no Git. Baixe o CGMacros do PhysioNet e extraia os CSVs em `cgmacros/CGMacros/`, com uma pasta por participante e o `bio.csv`. Depois, na raiz do projeto:
 
 ```sh
-.venv/bin/python -m pytest                            # 31 testes (os do app pulam sem models/ e data/entradas/)
+.venv/bin/python -m pytest                            # 34 testes (os do app pulam sem models/ e data/entradas/)
 .venv/bin/python scripts/rodar_neuroevolucao.py       # LOO aninhado da neuroevolução (~3 min em 16 núcleos)
 .venv/bin/python scripts/rodar_selecao_linear.py      # AG de seleção de atributos do modelo linear (~8 s)
 .venv/bin/python -m cgm.treinar_producao              # salva models/modelo_producao.joblib e modelo_alternativo.joblib
 .venv/bin/python scripts/exportar_6_dias.py CGMacros-018
+.venv/bin/python scripts/exportar_6_dias.py CGMacros-001   # exemplo extra do slide 8 (nunca visto: falta fibra de D9)
 .venv/bin/python scripts/rodar_ajustes_fase3.py       # 2 × 3 objetivos, cardápio típico, Mahalanobis (~1,5 min)
 .venv/bin/python scripts/rodar_rigor_ag.py            # sementes, linprog, varredura, cruzamentos (~5 min)
 .venv/bin/python scripts/rodar_coorte.py              # agente nos 44 participantes (~35 s)
