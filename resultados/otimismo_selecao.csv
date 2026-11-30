@@ -1,0 +1,3 @@
+modelo,mae_interno_media,mae_interno_mediana,mae_externo,otimismo_media
+MLP evoluída (neuroevolução),10.2249,10.2503,12.6199,2.3950
+Linear com seleção por AG,9.8400,9.9437,9.5422,-0.2978

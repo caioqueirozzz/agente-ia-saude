@@ -1,0 +1,33 @@
+{
+  "regra": "substitui se MAE externo < 10.05 e a seleção final tiver algum gene",
+  "mae_externo": {
+    "n": 39,
+    "MAE": 9.542199181468426,
+    "RMSE": 14.850768556986987,
+    "erro_mediano": 6.284927482105232,
+    "vies": 0.4791716466398786
+  },
+  "decisao": "substitui o linear com sinais na Fase 3",
+  "substitui": true,
+  "selecao_final_39": [
+    "carboidratos_g"
+  ],
+  "selecao_final_mae_interno": 8.248042151923755,
+  "frequencia_grupos_nas_dobras": {
+    "Carboidratos": 1.0,
+    "Proteínas": 0.538,
+    "Gorduras": 0.0,
+    "Fibras": 0.231,
+    "Fitbit": 0.026,
+    "Histórico glicêmico novo": 0.0
+  },
+  "mascaras_mais_comuns": {
+    "110000": 19,
+    "100000": 10,
+    "100100": 7,
+    "110100": 2,
+    "100010": 1
+  },
+  "tempo_loo_aninhado_s": 7.2,
+  "tempo_total_s": 8.1
+}
