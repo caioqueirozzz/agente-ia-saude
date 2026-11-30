@@ -75,12 +75,12 @@ TORNEIO = 5
 TAXA_MUTACAO = 0.20
 ESCALA_MUTACAO = 0.10
 
-# NSGA-II (Fase 3): objetivos = glicose prevista (saturada), esforço e incerteza da redução
-# (desvio-padrão entre membros do bootstrap). Regra da revisão, aplicada por modo: se a correlação
-# mediana entre incerteza e esforço nos pontos da frente passar de 0,9, a incerteza sai dos objetivos
-# e fica só na saída (faixa de 80%). Quantidades: 0,95 → 2 objetivos. Cardápio: 0,50 → 3 objetivos.
-# (resultados/fase3_correlacao_incerteza.csv e fase3_ajustes_execucao.json)
-N_OBJETIVOS_NSGA = {"quantidades": 2, "cardapio": 3}
+# NSGA-II (Fase 3): objetivos = glicose prevista (saturada) e esforço, nos dois modos. A incerteza da
+# redução (desvio-padrão entre membros do bootstrap) foi o 3º objetivo; saiu porque acompanha o esforço
+# (correlação na frente em resultados/fase3_correlacao_incerteza.csv) e porque uma fronteira 2D é mais
+# fácil de explicar. Continua na saída como faixa de 80% de cada plano. Comparação 2 × 3 objetivos:
+# resultados/fase3_objetivos_2x3.csv.
+N_OBJETIVOS_NSGA = 2
 PISO_GLICOSE = 90.0       # hipótese acadêmica: abaixo disso o custo satura (não premiamos hipoglicemia)
 POPULACAO_NSGA = 60
 GERACOES_NSGA = 100

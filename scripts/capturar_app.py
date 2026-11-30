@@ -44,7 +44,7 @@ def main():
         t_servidor = esperar_servidor(url)
         with sync_playwright() as p:
             nav = p.chromium.launch(channel="chrome", headless=True)
-            pagina = nav.new_page(viewport={"width": 1440, "height": 1500}, device_scale_factor=1)
+            pagina = nav.new_page(viewport={"width": 1440, "height": 1900}, device_scale_factor=1)
             t0 = time.time()
             pagina.goto(url)
             pagina.get_by_text("Totais diários registrados").wait_for(timeout=60_000)

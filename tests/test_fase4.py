@@ -53,8 +53,8 @@ def test_cardapio_respeita_30_por_cento_e_liberar_avisa(modelo_sintetico):
     serie = gerar_serie(n_dias=6, semente=22)
     rec = recomendar(serie, modelo=modelo_sintetico, modo="cardapio", geracoes=40)
     assert rec.status == "plano"
-    for x in rec.desvios.values():
-        assert np.abs(x).max() <= C.DESVIO_MAXIMO + 1e-9
+    for x in rec.desvios.values():                       # limite em relação ao cardápio típico
+        assert np.abs(x - rec.contexto.x_manter).max() <= C.DESVIO_MAXIMO + 1e-9
     livre = recomendar(serie, modelo=modelo_sintetico, modo="cardapio", geracoes=40,
                        preferencias={"liberar_limite_gene": True})
     assert any("extrapolar" in a for a in livre.avisos)
@@ -67,3 +67,23 @@ def test_mensagem_do_piso(modelo_sintetico):
     assert rec.status == "manter" and rec.motivo == MENSAGEM_PISO
     assert MENSAGEM_PISO == "glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida"
     assert rec.previsoes.loc["Manter hábito", "glicose_d9_prevista"] <= C.PISO_GLICOSE
+
+
+def test_cardapio_tipico_e_manter_e_so_trocas_sao_descritas(modelo_sintetico):
+    from cgm.cardapio import montar_cardapio
+    from cgm.dados import selecionar_entrada
+    from cgm.atributos import padrao_pessoal, totais_diarios
+    serie, _ = selecionar_entrada(gerar_serie(n_dias=6, semente=22))
+    padrao, _, confiavel = (t.iloc[0] for t in padrao_pessoal(totais_diarios(serie)))
+    card = montar_cardapio(serie, padrao, confiavel)
+    livres = confiavel.to_numpy()
+    assert card.esforco(card.tipica[None], livres)[0] == 0
+    assert card.repeticoes(card.tipica[None])[0] == 0          # repetir o típico é o hábito
+    assert list(card.descrever(card.tipica)["texto"]) == ["Todas as refeições: como de costume."]
+    um = card.tipica.copy()
+    hi = card.limites()
+    um[1] = (um[1] + 1) % (hi[1] + 1)                           # troca só o almoço de D7
+    texto = list(card.descrever(um)["texto"])
+    assert len(texto) == 2 and texto[0].startswith("D7") and texto[1] == "Demais refeições: como de costume."
+    assert np.isclose(card.esforco(um[None], livres)[0] - 0.5 * np.abs(
+        card.desvios(um[None], livres) - card.desvios(card.tipica[None], livres)).mean(), 1 / card.n_vagas_total)

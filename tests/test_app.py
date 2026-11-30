@@ -36,7 +36,7 @@ def test_demonstracao_completa(modo):
     sliders = [s for s in at.slider if s.key and s.key.startswith("sim_")]
     assert sliders
     antes = at.metric[-3].value
-    sliders[0].set_value(-30).run()
+    sliders[0].set_value(-20 if sliders[0].value != -20 else -10).run()
     assert not at.exception, at.exception
     assert at.metric[-3].value != antes or sliders[0].label.endswith("sem efeito no modelo")
 

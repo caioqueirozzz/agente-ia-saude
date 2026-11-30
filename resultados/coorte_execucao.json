@@ -1,0 +1,51 @@
+{
+  "pessoas": 44,
+  "resumo": {
+    "cardapio": {
+      "status": {
+        "plano": 24,
+        "manter": 20
+      },
+      "reducao_mediana": {
+        "Conservador": 2.42,
+        "Equilibrado": 4.23,
+        "Intenso": 6.162
+      },
+      "esforco_mediano": {
+        "Conservador": 0.1011,
+        "Equilibrado": 0.1793,
+        "Intenso": 0.3069
+      },
+      "largura_pareada_mediana": 4.445598304414864,
+      "largura_marginal_mediana": 35.32500807091946,
+      "tempo_mediano_s": 0.6561072379990947,
+      "tempo_max_s": 0.8213731859996187,
+      "trocas_medianas": {
+        "Conservador": 1.0,
+        "Equilibrado": 2.0,
+        "Intenso": 4.0
+      }
+    },
+    "quantidades": {
+      "status": {
+        "plano": 32,
+        "manter": 12
+      },
+      "reducao_mediana": {
+        "Conservador": 2.282,
+        "Equilibrado": 5.067,
+        "Intenso": 8.91
+      },
+      "esforco_mediano": {
+        "Conservador": 0.0072,
+        "Equilibrado": 0.0162,
+        "Intenso": 0.0498
+      },
+      "largura_pareada_mediana": 5.751172095873763,
+      "largura_marginal_mediana": 34.068245827026225,
+      "tempo_mediano_s": 0.34635510299995076,
+      "tempo_max_s": 0.4397495399989566
+    }
+  },
+  "tempo_total_s": 33.8
+}

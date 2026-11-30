@@ -37,14 +37,16 @@ def grupos_por_dia():
     return {f"D{d}": np.arange(len(C.GENES)) // N_MED == i for i, d in enumerate(C.FUTURO)}
 
 
-def shapley_grupos(modelo, h, x, grupos):
-    """Shapley exato por grupo de genes. Soma = glicose prevista com o plano − glicose prevista mantendo."""
+def shapley_grupos(modelo, h, x, grupos, base=None):
+    """Shapley exato por grupo de genes. Fora da coalizão, os genes ficam em `base` (padrão: zeros =
+    padrão D1–D6; no cardápio, o cardápio típico). Soma = glicose prevista com o plano − com `base`."""
     nomes = list(grupos)
     k = len(nomes)
     coalizoes = np.array(list(itertools.product([False, True], repeat=k)))      # (2^k, k)
     G = np.array([grupos[n] for n in nomes])                                    # (k, 15)
     usa = (coalizoes.astype(int) @ G.astype(int)) > 0                            # (2^k, 15)
-    X = np.where(usa, np.asarray(x, dtype=float).reshape(1, -1), 0.0)
+    b = np.zeros(len(C.GENES)) if base is None else np.asarray(base, dtype=float)
+    X = np.where(usa, np.asarray(x, dtype=float).reshape(1, -1), b.reshape(1, -1))
     v = modelo.prever_delta(h, X)[0]
     v = v - v[0]                                                                 # coalizão vazia = hábito
     pos = {tuple(c): i for i, c in enumerate(coalizoes)}
@@ -125,17 +127,21 @@ def restricoes_quantidades(x, dominio, plaus=None, limite_plaus=np.inf, travar=(
     return pd.DataFrame(linhas, columns=["restricao", "dia", "medida", "valor", "limite", "texto"])
 
 
-def restricoes_cardapio(x, card, cromossomo, desvio_energia, limites_gene, plaus=None, limite_plaus=np.inf):
-    """Restrições ativas de um cardápio. Como as escolhas são discretas, "ativa" = a menos de 1 p.p."""
+def restricoes_cardapio(x, card, cromossomo, desvio_energia, limites_gene, plaus=None, limite_plaus=np.inf,
+                        x_manter=None, e0=None):
+    """Restrições ativas de um cardápio, em relação ao cardápio típico. Como as escolhas são discretas,
+    "ativa" = a menos de 1 p.p. do limite."""
     from .cardapio import NOMES_TIPO, REPETICAO_MAXIMA
-    x3 = np.asarray(x).reshape(N_DIAS, N_MED)
+    x_manter = np.zeros(len(C.GENES)) if x_manter is None else x_manter
+    x3 = (np.asarray(x) - x_manter).reshape(N_DIAS, N_MED)
     linhas = []
-    e0 = np.nan_to_num(card.padrao) @ C.PESOS_ENERGIA
+    e0 = np.nan_to_num(card.padrao) @ C.PESOS_ENERGIA if e0 is None else e0
     energia = card.totais(np.asarray(cromossomo)[None])[0] @ C.PESOS_ENERGIA / e0 - 1
     for d, e in zip(C.FUTURO, energia):
         if abs(e) >= desvio_energia - MARGEM_CARDAPIO:
             linhas.append(_linha("energia", f"D{d}", "", e, np.sign(e) * desvio_energia,
-                                 f"D{d}: energia em {100 * e:+.0f}% do padrão (limite ±{100 * desvio_energia:.0f}%)."))
+                                 f"D{d}: energia em {100 * e:+.0f}% do cardápio típico "
+                                 f"(limite ±{100 * desvio_energia:.0f}%)."))
     for m, lim in limites_gene.items():
         j = C.MEDIDAS.index(m)
         for d in range(N_DIAS):
@@ -143,7 +149,9 @@ def restricoes_cardapio(x, card, cromossomo, desvio_energia, limites_gene, plaus
                 linhas.append(_linha("limite_gene", f"D{C.FUTURO[d]}", m, x3[d, j], np.sign(x3[d, j]) * lim,
                                      f"{nome_medida(m)} em D{C.FUTURO[d]}: {100 * x3[d, j]:+.0f}% "
                                      f"(limite ±{100 * lim:.0f}% por gene)."))
-    ids = card.escolhas(np.asarray(cromossomo)[None])[0].ravel()
+    ids = card.escolhas(np.asarray(cromossomo)[None])[0]
+    troca = card.trocadas(np.asarray(cromossomo)[None])[0].reshape(N_DIAS, -1)[:, :len(card.vagas)]
+    ids = ids[troca]
     uso = pd.Series(ids[ids >= 0]).value_counts()
     for i, vezes in uso[uso >= REPETICAO_MAXIMA].items():
         o = card.opcoes.loc[i]
@@ -159,8 +167,11 @@ def _juntar(itens):
     return itens[0] if len(itens) == 1 else ", ".join(itens[:-1]) + " e " + itens[-1]
 
 
-def frases(x, por_medida, por_dia, restricoes, compensa=None, livre=None):
-    """Frases curtas, por regra. por_medida/por_dia: Shapley (mg/dL; negativo = reduz a glicose prevista)."""
+MUDANCA_MINIMA = 0.05     # mudanças menores que 5% não entram na lista (ficam na tabela de totais)
+
+
+def frases(x, por_medida, por_dia, restricoes, compensa=None, livre=None, referencia="padrão"):
+    """Frases curtas, por regra. x: mudança relativa em relação a "manter" (padrão ou cardápio típico). por_medida/por_dia: Shapley (mg/dL; negativo = reduz a glicose prevista)."""
     x3 = np.asarray(x).reshape(N_DIAS, N_MED)
     compensa = np.zeros((N_DIAS, N_MED), dtype=bool) if compensa is None else compensa
     livre = np.ones(N_MED, dtype=bool) if livre is None else np.asarray(livre)
@@ -187,9 +198,11 @@ def frases(x, por_medida, por_dia, restricoes, compensa=None, livre=None):
     for j, m in enumerate(C.MEDIDAS):
         if not livre[j]:
             continue
-        mud = [(C.FUTURO[d], x3[d, j]) for d in range(N_DIAS) if abs(x3[d, j]) >= 0.01 and not compensa[d, j]]
+        mud = [(C.FUTURO[d], x3[d, j]) for d in range(N_DIAS)
+               if abs(x3[d, j]) >= MUDANCA_MINIMA and not compensa[d, j]]
         if mud:
-            saida.append(f"{nome_medida(m)}: " + ", ".join(f"D{d} {100 * v:+.0f}%" for d, v in mud) + ".")
+            sufixo = "" if referencia == "padrão" else f" em relação ao {referencia}"
+            saida.append(f"{nome_medida(m)}{sufixo}: " + ", ".join(f"D{d} {100 * v:+.0f}%" for d, v in mud) + ".")
         comp = [(C.FUTURO[d], x3[d, j]) for d in range(N_DIAS) if compensa[d, j]]
         if comp:
             saida.append(f"{nome_medida(m)} {_juntar(f'{100 * v:+.0f}% em D{d}' for d, v in comp)}, "

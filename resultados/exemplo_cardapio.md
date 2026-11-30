@@ -1,84 +1,67 @@
 # Exemplo de cardápio — CGMacros-018 (modo cardápio, semente 42)
 
-Pessoa que o modelo nunca viu (só tem 6 dias completos seguidos). Limite de ±30% por medida e por dia, energia a ±10% do padrão, cada refeição no máximo 2 vezes.
+Pessoa que o modelo nunca viu (só tem 6 dias completos seguidos).
 
-## Conservador: redução prevista pelo modelo 2,1 mg/dL (faixa de 80%: 1,0 a 3,2), esforço 5%
+## Cardápio típico (o "manter" do modo cardápio)
 
-- D7 — café da manhã: repetir o café da manhã do D6 (66 g de carboidrato) em vez do padrão (60 g).
-- D7 — almoço: repetir o almoço do D3 (19 g de carboidrato) em vez do padrão (56 g).
-- D7 — lanche: repetir o lanche do D1 (16 g de carboidrato) em vez do padrão (50 g).
-- D7 — jantar: repetir o jantar do D2 (113 g de carboidrato) em vez do padrão (52 g).
-- D8 — café da manhã: repetir o café da manhã do D5 (66 g de carboidrato) em vez do padrão (60 g).
-- D8 — almoço: repetir o almoço do D4 (93 g de carboidrato) em vez do padrão (56 g).
-- D8 — lanche: pular (padrão 50 g de carboidrato).
-- D8 — jantar: repetir o jantar do D6 (45 g de carboidrato) em vez do padrão (52 g).
-- D9 — café da manhã: repetir o café da manhã do D2 (66 g de carboidrato) em vez do padrão (60 g).
-- D9 — almoço: repetir o almoço do D6 (40 g de carboidrato) em vez do padrão (56 g).
-- D9 — lanche: repetir o lanche do D6 (59 g de carboidrato) em vez do padrão (50 g).
-- D9 — jantar: repetir o jantar do D2 (59 g de carboidrato) em vez do padrão (52 g).
+- Café da manhã típico: o do D1 às 09:36 (66 g de carboidrato, 66 g de proteína, 10 g de gordura).
+- Almoço típico: o do D3 às 13:28 (19 g de carboidrato, 32 g de proteína, 15 g de gordura).
+- Lanche típico: o do D1 às 16:38 (16 g de carboidrato, 3 g de proteína, 8 g de gordura).
+- Jantar típico: o do D2 às 17:28 (59 g de carboidrato, 12 g de proteína, 18 g de gordura).
+
+Um dia do cardápio típico tem 160 g de carboidrato, contra 227 g no dia médio de D1–D6. Por isso a glicose de D9 prevista mantendo o cardápio típico é 94,9 mg/dL, contra 103,7 mg/dL mantendo o padrão médio (modo quantidades).
+
+Restrições, todas em relação ao cardápio típico: energia a ±10% por dia, ±30% por medida e por dia, e cada refeição trocada aparece no máximo 2 vezes. Esforço = fração de vagas trocadas + 0,5 × média das mudanças nos totais (desempate).
+
+## Conservador: redução prevista pelo modelo 1,5 mg/dL (faixa de 80%: 0,6 a 2,4), esforço 8%
+
+- D7 — lanche: pular (o lanche típico é o do D1, com 16 g de carboidrato).
+- Demais refeições: como de costume.
+
+Por quê:
+
+- Redução prevista pelo modelo: 1,5 mg/dL na média de D9. Carboidratos responde por 1,5 mg/dL (Shapley por grupo).
+- Carboidratos em relação ao cardápio típico: D7 -10%.
+- Gorduras em relação ao cardápio típico: D7 -16%.
+- Fibras em relação ao cardápio típico: D7 -27%.
+- D7: energia em -10% do cardápio típico (limite ±10%).
+
+## Equilibrado: redução prevista pelo modelo 2,1 mg/dL (faixa de 80%: 1,0 a 3,2), esforço 16%
+
+- D7 — lanche: pular (o lanche típico é o do D1, com 16 g de carboidrato).
+- D8 — lanche: pular (o lanche típico é o do D1, com 16 g de carboidrato).
+- Demais refeições: como de costume.
 
 Por quê:
 
 - Redução prevista pelo modelo: 2,1 mg/dL na média de D9. Carboidratos responde por 2,1 mg/dL (Shapley por grupo).
-- Por dia: D7 -1,2, D8 -0,9, D9 +0,0 mg/dL.
+- Por dia: D7 -1,5, D8 -0,6, D9 +0,0 mg/dL.
 - O modelo dá mais peso a D7 que a D9. Isso reflete inércia de comportamento nos dados (quem come menos em D7 tende a comer menos em D8), não um efeito fisiológico.
-- Carboidratos: D7 -6%, D8 -10%, D9 -1%.
-- Proteínas: D7 -4%, D8 +5%, D9 +5%.
-- Gorduras: D7 -3%, D8 -14%, D9 +9%.
-- Fibras: D8 +12%.
+- Carboidratos em relação ao cardápio típico: D7 -10%, D8 -10%.
+- Gorduras em relação ao cardápio típico: D7 -16%, D8 -16%.
+- Fibras em relação ao cardápio típico: D7 -27%, D8 -27%.
+- D7: energia em -10% do cardápio típico (limite ±10%).
+- D8: energia em -10% do cardápio típico (limite ±10%).
 
-## Equilibrado: redução prevista pelo modelo 3,5 mg/dL (faixa de 80%: 1,4 a 5,5), esforço 5%
+## Intenso: redução prevista pelo modelo 2,5 mg/dL (faixa de 80%: 1,2 a 3,8), esforço 31%
 
-- D7 — café da manhã: repetir o café da manhã do D6 (66 g de carboidrato) em vez do padrão (60 g).
-- D7 — almoço: repetir o almoço do D3 (19 g de carboidrato) em vez do padrão (56 g).
-- D7 — lanche: repetir o lanche do D6 (22 g de carboidrato) em vez do padrão (50 g).
-- D7 — jantar: repetir o jantar do D1 (83 g de carboidrato) em vez do padrão (52 g).
-- D8 — café da manhã: repetir o café da manhã do D3 (73 g de carboidrato) em vez do padrão (60 g).
-- D8 — almoço: repetir o almoço do D6 (40 g de carboidrato) em vez do padrão (56 g).
-- D8 — lanche: repetir o lanche do D4 (57 g de carboidrato) em vez do padrão (50 g).
-- D8 — jantar: repetir o jantar do D2 (57 g de carboidrato) em vez do padrão (52 g).
-- D9 — café da manhã: repetir o café da manhã do D2 (66 g de carboidrato) em vez do padrão (60 g).
-- D9 — almoço: repetir o almoço do D6 (40 g de carboidrato) em vez do padrão (56 g).
-- D9 — lanche: repetir o lanche do D6 (59 g de carboidrato) em vez do padrão (50 g).
-- D9 — jantar: repetir o jantar do D2 (59 g de carboidrato) em vez do padrão (52 g).
+- D7 — almoço: repetir o almoço do D1 (16 g de carboidrato; o almoço típico é o do D3, com 19 g de carboidrato).
+- D7 — lanche: pular (o lanche típico é o do D1, com 16 g de carboidrato).
+- D8 — almoço: repetir o almoço do D1 (16 g de carboidrato; o almoço típico é o do D3, com 19 g de carboidrato).
+- D8 — lanche: pular (o lanche típico é o do D1, com 16 g de carboidrato).
+- Demais refeições: como de costume.
 
 Por quê:
 
-- Redução prevista pelo modelo: 3,5 mg/dL na média de D9. Carboidratos responde por 3,5 mg/dL (Shapley por grupo).
-- Carboidratos: D7 -16%, D9 -1%.
-- Proteínas: D7 +1%, D9 +5%.
-- Gorduras: D7 +1%, D9 +9%.
-- Fibras: D7 -18%, D8 +18%.
-- O almoço do D6 já aparece 2 vezes (máximo 2).
-
-## Intenso: redução prevista pelo modelo 8,1 mg/dL (faixa de 80%: 3,8 a 12,2), esforço 10%
-
-- D7 — café da manhã: repetir o café da manhã do D4 (24 g de carboidrato) em vez do padrão (60 g).
-- D7 — almoço: repetir o almoço do D6 (40 g de carboidrato) em vez do padrão (56 g).
-- D7 — lanche: repetir o lanche do D1 (16 g de carboidrato) em vez do padrão (50 g).
-- D7 — jantar: repetir o jantar do D1 (83 g de carboidrato) em vez do padrão (52 g).
-- D8 — café da manhã: repetir o café da manhã do D3 (73 g de carboidrato) em vez do padrão (60 g).
-- D8 — almoço: repetir o almoço do D1 (16 g de carboidrato) em vez do padrão (56 g).
-- D8 — lanche: repetir o lanche do D6 (59 g de carboidrato) em vez do padrão (50 g).
-- D8 — jantar: repetir o jantar do D2 (22 g de carboidrato) em vez do padrão (52 g).
-- D9 — café da manhã: repetir o café da manhã do D2 (66 g de carboidrato) em vez do padrão (60 g).
-- D9 — almoço: repetir o almoço do D6 (40 g de carboidrato) em vez do padrão (56 g).
-- D9 — lanche: repetir o lanche do D6 (59 g de carboidrato) em vez do padrão (50 g).
-- D9 — jantar: repetir o jantar do D2 (59 g de carboidrato) em vez do padrão (52 g).
-
-Por quê:
-
-- Redução prevista pelo modelo: 8,1 mg/dL na média de D9. Carboidratos responde por 8,1 mg/dL (Shapley por grupo).
-- Por dia: D7 -6,0, D8 -2,2, D9 +0,0 mg/dL.
+- Redução prevista pelo modelo: 2,5 mg/dL na média de D9. Carboidratos responde por 2,5 mg/dL (Shapley por grupo).
+- Por dia: D7 -1,8, D8 -0,7, D9 +0,0 mg/dL.
 - O modelo dá mais peso a D7 que a D9. Isso reflete inércia de comportamento nos dados (quem come menos em D7 tende a comer menos em D8), não um efeito fisiológico.
-- Carboidratos: D7 -28%, D8 -25%, D9 -1%.
-- Proteínas: D7 +3%, D8 +19%, D9 +5%.
-- Gorduras: D7 +13%, D8 -16%, D9 +9%.
-- Fibras: D7 +24%, D8 -6%.
-- D8: energia em -10% do padrão (limite ±10%).
-- O almoço do D6 já aparece 2 vezes (máximo 2).
-- O lanche do D6 já aparece 2 vezes (máximo 2).
+- Carboidratos em relação ao cardápio típico: D7 -12%, D8 -12%.
+- Proteínas em relação ao cardápio típico: D7 +27%, D8 +27%.
+- Gorduras em relação ao cardápio típico: D7 -17%, D8 -17%.
+- Fibras em relação ao cardápio típico: D7 -36%, D8 -36%.
+- O almoço do D1 já aparece 2 vezes (máximo 2).
 
 ## Comparação: limite por gene liberado
 
-Sem o limite de ±30%, o Intenso prevê 13,9 mg/dL (faixa de 80%: 6,5 a 21,0) e chega a -51% de carboidratos num dia. Fora de ±30% o modelo extrapola.
+Sem o limite de ±30%, o Intenso prevê 7,5 mg/dL (faixa de 80%: 3,0 a 11,9) e chega a -36% de carboidratos num dia em relação ao cardápio típico (em fração do padrão). Fora de ±30% o modelo extrapola.

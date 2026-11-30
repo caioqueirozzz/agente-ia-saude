@@ -1,0 +1,6 @@
+# Ferramentas de desenvolvimento: prints do app e execução do notebook.
+-r requirements.txt
+ipykernel==7.4.0
+nbconvert==7.17.2
+nbformat==5.11.1
+playwright==1.55.0

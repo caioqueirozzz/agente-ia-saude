@@ -4,13 +4,13 @@ Dois modos:
 - "quantidades": 15 genes contínuos (5 totais diários × D7–D9) em desvio relativo ao padrão;
 - "cardapio": genes inteiros que escolhem refeições reais da própria pessoa em D1–D6.
 Objetivos (minimizar): glicose média de D9 prevista (saturada em PISO_GLICOSE) e esforço de mudança
-(média dos desvios relativos absolutos). No cardápio entra também a incerteza da redução
-(desvio-padrão, entre os membros do bootstrap, da diferença manter − plano); ver C.N_OBJETIVOS_NSGA.
-A incerteza é sempre calculada e aparece na saída como faixa de 80%. Plausibilidade (Mahalanobis) entra como restrição.
+(no cardápio: fração de vagas trocadas em relação ao cardápio típico). Com n_objetivos=3 entra também
+a incerteza da redução (desvio-padrão, entre os membros do bootstrap, da diferença manter − plano);
+o padrão é 2 (ver C.N_OBJETIVOS_NSGA). A incerteza sempre aparece na saída como faixa de 80%. Plausibilidade (Mahalanobis) entra como restrição.
 
 Nada aqui lê D7–D9 ou o D9 observado: a entrada é recortada para seis dias antes de qualquer cálculo.
 """
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 import pandas as pd
@@ -53,6 +53,8 @@ class Recomendacao:
     shapley: dict = field(default_factory=dict)         # nome → {"medida": Series, "dia": Series}
     restricoes: dict = field(default_factory=dict)      # nome → DataFrame de restrições ativas
     contexto: object = None                             # Contexto usado (para o simulador do app)
+    referencia: pd.DataFrame | None = None              # totais de "manter" (padrão ou cardápio típico)
+    cardapio_tipico: list = field(default_factory=list) # frases: qual é a refeição típica de cada tipo
 
     @property
     def abstencao(self):
@@ -209,6 +211,7 @@ class Contexto:
     membros_manter: np.ndarray
     glicose_manter: float
     n_objetivos: int = 2
+    x_manter: np.ndarray | None = None   # desvios de "manter" (zeros; no cardápio, o cardápio típico)
 
     def avaliar(self, x):
         """x: (n, 15) desvios. Devolve F (n, 3) = [glicose saturada, esforço, incerteza], violação (n,)
@@ -261,21 +264,42 @@ def limites_cardapio(preferencias):
     return limites
 
 
+def contexto_cardapio(ctx, card):
+    """Contexto do modo cardápio: "manter" passa a ser o cardápio típico (não o padrão médio).
+    A glicose de referência, os membros do bootstrap de referência e o limite de plausibilidade
+    são recalculados para esse cardápio, que sempre é aceito."""
+    x0 = card.desvios(card.tipica[None], ctx.confiavel.to_numpy())
+    principal, membros = ctx.modelo.prever_membros(ctx.h, x0)
+    limite = ctx.limite_plaus
+    if ctx.plaus is not None:
+        limite = max(limite, float(ctx.plaus.distancia(x0).max()) + 1e-9)
+    return replace(ctx, x_manter=x0[0], glicose_manter=float(ctx.base + principal[0]),
+                   membros_manter=membros[:, 0], limite_plaus=limite)
+
+
+def energia_tipica(card):
+    """Energia (kcal de macros) de um dia do cardápio típico."""
+    return float(card.totais(card.tipica[None])[0, 0] @ C.PESOS_ENERGIA)
+
+
 def avaliador_cardapio(ctx, card, preferencias):
-    """Avaliação de cardápios: objetivos do contexto + violação de energia, repetição, limite por gene
-    e plausibilidade (esta já vem de ctx.avaliar)."""
+    """Avaliação de cardápios (ctx vindo de contexto_cardapio). Objetivos: glicose prevista, esforço
+    do cardápio (vagas trocadas) e incerteza. Restrições, todas em relação ao cardápio típico:
+    energia diária, repetição das refeições trocadas, limite por gene e plausibilidade."""
     livres = ctx.confiavel.to_numpy()
-    e0 = np.nan_to_num(ctx.padrao.to_numpy()) @ C.PESOS_ENERGIA
+    x0 = ctx.x_manter.reshape(N_DIAS, N_MED)
+    e0 = energia_tipica(card)
     de = preferencias.get("desvio_energia", C.DESVIO_ENERGIA)
     idx_lim = [(C.MEDIDAS.index(m), v) for m, v in limites_cardapio(preferencias).items()]
 
     def avaliar(pop):
         x = card.desvios(pop, livres)
         F, viol, _ = ctx.avaliar(x)
+        F[:, 1] = card.esforco(pop, livres)
         energia = card.totais(pop) @ C.PESOS_ENERGIA
         viol = viol + np.clip(np.abs(energia / e0 - 1) - de, 0, None).sum(axis=1)
         viol = viol + card.repeticoes(pop)
-        x3 = x.reshape(len(x), N_DIAS, N_MED)
+        x3 = x.reshape(len(x), N_DIAS, N_MED) - x0
         for j, v in idx_lim:
             viol = viol + np.clip(np.abs(x3[:, :, j]) - v, 0, None).sum(axis=1)
         return F[:, :ctx.n_objetivos], viol
@@ -286,7 +310,9 @@ def nsga_cardapio(ctx, card, preferencias, semente, populacao, geracoes, cruzame
     avaliar = avaliador_cardapio(ctx, card, preferencias)
     rng = np.random.default_rng(semente)
     gerar = gerador_filhos(card, cruzamento=cruzamento)
-    res = nsga2.evoluir(avaliar, card.sortear(populacao, rng), gerar, geracoes, rng, ao_gerar=ao_gerar)
+    inicial = card.sortear(populacao, rng)
+    inicial[0] = card.tipica                  # o cardápio típico entra na população inicial
+    res = nsga2.evoluir(avaliar, inicial, gerar, geracoes, rng, ao_gerar=ao_gerar)
     return res, card.desvios(res.populacao, ctx.confiavel.to_numpy())
 
 
@@ -362,7 +388,8 @@ def preparar_contexto(serie_6_dias, bio=None, preferencias=None, modelo=None, mo
     plaus = getattr(modelo, "plausibilidade_", None) if usar_plausibilidade else None
     ctx = Contexto(modelo, h, base, padrao, confiavel, dominio, plaus,
                    plaus.limite_pessoal() if plaus is not None else np.inf,
-                   membros0[:, 0], base + principal0[0], n_objetivos or C.N_OBJETIVOS_NSGA[modo])
+                   membros0[:, 0], base + principal0[0], n_objetivos or C.N_OBJETIVOS_NSGA,
+                   np.zeros(len(C.GENES)))
     return ctx, serie, comum
 
 
@@ -383,20 +410,25 @@ def recomendar(serie_6_dias: pd.DataFrame, bio: dict | None = None, preferencias
         return prep
     ctx, serie, comum = prep
     h, padrao, confiavel, dominio, avisos = ctx.h, ctx.padrao, ctx.confiavel, ctx.dominio, comum["avisos"]
-    base = ctx.base
+    card = None
+    if modo == "cardapio":
+        card = montar_cardapio(serie, padrao, confiavel)
+        if card is None:
+            return _abster("sem refeições completas em D1–D6 para montar um cardápio.", **comum)
+        ctx = contexto_cardapio(ctx, card)
+        comum["cardapio_tipico"] = card.descrever_tipico()
+    comum["referencia"] = (_tabela_plano(padrao, ctx.x_manter) if card is None else
+                           pd.DataFrame(card.totais(card.tipica[None])[0], index=[f"D{d}" for d in C.FUTURO],
+                                        columns=C.MEDIDAS))
 
     if ctx.glicose_manter <= C.PISO_GLICOSE:
         return Recomendacao(status="manter", motivo=MENSAGEM_PISO, previsoes=avaliar_cenarios(ctx, {})[0],
                             contexto=ctx, **comum)
 
-    card = None
     if modo == "quantidades":
         res, X = nsga_quantidades(ctx, semente, populacao, geracoes,
                                   cruzamento or C.CRUZAMENTO_QUANTIDADES, ao_gerar)
     else:
-        card = montar_cardapio(serie, padrao, confiavel)
-        if card is None:
-            return _abster("sem refeições completas em D1–D6 para montar um cardápio.", **comum)
         res, X = nsga_cardapio(ctx, card, preferencias, semente, populacao, geracoes,
                                cruzamento or "dia", ao_gerar)
         if preferencias.get("liberar_limite_gene"):
@@ -429,6 +461,8 @@ def recomendar(serie_6_dias: pd.DataFrame, bio: dict | None = None, preferencias
         return _abster("nenhum plano viável (restrições de energia, repetição, limite por gene ou plausibilidade).",
                        historico=res.historico, parada=parada, contexto=ctx, **comum)
     F_frente = ctx.avaliar(X[frente])[0]          # objetivos já com o polimento aplicado
+    if card is not None:
+        F_frente[:, 1] = card.esforco(res.populacao[frente], confiavel.to_numpy())
     fronteira = pd.DataFrame({"glicose_d9_prevista": glic_frente, "reducao_prevista": ctx.glicose_manter - glic_frente,
                               "esforco": F_frente[:, 1], "incerteza": F_frente[:, 2], "plano": ""})
     escolhidos = escolher_planos(F_frente, glic_frente, ctx.glicose_manter)
@@ -436,7 +470,7 @@ def recomendar(serie_6_dias: pd.DataFrame, bio: dict | None = None, preferencias
         return Recomendacao(status="manter", motivo="nenhum plano da frente reduz a glicose prevista.",
                             fronteira=fronteira, historico=res.historico, parada=parada, contexto=ctx, **comum)
 
-    cenarios, planos, cardapios, explicacoes, shapley, restricoes = {}, {}, {}, {}, {}, {}
+    cenarios, planos, cardapios, explicacoes, shapley, restricoes, esforcos = {}, {}, {}, {}, {}, {}, {}
     livre = dominio["livre"] if dominio else confiavel.to_numpy()
     travar = set(preferencias.get("travar", []))
     for nome, i in escolhidos.items():
@@ -452,14 +486,19 @@ def recomendar(serie_6_dias: pd.DataFrame, bio: dict | None = None, preferencias
                                         columns=C.MEDIDAS)
             cardapios[nome] = card.descrever(crom)
             restricoes[nome] = E.restricoes_cardapio(x, card, crom, preferencias.get("desvio_energia", C.DESVIO_ENERGIA),
-                                                     limites_cardapio(preferencias), ctx.plaus, ctx.limite_plaus)
+                                                     limites_cardapio(preferencias), ctx.plaus, ctx.limite_plaus,
+                                                     ctx.x_manter, energia_tipica(card))
         cenarios[nome] = x
-        shapley[nome] = {"medida": E.shapley_grupos(modelo, h, x, E.grupos_por_medida()),
-                         "dia": E.shapley_grupos(modelo, h, x, E.grupos_por_dia())}
-        explicacoes[nome] = E.frases(x, shapley[nome]["medida"], shapley[nome]["dia"], restricoes[nome],
-                                     compensa, livre)
+        esforcos[nome] = float(F_frente[i, 1])
+        shapley[nome] = {"medida": E.shapley_grupos(modelo, h, x, E.grupos_por_medida(), ctx.x_manter),
+                         "dia": E.shapley_grupos(modelo, h, x, E.grupos_por_dia(), ctx.x_manter)}
+        with np.errstate(divide="ignore", invalid="ignore"):     # mudança relativa a "manter"
+            rel = np.where(1 + ctx.x_manter > 0, (1 + x) / (1 + ctx.x_manter) - 1, 0.0)
+        explicacoes[nome] = E.frases(rel, shapley[nome]["medida"], shapley[nome]["dia"],
+                                     restricoes[nome], compensa, livre,
+                                     referencia="cardápio típico" if card is not None else "padrão")
 
-    previsoes, reducoes = avaliar_cenarios(ctx, cenarios)
+    previsoes, reducoes = avaliar_cenarios(ctx, cenarios, esforcos)
     if card is not None:
         avisos.append(f"Cardápio com {len(card.opcoes)} refeições registradas em D1–D6 e "
                       f"{len(card.vagas)} vagas por dia ({', '.join(NOMES_TIPO.get(v, v) for v in card.vagas)}).")
@@ -472,12 +511,13 @@ def recomendar(serie_6_dias: pd.DataFrame, bio: dict | None = None, preferencias
 MENSAGEM_PISO = (f"glicose prevista já abaixo do piso de {C.PISO_GLICOSE:.0f} mg/dL: nenhuma mudança sugerida")
 
 
-def avaliar_cenarios(ctx, cenarios):
+def avaliar_cenarios(ctx, cenarios, esforcos=None):
     """Glicose de D9 prevista (faixa marginal de 80%) para "Manter hábito" + cenários, e a redução de cada
-    cenário com faixa de 80% PAREADA (quantis 10–90% da diferença manter − cenário entre os membros)."""
+    cenário com faixa de 80% PAREADA (quantis 10–90% da diferença manter − cenário entre os membros).
+    esforcos: esforço já calculado por cenário (cardápio); senão, média dos |desvios| em relação a manter."""
     nomes = ["Manter hábito"] + list(cenarios)
-    xs = np.vstack([np.zeros((1, len(C.GENES)))] + [np.asarray(v, dtype=float).reshape(1, -1)
-                                                    for v in cenarios.values()])
+    x0 = np.zeros(len(C.GENES)) if ctx.x_manter is None else ctx.x_manter
+    xs = np.vstack([x0[None]] + [np.asarray(v, dtype=float).reshape(1, -1) for v in cenarios.values()])
     principal, membros = ctx.modelo.prever_membros(ctx.h, xs)
     glicose = ctx.base + principal
     dp = membros.std(axis=0)
@@ -488,6 +528,7 @@ def avaliar_cenarios(ctx, cenarios):
     reducoes = pd.DataFrame({
         "reducao_prevista": principal[0] - principal[1:],
         "faixa_inf_80": np.quantile(dif, 0.10, axis=0), "faixa_sup_80": np.quantile(dif, 0.90, axis=0),
-        "esforco": np.abs(xs[1:]).mean(axis=1), "incerteza": dif.std(axis=0),
+        "esforco": [esforcos[n] for n in nomes[1:]] if esforcos else np.abs(xs[1:] - x0).mean(axis=1),
+        "incerteza": dif.std(axis=0),
     }, index=nomes[1:])
     return previsoes, reducoes

@@ -183,9 +183,9 @@ chave_entrada = (nome_pessoa, escolha_modelo, modo, tuple(travar), mudanca, ener
 
 with abas[2]:
     st.subheader("NSGA-II rodando agora")
-    objetivos = ("glicose média de D9 prevista e esforço (média das mudanças relativas)" if
-                 C.N_OBJETIVOS_NSGA[modo] == 2 else
-                 "glicose média de D9 prevista, esforço e incerteza da redução (o gráfico mostra os dois primeiros)")
+    objetivos = ("glicose média de D9 prevista e esforço (média das mudanças relativas)" if modo == "quantidades"
+                 else "glicose média de D9 prevista e esforço (fração de refeições trocadas em relação ao "
+                      "cardápio típico)")
     st.caption(f"População {C.POPULACAO_NSGA}, {C.GERACOES_NSGA} gerações. Objetivos: {objetivos}. "
                "Restrições: energia, limites por gene, plausibilidade" + (", repetição de refeição." if modo == "cardapio"
                                                                           else "."))
@@ -214,7 +214,7 @@ with abas[2]:
                                   "situação": np.where(viol > 0, "inviável",
                                                        np.where(rank == 0, "frente atual", "dominado"))})
             area_nuvem.altair_chart(alt.Chart(nuvem).mark_circle(size=40, opacity=0.8).encode(
-                x=alt.X("esforco:Q", title="Esforço (%)"),
+                x=alt.X("esforco:Q", title="Esforço (%)"),  # quantidades: mudanças; cardápio: vagas trocadas
                 y=alt.Y("glicose:Q", title="Glicose de D9 prevista (mg/dL)", scale=alt.Scale(zero=False)),
                 color=alt.Color("situação:N", scale=alt.Scale(domain=["frente atual", "dominado", "inviável"],
                                                               range=[AZUL, CINZA, LARANJA]),
@@ -252,7 +252,8 @@ with abas[3]:
         st.warning(f"Sem recomendação: {rec.motivo}")
     else:
         manter = rec.previsoes.loc["Manter hábito"]
-        st.caption(f"Mantendo o hábito, glicose média de D9 prevista pelo modelo: **{num(manter.glicose_d9_prevista)} "
+        st.caption(f"Mantendo {'o hábito' if rec.modo == 'quantidades' else 'o cardápio típico'}, glicose média de D9 "
+                   f"prevista pelo modelo: **{num(manter.glicose_d9_prevista)} "
                    f"mg/dL** (faixa de 80%: {num(manter.faixa_inf_80)} a {num(manter.faixa_sup_80)}).")
         colunas = st.columns(3)
         for col, (nome, r) in zip(colunas, rec.reducoes.iterrows()):
@@ -262,18 +263,27 @@ with abas[3]:
                 st.caption(f"Faixa de 80%: {num(r.faixa_inf_80)} a {num(r.faixa_sup_80)} mg/dL · "
                            f"esforço {num(100 * r.esforco, 0)}%")
                 plano = rec.planos[nome]
-                rel = plano / rec.padrao["padrao_d1_d6"].to_numpy() - 1
+                with np.errstate(divide="ignore", invalid="ignore"):
+                    rel = plano / rec.referencia.to_numpy() - 1
                 mudancas = [f"{NOMES[m]} em {d}: {plano.loc[d, m]:.0f} ({pct(rel.loc[d, m])})"
                             for m in C.MEDIDAS for d in plano.index
-                            if np.isfinite(rel.loc[d, m]) and abs(rel.loc[d, m]) >= 0.01]
-                st.markdown("\n".join(f"- {t}" for t in mudancas) if mudancas else "- Sem mudanças ≥ 1%.")
+                            if np.isfinite(rel.loc[d, m]) and abs(rel.loc[d, m]) >= E.MUDANCA_MINIMA]
+                st.markdown("\n".join(f"- {t}" for t in mudancas) if mudancas else "- Nenhuma mudança de 5% ou mais.")
                 if nome in rec.cardapios:
-                    with st.expander("Cardápio"):
-                        for linha in rec.cardapios[nome]["texto"]:
-                            st.markdown(f"- {linha}")
+                    st.markdown("**Cardápio**")
+                    for linha in rec.cardapios[nome]["texto"]:
+                        st.markdown(f"- {linha}")
+        ref_nome = "padrão D1–D6" if rec.modo == "quantidades" else "cardápio típico"
+        st.caption(f"Mudanças em relação ao {ref_nome}; variações menores que 5% ficam só na tabela abaixo.")
+        if rec.cardapio_tipico:
+            with st.expander("Cardápio típico (o \"manter\" deste modo)"):
+                for linha in rec.cardapio_tipico:
+                    st.markdown(f"- {linha}")
         with st.expander("Totais diários de cada plano (g; Fitbit em kcal)"):
             padrao = rec.padrao["padrao_d1_d6"]
             tabela = pd.DataFrame({"Padrão D1–D6": padrao.to_numpy()}, index=[NOMES[m] for m in C.MEDIDAS])
+            if rec.modo == "cardapio":
+                tabela["Cardápio típico (por dia)"] = rec.referencia.iloc[0].to_numpy()
             for nome, plano in rec.planos.items():
                 for d in plano.index:
                     tabela[f"{nome} {d}"] = plano.loc[d].to_numpy()
@@ -282,7 +292,8 @@ with abas[3]:
         fr = rec.fronteira.copy()
         fr["esforco_pct"] = 100 * fr["esforco"]
         pontos = alt.Chart(fr).mark_circle(size=45, color=AZUL, opacity=0.6).encode(
-            x=alt.X("esforco_pct:Q", title="Esforço: média das mudanças relativas (%)"),
+            x=alt.X("esforco_pct:Q", title=("Esforço: média das mudanças relativas (%)" if rec.modo == "quantidades"
+                                            else "Esforço: vagas trocadas em relação ao cardápio típico (%)")),
             y=alt.Y("reducao_prevista:Q", title="Redução prevista pelo modelo (mg/dL)"),
             tooltip=[alt.Tooltip("reducao_prevista:Q", format=".1f", title="redução (mg/dL)"),
                      alt.Tooltip("esforco_pct:Q", format=".1f", title="esforço (%)")])
@@ -296,9 +307,6 @@ with abas[3]:
             tooltip=["plano:N"])
         rotulos = destaque.mark_text(align="left", dx=9, dy=-9, color="#333").encode(text="plano:N")
         st.altair_chart((pontos + destaque + rotulos).properties(height=320), use_container_width=True)
-        if C.N_OBJETIVOS_NSGA[rec.modo] == 3:
-            st.caption("No cardápio o NSGA-II usa 3 objetivos (o terceiro é a incerteza). Nesta projeção em 2D "
-                       "alguns pontos parecem dominados: estão na frente por terem incerteza menor.")
         st.caption(f"{rec.parada['n_frente']} pontos viáveis na frente, {rec.parada['avaliacoes']} avaliações. "
                    "A faixa de 80% da redução é pareada: as previsões de manter e do plano vêm do mesmo "
                    "membro do bootstrap.")
@@ -350,7 +358,7 @@ with abas[5]:
     else:
         opcoes = ["Manter hábito"] + list(rec.desvios)
         base_sim = st.radio("Começar de", opcoes, horizontal=True, key="sim_base")
-        x0 = np.zeros(len(C.GENES)) if base_sim == "Manter hábito" else rec.desvios[base_sim]
+        x0 = ctx.x_manter if base_sim == "Manter hábito" else rec.desvios[base_sim]
         efeito = np.abs(ctx.modelo.efeito_genes(ctx.h, x0[None])).reshape(len(C.FUTURO), len(C.MEDIDAS))
         x = np.zeros((len(C.FUTURO), len(C.MEDIDAS)))
         colunas = st.columns(len(C.FUTURO))
@@ -394,7 +402,8 @@ with abas[5]:
             st.warning(a)
         if not alertas:
             st.caption("Cenário dentro dos limites usados pelo otimizador.")
-        st.caption("Os controles andam de 1 em 1 ponto percentual; por isso o número pode diferir um pouco "
+        st.caption("Os controles são mudanças em relação ao padrão D1–D6 (também no modo cardápio) e andam "
+                   "de 1 em 1 ponto percentual; por isso o número pode diferir um pouco "
                    "do plano de partida.")
         s = E.shapley_grupos(ctx.modelo, ctx.h, xv, E.grupos_por_medida())
         st.caption("Contribuição por medida (mg/dL): " + ", ".join(f"{NOMES[m]} {v:+.1f}" for m, v in s.items()))
@@ -435,9 +444,9 @@ with abas[6]:
         cq, cc = ajustes["correlacao"]["quantidades"], ajustes["correlacao"]["cardapio"]
         mq, mc = ajustes["mahalanobis"]["quantidades"], ajustes["mahalanobis"]["cardapio"]
         st.markdown(
-            f"- **Quantidades com 2 objetivos:** incerteza e esforço têm correlação mediana de {num(cq['mediana'], 2)} "
-            f"nos pontos da frente ({cq['pessoas_com_frente']} pessoas), então a incerteza saiu dos objetivos e ficou "
-            f"só como faixa de 80%. **Cardápio com 3:** lá a correlação é {num(cc['mediana'], 2)}.\n"
+            f"- **2 objetivos nos dois modos:** incerteza e esforço têm correlação mediana de {num(cq['mediana'], 2)} "
+            f"nos pontos da frente no modo quantidades e de {num(cc['mediana'], 2)} no cardápio. A incerteza saiu dos "
+            "objetivos para a fronteira ficar em 2D e continua em cada plano como faixa de 80%.\n"
             f"- **Mahalanobis, quantidades:** {mq['avaliacoes_que_violam']} de {milhar(mq['avaliacoes'])} avaliações violaram "
             "a restrição: os limites de ±30% seguram antes.\n"
             f"- **Mahalanobis, cardápio:** {milhar(mc['avaliacoes_nsga_que_violam'])} de {milhar(mc['avaliacoes_nsga'])} avaliações "

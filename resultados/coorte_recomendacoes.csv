@@ -1,0 +1,201 @@
+subject,modo,status,motivo,tempo_s,em_treino,glicose_manter,plano,reducao,faixa_inf_80,faixa_sup_80,largura_pareada,largura_marginal,esforco,trocas
+CGMacros-001,quantidades,plano,,0.3530,True,97.4336,Conservador,2.1918,0.8794,3.4697,2.5904,33.7685,0.0069,
+CGMacros-001,quantidades,plano,,0.3530,True,97.4336,Equilibrado,4.7021,1.8865,7.4436,5.5570,33.6611,0.0148,
+CGMacros-001,quantidades,plano,,0.3530,True,97.4336,Intenso,7.4622,3.5203,11.2796,7.7593,34.2497,0.0350,
+CGMacros-001,cardapio,plano,,0.6707,True,93.8276,Conservador,1.0584,0.4247,1.6755,1.2509,33.6116,0.0590,1.0000
+CGMacros-001,cardapio,plano,,0.6707,True,93.8276,Equilibrado,2.1169,0.8493,3.3511,2.5018,33.7252,0.0607,1.0000
+CGMacros-001,cardapio,plano,,0.6707,True,93.8276,Intenso,3.9240,1.7202,5.9952,4.2750,34.3207,0.1914,3.0000
+CGMacros-002,quantidades,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0522,True,82.8755,,,,,,,,
+CGMacros-002,cardapio,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0614,True,76.1382,,,,,,,,
+CGMacros-003,quantidades,plano,,0.3473,True,113.0043,Conservador,2.2820,0.9156,3.6125,2.6969,32.3306,0.0072,
+CGMacros-003,quantidades,plano,,0.3473,True,113.0043,Equilibrado,4.9904,2.0022,7.9000,5.8978,31.6422,0.0164,
+CGMacros-003,quantidades,plano,,0.3473,True,113.0043,Intenso,8.9104,4.3705,13.5152,9.1447,31.8567,0.0534,
+CGMacros-003,cardapio,plano,,0.6437,True,106.1333,Conservador,1.3242,0.3593,2.1740,1.8147,31.7446,0.1915,2.0000
+CGMacros-003,cardapio,plano,,0.6437,True,106.1333,Equilibrado,1.3242,0.3593,2.1740,1.8147,31.7446,0.1915,2.0000
+CGMacros-003,cardapio,plano,,0.6437,True,106.1333,Intenso,1.3242,0.3593,2.1740,1.8147,31.7446,0.1915,2.0000
+CGMacros-004,quantidades,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0562,True,84.5353,,,,,,,,
+CGMacros-004,cardapio,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0566,True,74.3353,,,,,,,,
+CGMacros-005,quantidades,plano,,0.3597,True,116.7308,Conservador,2.2820,0.9156,3.6125,2.6969,32.9517,0.0072,
+CGMacros-005,quantidades,plano,,0.3597,True,116.7308,Equilibrado,4.8653,1.9520,7.7018,5.7499,33.6503,0.0154,
+CGMacros-005,quantidades,plano,,0.3597,True,116.7308,Intenso,8.9104,4.3705,13.5152,9.1447,34.5997,0.0522,
+CGMacros-005,cardapio,plano,,0.6631,True,109.6476,Conservador,2.1542,0.8643,3.4102,2.5459,35.1945,0.0743,1.0000
+CGMacros-005,cardapio,plano,,0.6631,True,109.6476,Equilibrado,5.5395,2.2225,8.7691,6.5466,37.8321,0.1542,2.0000
+CGMacros-005,cardapio,plano,,0.6631,True,109.6476,Intenso,7.3647,3.3689,11.1025,7.7336,38.4515,0.3090,4.0000
+CGMacros-006,quantidades,plano,,0.3312,True,91.2349,Conservador,0.3471,0.1392,0.5494,0.4102,33.2859,0.0011,
+CGMacros-006,quantidades,plano,,0.3312,True,91.2349,Equilibrado,0.3764,0.1539,0.5985,0.4446,33.2790,0.0013,
+CGMacros-006,quantidades,plano,,0.3312,True,91.2349,Intenso,1.3509,0.5420,2.1386,1.5966,33.0937,0.0043,
+CGMacros-006,cardapio,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.1384,True,85.0655,,,,,,,,
+CGMacros-008,quantidades,plano,,0.3635,True,100.6041,Conservador,2.3688,0.9504,3.7499,2.7995,32.1944,0.0075,
+CGMacros-008,quantidades,plano,,0.3635,True,100.6041,Equilibrado,5.4663,2.1931,8.6533,6.4602,31.2846,0.0178,
+CGMacros-008,quantidades,plano,,0.3635,True,100.6041,Intenso,8.9104,4.3705,13.5152,9.1447,32.1963,0.0468,
+CGMacros-008,cardapio,plano,,0.8214,True,95.4151,Conservador,2.5078,1.0062,3.9699,2.9638,31.7877,0.0990,1.0000
+CGMacros-008,cardapio,plano,,0.8214,True,95.4151,Equilibrado,3.5219,1.7275,5.3420,3.6145,32.2347,0.1980,2.0000
+CGMacros-008,cardapio,plano,,0.8214,True,95.4151,Intenso,4.3244,2.0040,6.5274,4.5234,32.5390,0.2796,3.0000
+CGMacros-009,quantidades,plano,,0.3452,True,117.3676,Conservador,2.2820,0.9156,3.6125,2.6969,33.6660,0.0072,
+CGMacros-009,quantidades,plano,,0.3452,True,117.3676,Equilibrado,5.2632,2.1117,8.3318,6.2202,32.2499,0.0185,
+CGMacros-009,quantidades,plano,,0.3452,True,117.3676,Intenso,8.9104,4.3705,13.5152,9.1447,31.7496,0.0527,
+CGMacros-009,cardapio,plano,,0.6946,True,113.8293,Conservador,2.2356,0.8969,3.5390,2.6420,32.1053,0.0633,1.0000
+CGMacros-009,cardapio,plano,,0.6946,True,113.8293,Equilibrado,6.4420,2.8091,9.8214,7.0123,32.1124,0.2640,4.0000
+CGMacros-009,cardapio,plano,,0.6946,True,113.8293,Intenso,6.5485,2.8387,9.9879,7.1492,32.1514,0.3143,5.0000
+CGMacros-010,quantidades,plano,,0.3334,True,93.8041,Conservador,1.1007,0.4416,1.7425,1.3009,34.0870,0.0035,
+CGMacros-010,quantidades,plano,,0.3334,True,93.8041,Equilibrado,2.6130,1.0734,4.1620,3.0886,33.4092,0.0086,
+CGMacros-010,quantidades,plano,,0.3334,True,93.8041,Intenso,3.9665,1.5914,6.2791,4.6877,33.0364,0.0125,
+CGMacros-010,cardapio,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0640,True,88.3267,,,,,,,,
+CGMacros-011,quantidades,plano,,0.3476,True,110.2331,Conservador,2.2624,0.9077,3.5814,2.6737,31.3978,0.0071,
+CGMacros-011,quantidades,plano,,0.3476,True,110.2331,Equilibrado,5.3032,2.1277,8.3951,6.2674,32.6604,0.0173,
+CGMacros-011,quantidades,plano,,0.3476,True,110.2331,Intenso,8.9104,4.3705,13.5152,9.1447,34.2739,0.0492,
+CGMacros-011,cardapio,plano,,0.6727,True,98.4138,Conservador,1.7281,0.4689,2.8370,2.3681,37.4362,0.1461,2.0000
+CGMacros-011,cardapio,plano,,0.6727,True,98.4138,Equilibrado,3.9246,1.5746,6.2127,4.6381,39.6822,0.1490,2.0000
+CGMacros-011,cardapio,plano,,0.6727,True,98.4138,Intenso,6.5248,3.0236,9.8206,6.7969,41.4469,0.3623,5.0000
+CGMacros-012,quantidades,plano,,0.3502,True,174.7511,Conservador,2.2820,0.9156,3.6125,2.6969,41.0299,0.0072,
+CGMacros-012,quantidades,plano,,0.3502,True,174.7511,Equilibrado,5.1256,2.0564,8.1139,6.0575,40.5024,0.0175,
+CGMacros-012,quantidades,plano,,0.3502,True,174.7511,Intenso,8.9104,4.3705,13.5152,9.1447,39.4560,0.0531,
+CGMacros-012,cardapio,manter,nenhum plano da frente reduz a glicose prevista.,0.6273,True,,,,,,,,,
+CGMacros-013,quantidades,plano,,0.3464,True,123.5770,Conservador,2.2820,0.9156,3.6125,2.6969,30.6222,0.0072,
+CGMacros-013,quantidades,plano,,0.3464,True,123.5770,Equilibrado,4.9250,1.9760,7.7964,5.8205,30.8599,0.0158,
+CGMacros-013,quantidades,plano,,0.3464,True,123.5770,Intenso,8.9104,4.3705,13.5152,9.1447,32.6527,0.0525,
+CGMacros-013,cardapio,plano,,0.6796,True,118.6911,Conservador,1.8447,0.7401,2.9202,2.1801,31.5091,0.1417,2.0000
+CGMacros-013,cardapio,plano,,0.6796,True,118.6911,Equilibrado,5.2428,2.1034,8.2995,6.1960,33.9333,0.2211,3.0000
+CGMacros-013,cardapio,plano,,0.6796,True,118.6911,Intenso,7.2058,3.4206,10.8378,7.4173,34.9955,0.4377,6.0000
+CGMacros-014,quantidades,plano,,0.3455,True,112.0926,Conservador,2.2820,0.9156,3.6125,2.6969,32.2947,0.0072,
+CGMacros-014,quantidades,plano,,0.3455,True,112.0926,Equilibrado,5.0463,2.0246,7.9884,5.9638,33.5911,0.0161,
+CGMacros-014,quantidades,plano,,0.3455,True,112.0926,Intenso,8.9104,4.3705,13.5152,9.1447,35.0945,0.0504,
+CGMacros-014,cardapio,plano,,0.6744,True,109.8303,Conservador,2.3903,0.9590,3.7839,2.8249,32.9698,0.0739,1.0000
+CGMacros-014,cardapio,plano,,0.6744,True,109.8303,Equilibrado,6.0277,2.4184,9.5421,7.1237,35.5086,0.1538,2.0000
+CGMacros-014,cardapio,plano,,0.6744,True,109.8303,Intenso,8.4652,4.1522,12.8400,8.6878,36.3243,0.3075,4.0000
+CGMacros-015,quantidades,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0459,True,54.1830,,,,,,,,
+CGMacros-015,cardapio,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0588,True,64.5111,,,,,,,,
+CGMacros-016,quantidades,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0461,True,81.5113,,,,,,,,
+CGMacros-016,cardapio,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0691,True,87.7095,,,,,,,,
+CGMacros-017,quantidades,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0492,True,79.9942,,,,,,,,
+CGMacros-017,cardapio,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0567,True,75.4852,,,,,,,,
+CGMacros-018,quantidades,plano,,0.3651,False,103.6821,Conservador,2.2820,0.9156,3.6125,2.6969,32.9924,0.0072,
+CGMacros-018,quantidades,plano,,0.3651,False,103.6821,Equilibrado,5.3517,2.1472,8.4719,6.3248,34.2656,0.0169,
+CGMacros-018,quantidades,plano,,0.3651,False,103.6821,Intenso,8.9104,4.3705,13.5152,9.1447,35.6875,0.0473,
+CGMacros-018,cardapio,plano,,0.6614,False,94.9003,Conservador,1.4896,0.5976,2.3581,1.7604,36.5741,0.0787,1.0000
+CGMacros-018,cardapio,plano,,0.6614,False,94.9003,Equilibrado,2.0919,1.0261,3.1730,2.1469,36.8667,0.1573,2.0000
+CGMacros-018,cardapio,plano,,0.6614,False,94.9003,Intenso,2.4842,1.2185,3.7680,2.5495,37.1379,0.3081,4.0000
+CGMacros-019,quantidades,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0566,True,86.5689,,,,,,,,
+CGMacros-019,cardapio,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0598,True,78.4998,,,,,,,,
+CGMacros-020,quantidades,plano,,0.3471,True,142.9112,Conservador,2.2317,0.8954,3.5329,2.6375,38.1709,0.0070,
+CGMacros-020,quantidades,plano,,0.3471,True,142.9112,Equilibrado,5.2378,2.1015,8.2916,6.1902,36.6879,0.0174,
+CGMacros-020,quantidades,plano,,0.3471,True,142.9112,Intenso,8.9104,4.3705,13.5152,9.1447,35.5216,0.0494,
+CGMacros-020,cardapio,plano,,0.6728,True,140.5633,Conservador,3.5109,1.4086,5.5579,4.1493,36.4389,0.0611,1.0000
+CGMacros-020,cardapio,plano,,0.6728,True,140.5633,Equilibrado,7.2713,3.3331,11.0188,7.6857,35.4422,0.2408,4.0000
+CGMacros-020,cardapio,plano,,0.6728,True,140.5633,Intenso,7.7445,3.5470,11.6789,8.1319,35.3738,0.3715,6.0000
+CGMacros-021,quantidades,plano,,0.3405,True,107.0688,Conservador,2.2328,1.1112,3.4460,2.3348,33.8001,0.0139,
+CGMacros-021,quantidades,plano,,0.3405,True,107.0688,Equilibrado,6.2178,3.0589,9.4523,6.3934,33.1852,0.0395,
+CGMacros-021,quantidades,plano,,0.3405,True,107.0688,Intenso,8.9104,4.3786,13.5152,9.1366,33.8398,0.0866,
+CGMacros-021,cardapio,plano,,0.7225,True,102.2695,Conservador,2.7081,1.0865,4.2870,3.2005,33.4773,0.0876,1.0000
+CGMacros-021,cardapio,plano,,0.7225,True,102.2695,Equilibrado,3.8032,1.8655,5.7687,3.9032,33.8219,0.1752,2.0000
+CGMacros-021,cardapio,plano,,0.7225,True,102.2695,Intenso,3.8032,1.8655,5.7687,3.9032,33.8219,0.1752,2.0000
+CGMacros-022,quantidades,plano,,0.3536,True,103.6282,Conservador,2.2307,0.8950,3.5313,2.6363,31.0883,0.0070,
+CGMacros-022,quantidades,plano,,0.3536,True,103.6282,Equilibrado,4.8606,1.9501,7.6944,5.7443,31.2715,0.0158,
+CGMacros-022,quantidades,plano,,0.3536,True,103.6282,Intenso,8.9104,4.3705,13.5152,9.1447,33.2750,0.0531,
+CGMacros-022,cardapio,plano,,0.6705,True,97.7257,Conservador,3.3287,1.3355,5.2694,3.9339,33.5884,0.1409,2.0000
+CGMacros-022,cardapio,plano,,0.6705,True,97.7257,Equilibrado,4.3374,1.7402,6.8662,5.1260,34.3336,0.1456,2.0000
+CGMacros-022,cardapio,plano,,0.6705,True,97.7257,Intenso,6.6966,3.0740,10.0820,7.0079,35.8839,0.3666,5.0000
+CGMacros-023,quantidades,plano,,0.3449,True,119.6912,Conservador,2.2820,0.9156,3.6125,2.6969,33.1382,0.0072,
+CGMacros-023,quantidades,plano,,0.3449,True,119.6912,Equilibrado,5.5912,2.2432,8.8510,6.6077,32.8487,0.0181,
+CGMacros-023,quantidades,plano,,0.3449,True,119.6912,Intenso,8.9104,4.3705,13.5152,9.1447,32.8294,0.0458,
+CGMacros-023,cardapio,plano,,0.6759,True,117.8181,Conservador,4.0012,1.6053,6.3340,4.7287,32.6395,0.0619,1.0000
+CGMacros-023,cardapio,plano,,0.6759,True,117.8181,Equilibrado,5.6192,2.7562,8.5231,5.7669,32.4153,0.1237,2.0000
+CGMacros-023,cardapio,plano,,0.6759,True,117.8181,Intenso,7.6198,3.5746,11.5255,7.9508,33.2828,0.3063,5.0000
+CGMacros-026,quantidades,plano,,0.3310,True,94.1113,Conservador,1.2211,0.4899,1.9331,1.4431,33.3389,0.0038,
+CGMacros-026,quantidades,plano,,0.3310,True,94.1113,Equilibrado,3.1968,1.3134,5.0910,3.7776,34.2403,0.0105,
+CGMacros-026,quantidades,plano,,0.3310,True,94.1113,Intenso,4.1930,1.6823,6.6377,4.9554,34.8882,0.0132,
+CGMacros-026,cardapio,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0588,True,84.0195,,,,,,,,
+CGMacros-027,quantidades,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0448,True,84.1469,,,,,,,,
+CGMacros-027,cardapio,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0576,True,79.2720,,,,,,,,
+CGMacros-028,quantidades,plano,,0.3561,True,117.3919,Conservador,2.2820,0.9156,3.6125,2.6969,31.4465,0.0072,
+CGMacros-028,quantidades,plano,,0.3561,True,117.3919,Equilibrado,5.0882,2.0414,8.0548,6.0134,30.9888,0.0169,
+CGMacros-028,quantidades,plano,,0.3561,True,117.3919,Intenso,8.9104,4.3705,13.5152,9.1447,32.2382,0.0524,
+CGMacros-028,cardapio,plano,,0.6465,True,108.2282,Conservador,4.0302,1.6170,6.3800,4.7630,35.2841,0.1033,1.0000
+CGMacros-028,cardapio,plano,,0.6465,True,108.2282,Equilibrado,4.1234,1.6952,6.5624,4.8671,35.3350,0.1979,2.0000
+CGMacros-028,cardapio,plano,,0.6465,True,108.2282,Intenso,5.6600,2.7762,8.5849,5.8088,36.2831,0.2065,2.0000
+CGMacros-029,quantidades,plano,,0.3463,True,115.3263,Conservador,2.2820,0.9156,3.6125,2.6969,33.3213,0.0072,
+CGMacros-029,quantidades,plano,,0.3463,True,115.3263,Equilibrado,4.8293,1.9376,7.6449,5.7074,32.4600,0.0153,
+CGMacros-029,quantidades,plano,,0.3463,True,115.3263,Intenso,8.9104,4.3705,13.5152,9.1447,32.8267,0.0530,
+CGMacros-029,cardapio,plano,,0.6456,True,104.0349,Conservador,3.7754,1.5147,5.9765,4.4618,36.2843,0.1822,2.0000
+CGMacros-029,cardapio,plano,,0.6456,True,104.0349,Equilibrado,4.0900,1.6409,6.4746,4.8336,36.5217,0.2714,3.0000
+CGMacros-029,cardapio,plano,,0.6456,True,104.0349,Intenso,4.0900,1.6409,6.4746,4.8336,36.5217,0.2714,3.0000
+CGMacros-030,quantidades,plano,,0.3525,True,155.8276,Conservador,2.1713,0.8712,3.4373,2.5661,40.2699,0.0068,
+CGMacros-030,quantidades,plano,,0.3525,True,155.8276,Equilibrado,5.3727,2.1556,8.5052,6.3496,38.7450,0.0175,
+CGMacros-030,quantidades,plano,,0.3525,True,155.8276,Intenso,8.0462,3.9466,12.2043,8.2577,37.5964,0.0399,
+CGMacros-030,cardapio,plano,,0.6495,True,150.1654,Conservador,1.4301,0.3881,2.3479,1.9598,38.0809,0.1834,2.0000
+CGMacros-030,cardapio,plano,,0.6495,True,150.1654,Equilibrado,1.4301,0.3881,2.3479,1.9598,38.0809,0.1834,2.0000
+CGMacros-030,cardapio,plano,,0.6495,True,150.1654,Intenso,1.4301,0.3881,2.3479,1.9598,38.0809,0.1834,2.0000
+CGMacros-031,quantidades,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0476,True,86.0722,,,,,,,,
+CGMacros-031,cardapio,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0617,True,75.9154,,,,,,,,
+CGMacros-032,quantidades,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0524,True,69.6684,,,,,,,,
+CGMacros-032,cardapio,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0620,True,60.1371,,,,,,,,
+CGMacros-033,quantidades,plano,,0.3498,True,126.2385,Conservador,2.2668,0.9095,3.5885,2.6790,35.4546,0.0071,
+CGMacros-033,quantidades,plano,,0.3498,True,126.2385,Equilibrado,5.2710,2.1148,8.3442,6.2294,34.4593,0.0167,
+CGMacros-033,quantidades,plano,,0.3498,True,126.2385,Intenso,8.7921,4.3125,13.3357,9.0233,33.5280,0.0473,
+CGMacros-033,cardapio,plano,,0.6453,True,113.6098,Conservador,0.9561,0.3836,1.5136,1.1300,35.0718,0.1884,2.0000
+CGMacros-033,cardapio,plano,,0.6453,True,113.6098,Equilibrado,1.3428,0.6586,2.0367,1.3781,35.1550,0.3768,4.0000
+CGMacros-033,cardapio,plano,,0.6453,True,113.6098,Intenso,1.3428,0.6586,2.0367,1.3781,35.1550,0.3768,4.0000
+CGMacros-034,quantidades,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0570,True,82.4879,,,,,,,,
+CGMacros-034,cardapio,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0564,True,73.1017,,,,,,,,
+CGMacros-035,quantidades,plano,,0.3371,True,201.3633,Conservador,1.2038,0.4830,1.9056,1.4226,50.9979,0.0038,
+CGMacros-035,quantidades,plano,,0.3371,True,201.3633,Equilibrado,3.3479,1.3432,5.2999,3.9566,50.2666,0.0106,
+CGMacros-035,quantidades,plano,,0.3371,True,201.3633,Intenso,4.7018,2.3062,7.1316,4.8254,49.6587,0.0211,
+CGMacros-035,cardapio,manter,nenhum plano da frente reduz a glicose prevista.,0.6243,True,,,,,,,,,
+CGMacros-036,quantidades,plano,,0.3409,True,110.6284,Conservador,2.3668,0.9751,3.7594,2.7844,37.8077,0.0076,
+CGMacros-036,quantidades,plano,,0.3409,True,110.6284,Equilibrado,7.4576,3.4502,11.2894,7.8392,39.6136,0.0436,
+CGMacros-036,quantidades,plano,,0.3409,True,110.6284,Intenso,8.9104,4.3705,13.5152,9.1447,40.1155,0.0715,
+CGMacros-036,cardapio,plano,,0.6561,True,94.3934,Conservador,3.1496,1.2637,4.9859,3.7223,47.3383,0.1839,2.0000
+CGMacros-036,cardapio,plano,,0.6561,True,94.3934,Equilibrado,3.2345,1.3286,5.1522,3.8236,47.3754,0.2798,3.0000
+CGMacros-036,cardapio,plano,,0.6561,True,94.3934,Intenso,4.4233,2.1696,6.7091,4.5395,47.9280,0.3678,4.0000
+CGMacros-038,quantidades,plano,,0.4397,True,117.5330,Conservador,2.2820,0.9156,3.6125,2.6969,34.2072,0.0072,
+CGMacros-038,quantidades,plano,,0.4397,True,117.5330,Equilibrado,4.6152,1.8517,7.3061,5.4544,34.7160,0.0151,
+CGMacros-038,quantidades,plano,,0.4397,True,117.5330,Intenso,8.9104,4.3705,13.5152,9.1447,35.8018,0.0581,
+CGMacros-038,cardapio,plano,,0.6693,True,106.7743,Conservador,0.7943,0.2155,1.3041,1.0885,37.0618,0.1400,2.0000
+CGMacros-038,cardapio,plano,,0.6693,True,106.7743,Equilibrado,0.7943,0.2155,1.3041,1.0885,37.0618,0.1400,2.0000
+CGMacros-038,cardapio,plano,,0.6693,True,106.7743,Intenso,0.7943,0.2155,1.3041,1.0885,37.0618,0.1400,2.0000
+CGMacros-039,quantidades,plano,,0.3528,True,135.6653,Conservador,2.2820,0.9156,3.6125,2.6969,34.0495,0.0072,
+CGMacros-039,quantidades,plano,,0.3528,True,135.6653,Equilibrado,4.4956,1.8037,7.1167,5.3130,34.7417,0.0143,
+CGMacros-039,quantidades,plano,,0.3528,True,135.6653,Intenso,8.9104,4.3705,13.5152,9.1447,35.9592,0.0583,
+CGMacros-039,cardapio,plano,,0.6612,True,136.5934,Conservador,2.4493,0.9827,3.8772,2.8946,34.0412,0.0810,1.0000
+CGMacros-039,cardapio,plano,,0.6612,True,136.5934,Equilibrado,6.2981,2.5268,9.9700,7.4432,35.3151,0.1596,2.0000
+CGMacros-039,cardapio,plano,,0.6612,True,136.5934,Intenso,7.2885,2.9424,11.2537,8.3112,35.2534,0.2406,3.0000
+CGMacros-041,quantidades,plano,,0.3467,True,139.4281,Conservador,2.2820,0.9156,3.6125,2.6969,34.3369,0.0072,
+CGMacros-041,quantidades,plano,,0.3467,True,139.4281,Equilibrado,5.2329,2.0995,8.2838,6.1844,33.0946,0.0174,
+CGMacros-041,quantidades,plano,,0.3467,True,139.4281,Intenso,8.9104,4.3705,13.5152,9.1447,32.2255,0.0501,
+CGMacros-041,cardapio,plano,,0.6726,True,136.7729,Conservador,3.6934,1.4818,5.8467,4.3649,32.7155,0.0614,1.0000
+CGMacros-041,cardapio,plano,,0.6726,True,136.7729,Equilibrado,7.2974,3.3805,11.0459,7.6653,32.5675,0.2483,4.0000
+CGMacros-041,cardapio,plano,,0.6726,True,136.7729,Intenso,7.6886,3.5205,11.5938,8.0733,32.5831,0.3754,6.0000
+CGMacros-042,quantidades,plano,,0.3346,True,131.2709,Conservador,0.9107,0.3654,1.4417,1.0763,34.4304,0.0029,
+CGMacros-042,quantidades,plano,,0.3346,True,131.2709,Equilibrado,2.2794,0.9145,3.6083,2.6938,34.4891,0.0072,
+CGMacros-042,quantidades,plano,,0.3346,True,131.2709,Intenso,3.2011,1.5701,4.8554,3.2853,34.4213,0.0144,
+CGMacros-042,cardapio,manter,nenhum plano da frente reduz a glicose prevista.,0.6118,True,,,,,,,,,
+CGMacros-043,quantidades,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0486,True,88.6974,,,,,,,,
+CGMacros-043,cardapio,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.1541,True,82.0780,,,,,,,,
+CGMacros-044,quantidades,plano,,0.3433,True,114.2808,Conservador,2.2820,0.9156,3.6125,2.6969,32.9248,0.0072,
+CGMacros-044,quantidades,plano,,0.3433,True,114.2808,Equilibrado,4.8955,1.9641,7.7497,5.7856,33.9588,0.0154,
+CGMacros-044,quantidades,plano,,0.3433,True,114.2808,Intenso,8.9104,4.3705,13.5152,9.1447,35.2359,0.0510,
+CGMacros-044,cardapio,plano,,0.6517,True,110.6987,Conservador,1.7910,0.8785,2.7166,1.8381,33.3705,0.1218,2.0000
+CGMacros-044,cardapio,plano,,0.6517,True,110.6987,Equilibrado,4.8887,1.9614,7.7390,5.7776,35.6661,0.1235,2.0000
+CGMacros-044,cardapio,plano,,0.6517,True,110.6987,Intenso,6.8656,3.3676,10.4137,7.0461,36.1989,0.2470,4.0000
+CGMacros-045,quantidades,plano,,0.3489,True,131.4014,Conservador,2.2820,0.9156,3.6125,2.6969,36.1627,0.0072,
+CGMacros-045,quantidades,plano,,0.3489,True,131.4014,Equilibrado,5.0956,2.0444,8.0665,6.0221,35.9129,0.0161,
+CGMacros-045,quantidades,plano,,0.3489,True,131.4014,Intenso,8.9104,4.3705,13.5152,9.1447,35.5415,0.0493,
+CGMacros-045,cardapio,manter,nenhum plano da frente reduz a glicose prevista.,0.6199,True,,,,,,,,,
+CGMacros-046,quantidades,plano,,0.3542,True,174.3714,Conservador,2.2820,0.9156,3.6125,2.6969,58.4978,0.0072,
+CGMacros-046,quantidades,plano,,0.3542,True,174.3714,Equilibrado,4.8675,1.9529,7.7054,5.7525,59.3127,0.0154,
+CGMacros-046,quantidades,plano,,0.3542,True,174.3714,Intenso,8.9104,4.3705,13.5152,9.1447,59.7285,0.0520,
+CGMacros-046,cardapio,plano,,0.6523,True,180.1451,Conservador,4.9809,1.9984,7.8849,5.8865,58.3567,0.0745,1.0000
+CGMacros-046,cardapio,plano,,0.6523,True,180.1451,Equilibrado,6.9951,3.4311,10.6100,7.1790,57.9957,0.1490,2.0000
+CGMacros-046,cardapio,plano,,0.6523,True,180.1451,Intenso,6.9951,3.4311,10.6100,7.1790,57.9957,0.1490,2.0000
+CGMacros-047,quantidades,plano,,0.3462,True,160.2495,Conservador,2.2820,0.9156,3.6125,2.6969,41.4581,0.0072,
+CGMacros-047,quantidades,plano,,0.3462,True,160.2495,Equilibrado,5.7282,2.2982,9.0679,6.7697,41.6075,0.0183,
+CGMacros-047,quantidades,plano,,0.3462,True,160.2495,Intenso,8.9104,4.3705,13.5152,9.1447,41.3111,0.0445,
+CGMacros-047,cardapio,plano,,0.6440,True,152.7302,Conservador,3.7479,1.5037,5.9331,4.4294,42.3972,0.1879,2.0000
+CGMacros-047,cardapio,plano,,0.6440,True,152.7302,Equilibrado,5.1011,2.3672,7.6775,5.3104,42.4255,0.3751,4.0000
+CGMacros-047,cardapio,plano,,0.6440,True,152.7302,Intenso,5.7989,2.6571,8.7310,6.0739,42.6759,0.3831,4.0000
+CGMacros-048,quantidades,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0457,True,81.5117,,,,,,,,
+CGMacros-048,cardapio,manter,glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida,0.0585,True,73.0331,,,,,,,,
+CGMacros-049,quantidades,plano,,0.3433,True,146.4412,Conservador,2.2820,0.9156,3.6125,2.6969,39.5471,0.0072,
+CGMacros-049,quantidades,plano,,0.3433,True,146.4412,Equilibrado,5.3960,2.1649,8.5420,6.3771,37.9112,0.0177,
+CGMacros-049,quantidades,plano,,0.3433,True,146.4412,Intenso,8.9104,4.3705,13.5152,9.1447,36.5575,0.0478,
+CGMacros-049,cardapio,manter,nenhum plano da frente reduz a glicose prevista.,0.6117,True,,,,,,,,,

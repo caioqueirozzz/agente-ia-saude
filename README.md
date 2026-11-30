@@ -1,149 +1,38 @@
-# Agente de IA para recomendação em saúde
+# Agente de planejamento D7–D9 (CGMacros)
 
-O projeto usa o [CGMacros v1.0.0](https://doi.org/10.13026/3z8q-x658). O enunciado pede usar os dados de seis dias (**D1–D6**) para recomendar um comportamento para os três dias seguintes (**D7–D9**), com o objetivo de reduzir a glicose em **D9**. Comparamos uma rede neural MLP com referências simples e usamos um modelo linear com restrições de sinal para pontuar os planos explorados por um algoritmo genético. A redução estimada não é evidência de efeito clínico.
+O agente recebe seis dias de uma pessoa (D1–D6: glicose do Libre, refeições com macros e gasto do Fitbit) e devolve três planos para os três dias seguintes (D7–D9): Conservador, Equilibrado e Intenso. Cada plano vem com a redução da glicose média de D9 **prevista pelo modelo**, uma faixa de 80% e uma explicação. O algoritmo genético aparece duas vezes: primeiro para escolher o modelo (neuroevolução e seleção de atributos), depois para montar os planos (NSGA-II).
 
-Os notebooks das cinco fases ficam em [`Notebooks/`](Notebooks/).
+Usamos o [CGMacros v1.0.0](https://doi.org/10.13026/3z8q-x658) (PhysioNet). As reduções são previsões de um modelo observacional treinado com 39 pessoas, não efeito causal nem orientação médica.
 
-## Fase 1: Limpeza dos dados
+**Equipe:** Caio Figueiredo Molla de Queiroz e Roberto Saldanha Honorato Filho.
 
-### Resumo do que foi feito
+## Como rodar
 
-- Verificamos o SHA-256 do ZIP oficial, extraímos os CSVs e unimos os dados de `bio.csv` às séries pelo identificador do participante.
-- O [notebook da Fase 1](Notebooks/01_limpeza_dados.ipynb) calcula a cobertura diária por sensor, conta as refeições registradas e mostra a lista de participantes elegíveis, as datas selecionadas e o mapa de cobertura.
-- **43 de 45 participantes** passaram na regra inicial: 14 saudáveis, 15 com pré-diabetes e 14 com diabetes tipo 2. O arquivo `data/processed/cgmacros_d1_d9.parquet` contém **557.115 linhas** de **387 dias-participante**.
-- **Exclusões:** `CGMacros-007` não atingiu a cobertura mínima do Libre em nenhuma das oito datas registradas; `CGMacros-018` teve uma sequência máxima de oito dias válidos.
-
-A sensibilidade abaixo mantém o mínimo de uma refeição registrada por dia. Na última coluna, ambos os sensores precisam cumprir o limiar no mesmo dia.
-
-| Cobertura mínima por sensor | Só Libre | Libre e Dexcom |
-| --- | ---: | ---: |
-| 70% | 43 | 42 |
-| 80% | 43 | 42 |
-| 90% | 42 | 41 |
-
-Para reproduzir a fase, coloque os CSVs oficiais extraídos em `cgmacros/CGMacros/` e, na raiz do projeto, execute:
+É preciso **Python ≥ 3.11**, porque o pandas 3 exige essa versão. O arquivo `.python-version` fixa a 3.11, e testamos com a 3.11.2.
 
 ```sh
-jupyter nbconvert --to notebook --execute --inplace Notebooks/01_limpeza_dados.ipynb
+python3.11 -m venv .venv
+.venv/bin/pip install -r requirements.txt          # requirements-dev.txt: + playwright, nbconvert, ipykernel
 ```
 
-### Decisões tomadas
-
-- **Definição de dia válido:** pelo menos 80% dos 1.440 minutos do dia com glicose válida no Libre (1.152 minutos) e pelo menos uma refeição registrada. Esse critério não exige que todos os campos estejam preenchidos.
-- **Janela D1–D9:** usamos a primeira janela de nove dias de calendário consecutivos que cumpre a regra. Dias faltantes interrompem a sequência; não imputamos valores nem criamos linhas para preencher lacunas.
-- **Sensor principal:** o Libre tem menos valores ausentes nas séries publicadas, o que preserva mais janelas. No critério inicial, Dexcom e frequência cardíaca são auditados, mas não obrigatórios. O Dexcom também foi usado na análise de sensibilidade.
-- **Padronização:** normalizamos cabeçalhos e rótulos de lanche, removemos colunas auxiliares de índice e mantivemos `Intensity`, `METs` e `Steps` separados; não presumimos equivalência de unidades. Valores de glicose fora da faixa do dicionário foram tratados como ausentes.
-- **Grupos do estudo:** usamos a HbA1c de `bio.csv`: abaixo de 5,7% (saudável), de 5,7% a menos de 6,5% (pré-diabetes) e a partir de 6,5% (diabetes tipo 2).
-- **Escopo e versionamento:** fotos e microbioma não são usados nesta fase. O ZIP, os dados extraídos e o Parquet ficam fora do Git.
-
-## Fase 2: Atributos e comportamento
-
-### Resumo do que foi feito
-
-- O [notebook da Fase 2](Notebooks/02_atributos.ipynb) transforma as séries da Fase 1 em **43 linhas, uma por participante**. A tabela separa os atributos de D1–D6, o contexto basal (HbA1c e grupo), o comportamento observado em D7–D9 e o alvo: **média do Libre em D9 (mg/dL)**.
-- O histórico reúne média, desvio-padrão e tendência da glicose; médias diárias de carboidratos e refeições; medianas dos horários da primeira e da última refeição; e mediana do gasto Fitbit com uma flag de cobertura.
-- O notebook gera gráficos descritivos e exporta `fase2_dataset.parquet`, `fase2_dataset.csv` e `fase2_limites_comportamento.csv` em `data/processed/`. Os arquivos ficam fora do Git. Ainda não há modelo treinado nem recomendação.
-
-Para reproduzir após executar a Fase 1, rode na raiz do projeto:
+Os dados brutos não estão no Git. Baixe o CGMacros do PhysioNet e extraia os CSVs em `cgmacros/CGMacros/`, com uma pasta por participante e o `bio.csv`. Depois, na raiz do projeto:
 
 ```sh
-jupyter nbconvert --to notebook --execute --inplace Notebooks/02_atributos.ipynb
+.venv/bin/python -m pytest                            # 31 testes (os do app pulam sem models/ e data/entradas/)
+.venv/bin/python scripts/rodar_neuroevolucao.py       # LOO aninhado da neuroevolução (~3 min em 16 núcleos)
+.venv/bin/python scripts/rodar_selecao_linear.py      # AG de seleção de atributos do modelo linear (~8 s)
+.venv/bin/python -m cgm.treinar_producao              # salva models/modelo_producao.joblib e modelo_alternativo.joblib
+.venv/bin/python scripts/exportar_6_dias.py CGMacros-018
+.venv/bin/python scripts/rodar_ajustes_fase3.py       # 2 × 3 objetivos, cardápio típico, Mahalanobis (~1,5 min)
+.venv/bin/python scripts/rodar_rigor_ag.py            # sementes, linprog, varredura, cruzamentos (~5 min)
+.venv/bin/python scripts/rodar_coorte.py              # agente nos 44 participantes (~35 s)
+.venv/bin/streamlit run app.py                        # demonstração
+.venv/bin/python scripts/capturar_app.py              # prints das abas em figuras/app_*.png (usa o Chrome do sistema)
 ```
 
-### Decisões tomadas
+O [notebook](Notebooks/00_projeto_completo.ipynb) importa `cgm/` e lê `resultados/`. Com `RECALCULAR = False`, roda num kernel limpo em segundos; com `True`, roda antes os scripts acima.
 
-- **Opção A, escolhida pelo usuário:** cinco totais por dia em D7, D8 e D9 — carboidratos, proteínas, gorduras, fibras e calorias Fitbit —, formando **15 genes**. Usamos os macros registrados nas refeições sem multiplicar por `Amount Consumed`, pois há ausências e valores fora da escala percentual.
-- **Fibras:** valores fora de 0–176 g por refeição viram ausentes, conforme a faixa do dicionário. Se uma refeição registrada não tiver fibra válida, o total daquele dia também fica ausente: somar só as refeições válidas subestimaria o valor. Não substituímos por zero nem removemos participantes.
-- **Atividade:** somamos as calorias Fitbit dos minutos disponíveis quando há ao menos 80% de cobertura no dia; abaixo disso, o total fica ausente. Não extrapolamos minutos faltantes. O valor é uma estimativa de gasto do relógio, não uma prescrição de exercício.
-- **Limites para a busca:** registramos mínimo, máximo e percentis 5 e 95 de cada gene como referências dos dados observados, não como limites clínicos. Com **43 participantes e 15 genes**, combinações válidas isoladamente podem não ter suporte em conjunto. A etapa de avaliação deve recalcular os limites apenas com os dados de treino e a busca deve evitar combinações sem suporte.
-
-## Fase 3: Previsão com MLP
-
-### Resumo do que foi feito
-
-- O [notebook da Fase 3](Notebooks/03_previsao_mlp.ipynb) compara persistência, Ridge e uma MLP Keras. Ridge e MLP são avaliadas com e sem os 15 genes. O notebook inclui curvas de aprendizagem e um diagnóstico de como a rede reage a mudanças nos genes de carboidratos e calorias Fitbit.
-- A MLP com 15 genes foi ajustada nos 39 casos completos e exportada em `models/fase3_mlp.keras`. A ordem das entradas fica em `models/fase3_mlp_entradas.json`. O modelo recebe valores nas unidades originais e devolve a glicose esperada de D9 em mg/dL. Ambos são gerados localmente, fora do Git.
-
-| Modelo (39 casos completos) | MAE (mg/dL) | RMSE (mg/dL) |
-| --- | ---: | ---: |
-| Persistência | **9,18** | **14,32** |
-| Ridge: histórico | 10,04 | 16,68 |
-| Ridge: histórico + 15 genes | 11,23 | 16,78 |
-| MLP: histórico | 11,62 | 17,35 |
-| MLP: histórico + 15 genes | 15,21 | 20,19 |
-
-Neste teste, **a persistência teve o menor erro** e acrescentar os 15 genes piorou a previsão em Ridge e na MLP. Com imputação nos 43 participantes, a MLP com genes ainda teve MAE de 13,58 mg/dL, contra 8,88 da persistência na mesma coorte. A sensibilidade também foi um alerta: por exemplo, aumentar isoladamente os carboidratos de D8 reduziu a estimativa em 81% dos pontos examinados. O modelo exportado é útil para uma demonstração exploratória, mas esses resultados não sustentam ranquear planos como recomendações confiáveis.
-
-Para reproduzir após a Fase 2, com TensorFlow CPU instalado (`python -m pip install tensorflow-cpu==2.20.0` no Linux usado aqui), execute:
-
-```sh
-jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 Notebooks/03_previsao_mlp.ipynb
-```
-
-### Decisões tomadas
-
-- **Coorte principal:** conforme a escolha do usuário, comparamos todos os modelos nos **39 casos completos**. A imputação pela mediana nos 43 participantes é apenas um teste extra, com medianas calculadas somente no treino.
-- **Validação por participante:** o teste deixa uma pessoa de fora a cada rodada. A MLP escolhe o número de épocas com validação interna e depois é ajustada novamente em todo o treino daquela dobra. Nenhum ajuste de escala, imputação ou parada usa dados do teste.
-- **Alvo e arquitetura:** aprendemos a diferença em relação à média do Libre de D1–D6, que é a referência de persistência. Somamos essa média de volta para avaliar MAE e RMSE em mg/dL. A MLP tem oito neurônios ReLU, regularização L2 e saída linear. Não usamos o ID, a flag de Fitbit constante, a HbA1c ou seu grupo como entrada na comparação principal.
-- **Limite de interpretação:** a validação usa comportamentos registrados, não um ensaio das recomendações. A sensibilidade a genes é um diagnóstico do modelo, não uma relação causal. O artefato é um protótipo para a próxima fase, não uma orientação em saúde.
-
-## Fase 4: Algoritmo genético
-
-### Resumo do que foi feito
-
-- O [notebook da Fase 4](Notebooks/04_algoritmo_genetico.ipynb) ajusta uma regressão linear regularizada com sinais restritos. Na validação **deixando uma pessoa de fora** nos 39 casos completos, obteve **MAE de 10,05 e RMSE de 15,36 mg/dL**. Superou a MLP com genes (15,21 e 20,19), mas não a persistência (9,18 e 14,32). Sete dos 15 coeficientes ficaram exatamente zero no ajuste final: proteínas de D7–D9, gorduras de D7/D9 e fibras e Fitbit de D8.
-- O algoritmo genético usa seleção por torneio, elitismo, cruzamento aritmético e mutação gaussiana. Comparado com a busca aleatória, parte da mesma população e usa **752 avaliações por método por pessoa**. Com os limites ampliados, obteve menor custo nos **42 casos pesquisáveis**. A redução prevista mediana frente a manter o padrão foi **11,51 mg/dL** no AG e **9,47 mg/dL** na busca aleatória; são diferenças entre previsões, não reduções observadas.
-- Exportamos `fase4_planos_exploratorios.csv` (uma linha por participante e dia D7–D9) e `fase4_comparacao_buscas.csv` (resultados dos dois métodos) em `data/processed/`, fora do Git. `CGMacros-019` ficou sem alternativa por não ter dia histórico com total válido de fibra.
-
-| Limites relativos ao padrão pessoal | Casos pesquisáveis | Vitórias do AG por custo | Redução mediana prevista (AG) | Redução mediana prevista (aleatória) |
-|---|---:|---:|---:|---:|
-| ±30% por gene e ±10% de energia (padrão atual) | 42/43 | 42/42 | 11,51 mg/dL | 9,47 mg/dL |
-| ±15% por gene e ±5% de energia (execução anterior) | 42/43 | 42/42 | 5,76 mg/dL | 4,75 mg/dL |
-
-Para reproduzir, mantenha os artefatos das fases 1 e 2 e as saídas do notebook da Fase 3. O leitor da tabela HTML da Fase 3 usa `lxml`. Na raiz, execute:
-
-```sh
-jupyter nbconvert --to notebook --execute --inplace Notebooks/04_algoritmo_genetico.ipynb
-```
-
-### Decisões tomadas
-
-- **Modelo revisado antes da busca:** aprendemos D9 menos a média do Libre de D1–D6. Os 15 genes são desvios relativos às médias pessoais de D1–D6. Os coeficientes de carboidratos, proteínas e gorduras são não negativos; os de fibras e Fitbit, não positivos. O histórico não tem restrição de sinal e não impusemos pesos diferentes por dia. Os sinais são hipóteses do modelo, não efeitos clínicos.
-- **Limites experimentais:** a pedido do usuário, ampliamos o desvio permitido de cada gene para **±30% do padrão pessoal**, mantendo a interseção com **P5–P95 da mesma medida em D7–D9**, calculado apenas no treino. Agrupamos os três dias ao calcular esses percentis: limites separados por dia, especialmente para proteína, deixavam poucas interseções viáveis com os padrões pessoais. O modelo continua distinguindo os três dias.
-- **Energia e penalidade:** ampliamos o limite da energia diária aproximada (`4 × carboidratos + 4 × proteínas + 9 × gorduras`) para **±10%** do padrão histórico. O custo é a glicose prevista mais 10 vezes a média dos desvios relativos absolutos. Se o custo não melhorar ou faltar domínio viável, não propomos mudança. Fitbit é gasto estimado, não uma prescrição de exercício.
-- **Plausibilidade:** todos os 42 planos selecionados excederam pelo menos um dos limites anteriores. Houve dias com redução de energia de até 10% e genes que atingiram 30% de desvio. Os percentis restringem cada medida isoladamente, mas não garantem que as combinações tenham sido observadas nem que sejam adequadas à saúde.
-- **Sem vazamento na simulação:** quando o participante pertence aos 39 casos completos, sua pontuação e seus limites vêm da dobra em que ficou de fora. As outras pessoas não foram usadas para ajustar o modelo. Restrições e melhor fitness não validam efeito causal nem tornam os cenários apropriados para uso em saúde.
-
-## Fase 5: Resultados e conclusão
-
-### Resumo do que foi feito
-
-- O [notebook da Fase 5](Notebooks/05_resultados_conclusao.ipynb) reúne a avaliação dos modelos, as distribuições das reduções simuladas, as mudanças por gene e dia, e um exemplo de plano D7–D9 por grupo. A persistência teve o menor MAE (9,18 mg/dL em 39 casos); o AG venceu a busca aleatória por custo nos 42 casos pesquisáveis, o que não significa que previu melhor a glicose observada.
-- Entre os participantes com alternativa simulada, a redução mediana prevista foi de **11,83 mg/dL** no grupo saudável (13/14 com alternativa), **11,11 mg/dL** em pré-diabetes (15/15) e **11,46 mg/dL** em diabetes tipo 2 (14/14). As mudanças medianas mais próximas dos limites foram carboidratos em D7 (−29,96%) e D8 (−29,21%) e Fitbit em D7 (+29,62%).
-- A função `recomendar(participante)` consulta os artefatos da coorte e retorna o padrão de D1–D6, o plano simulado de D7–D9 e a previsão de D9, ou o status de abstenção. Não executa nova busca nem extrapola para pessoas fora da coorte.
-
-### Decisões tomadas
-
-- **Comparações separadas:** os erros de previsão usam D9 observado; as reduções por plano comparam previsões do mesmo modelo. Mantivemos os limites atuais (±30% por gene e ±10% de energia), com a execução anterior (±15% e ±5%) como análise de sensibilidade.
-- **Grupos e exemplos:** mostramos quantos participantes tinham uma alternativa em cada grupo e escolhemos o exemplo mais próximo da mediana do grupo, não o de maior ganho. As diferenças entre grupos são descritivas.
-- **Limites e próximos passos:** os macros foram registrados, não medidos como consumo; a amostra é pequena e não há contrafactual observado. Mais dados, validação externa, índice glicêmico e avaliação separada de fotos e microbioma são extensões possíveis. Qualquer uso clínico exigiria avaliação prospectiva com supervisão profissional.
-
-## Como executar
-
-**Pacote `cgm/` e app (branch `agente-planejamento`):** testado com Python 3.11.2 e as versões de `requirements.txt`.
-
-```sh
-python -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest                           # testes (os do app pulam sem models/ e data/entradas/)
-.venv/bin/python scripts/rodar_neuroevolucao.py      # Fase 2: LOO aninhado (~3 min em 16 núcleos)
-.venv/bin/python scripts/rodar_selecao_linear.py     # seleção de atributos do modelo linear por AG
-.venv/bin/python -m cgm.treinar_producao             # salva models/modelo_producao.joblib e modelo_alternativo.joblib
-.venv/bin/python scripts/exportar_6_dias.py CGMacros-018   # gera data/entradas/CGMacros-018_d1_d6.csv
-.venv/bin/python scripts/rodar_ajustes_fase3.py      # correlação incerteza × esforço e ablação de Mahalanobis
-.venv/bin/python scripts/rodar_rigor_ag.py           # Fase 3C: sementes, linprog, varredura (~5 min)
-.venv/bin/streamlit run app.py                       # demonstração
-.venv/bin/python scripts/capturar_app.py             # prints de cada aba em figuras/app_*.png (usa o Chrome do sistema)
-```
+Para usar o agente direto no Python:
 
 ```python
 import pandas as pd
@@ -152,27 +41,152 @@ rec = recomendar(pd.read_csv("data/entradas/CGMacros-018_d1_d6.csv"), modo="quan
 print(rec.resumo())
 ```
 
-**Rigor do AG de recomendação.** 20 sementes × 44 pessoas, AG de objetivo único (custo = glicose de D9 prevista + 10 × esforço) contra busca aleatória com o mesmo número de avaliações (`resultados/rigor_sementes_resumo.csv`).
+## Como funciona
+
+1. **Dados** (`cgm/dados.py`)
+   - Um dia é válido com ≥ 80% dos minutos com Libre e ≥ 1 refeição registrada.
+   - Para treinar, a pessoa precisa de 9 dias válidos seguidos: são 43 de 45, e 39 têm todos os atributos. Para receber recomendação bastam 6 dias: são 44.
+   - O `CGMacros-018` tem 8 dias seguidos, então fica fora do treino. É a pessoa da demonstração.
+2. **Atributos** (`cgm/atributos.py`)
+   - O histórico de D1–D6 tem 8 atributos: média, desvio e tendência da glicose, carboidratos, refeições, horários e Fitbit.
+   - Os genes são os 5 totais diários (carboidratos, proteínas, gorduras, fibras e Fitbit) em D7, D8 e D9, medidos como desvio relativo ao padrão da própria pessoa.
+   - O alvo é a glicose média de D9.
+3. **Modelo** (`cgm/modelos.py`, `cgm/neuro.py`)
+   - Comparamos persistência, Ridge, linear com sinais, MLPs e ensemble em LOO. Onde há escolha, usamos LOO aninhado.
+   - O modelo de produção é linear com sinais, com 100 membros de bootstrap, e usa só carboidratos de D7–D9 (ver Resultados).
+4. **Otimizador** (`cgm/ag.py`, `cgm/nsga2.py`, `cgm/recomendador.py`)
+   - O NSGA-II foi escrito à mão com NumPy e minimiza a glicose de D9 prevista (saturada em 90 mg/dL) e o esforço.
+   - Restrições: ±30% por medida e por dia, faixa P5–P95 do treino, energia diária a ±10% e plausibilidade por distância de Mahalanobis.
+   - Os três planos saem da frente de Pareto:
+     - Intenso: a maior redução;
+     - Conservador: o menor esforço com ≥ 25% da maior redução;
+     - Equilibrado: o joelho entre os dois.
+5. **Cardápio** (`cgm/cardapio.py`)
+   - No segundo modo, o cromossomo escolhe refeições reais que a pessoa registrou em D1–D6.
+   - "Manter" é o cardápio típico: em cada vaga, a refeição mais próxima da média do tipo. O esforço é a fração de vagas trocadas.
+6. **Explicação** (`cgm/explicar.py`)
+   - Shapley exato por grupo (5 medidas ou 3 dias), restrições ativas e frases curtas por regra.
+7. **App** (`app.py`)
+   - Sete abas: Paciente, Preferências, Evolução ao vivo, Planos, Por quê?, Simulador "e se…" e Bastidores.
+   - O app não desenha curva minuto a minuto do futuro: o modelo prevê só a média de D9.
+
+**Vazamento:**
+- A pessoa de teste nunca entra em escala, imputação, seleção, hiperparâmetros, neuroevolução nem limites do AG.
+- Na inferência, nenhuma função do recomendador lê D7–D9.
+- A faixa do modelo usa resíduos das dobras externas.
+
+## Resultados
+
+### Previsão (LOO externo, 39 pessoas, `resultados/modelos_comparacao.csv`)
+
+| Modelo | MAE (mg/dL) | RMSE (mg/dL) | Usa genes D7–D9 |
+| --- | ---: | ---: | :---: |
+| Persistência (D9 = média de D1–D6) | **9,18** | **14,32** | não |
+| Ridge: histórico | 10,04 | 16,68 | não |
+| Linear com sinais, 15 genes | 10,05 | 15,36 | sim |
+| **Linear com sinais, seleção por AG (só carboidratos)** — produção | 9,54 | 14,85 | sim |
+| Ridge: histórico + 15 genes | 11,23 | 16,78 | sim |
+| Ensemble de 7 MLPs evoluídas — modelo alternativo do app | 11,51 | 18,45 | sim |
+| MLP evoluída (neuroevolução) | 12,62 | 19,02 | sim |
+| MLP fixa (8 ReLU, scikit-learn) | 14,09 | 19,19 | sim |
+| MLP fixa Keras (versão 1, não reexecutada) | 15,21 | 20,19 | sim |
+
+- **Nenhum modelo vence a persistência.** O de produção é o melhor entre os que usam o comportamento de D7–D9, que é o que o AG precisa para recomendar.
+- **Otimismo da seleção** (`figuras/otimismo_selecao.png`): a MLP evoluída tinha MAE interno médio de 10,22 e externo de 12,62; o linear selecionado, 9,84 e 9,54.
+- **Por que só carboidratos:**
+  - a regra foi gravada antes de rodar: o modelo selecionado substitui o linear se ficar abaixo de 10,05;
+  - carboidratos entraram em 100% das 39 dobras;
+  - o desvio de carboidratos em D7 tem correlação de 0,44 com a mudança da glicose até D9, contra 0,05 em D9. Isso é inércia de comportamento, não fisiologia.
+
+### Otimizador (`resultados/rigor_*.csv`)
+
+20 sementes × 44 pessoas, AG de objetivo único (custo = glicose prevista + 10 × esforço) contra busca aleatória com o mesmo número de avaliações:
 
 | Modelo | AG: % do ótimo | Busca aleatória: % do ótimo | Desvio-padrão do AG entre sementes | AG vence |
 | --- | ---: | ---: | ---: | ---: |
-| Linear com sinais, 15 genes (antigo) | 99,7% | 76,6% | 0,014 mg/dL | 100% das execuções |
-| Produção: linear com sinais, só carboidratos | 99,3% | 81,6% | 0,016 mg/dL | 100% das execuções |
+| Linear com sinais, 15 genes | 99,7% | 76,6% | 0,014 mg/dL | 100% das execuções |
+| Produção (só carboidratos) | 99,3% | 81,6% | 0,016 mg/dL | 100% das execuções |
 
-*% do ótimo = (custo de manter − custo do método) / (custo de manter − custo do `linprog`), ou seja, a fração da melhora possível no custo que o método alcança. Mediana entre pessoas da mediana entre sementes. O ótimo exato só existe porque o modelo é linear; no modo cardápio não há solver exato simples.*
+*% do ótimo = (custo de manter − custo do método) / (custo de manter − custo do `linprog`), ou seja, a fração da melhora possível que o método alcança. Mediana entre pessoas da mediana entre sementes. O ótimo exato só existe porque o modelo é linear; no cardápio, que é combinatório, não há solver exato simples.*
 
-**Hiperparâmetros do AG.** População 16, mutação 0,2 e torneio 5 vieram da varredura com orçamento fixo (`figuras/ag_varredura_heatmap.png`). A varredura mede o otimizador (% do ótimo do `linprog` sobre um modelo já treinado), não a previsão: ela não usa a glicose observada de ninguém e por isso não gera vazamento.
+- **Hiperparâmetros:**
+  - população 16, mutação 0,2 e torneio 5 vieram da varredura com orçamento fixo de 2.000 avaliações: 99,73% do ótimo, contra 88,74% na pior configuração (`figuras/ag_varredura_heatmap.png`);
+  - a varredura mede o otimizador sobre um modelo já treinado e não usa a glicose observada de ninguém, então não gera vazamento.
+- **Estratégias simples** (mediana em 44 pessoas):
 
-**Versão para entrega:** abra o [notebook completo](Notebooks/00_projeto_completo.ipynb) e preencha os campos de identificação. Ele executa as cinco fases em ordem a partir dos CSVs oficiais, sem depender dos outros notebooks nem de artefatos intermediários. Por padrão, lê `cgmacros/CGMacros/`; ajuste `PASTA_CSV` na primeira célula se os dados estiverem em outro local.
+  | Estratégia | Redução prevista | Esforço |
+  | --- | ---: | ---: |
+  | Cortar 10% dos carboidratos | 2,97 mg/dL | 2,0% |
+  | Busca aleatória | 8,09 mg/dL | 15,2% |
+  | AG | 8,91 mg/dL | 5,7% |
 
-```sh
-jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 Notebooks/00_projeto_completo.ipynb
+- **Limite por gene:** com ±10%, ±20% e ±30%, o Intenso mediano prevê 3,0, 5,9 e 8,9 mg/dL (`figuras/ag_sensibilidade_limites.png`).
+- **Cruzamento:**
+  - no modo quantidades, o cruzamento por blocos diários venceu o aritmético em hipervolume em 32 de 44 pessoas;
+  - no cardápio, só 0,03% dos cardápios sorteados ao acaso são viáveis, contra 100% da população final do NSGA-II.
+- **2 objetivos, não 3:**
+  - a incerteza saiu dos objetivos porque, no modo quantidades, a correlação dela com o esforço nos pontos da frente é 0,95; no cardápio é 0,47, e mesmo assim preferimos uma fronteira 2D, que é mais fácil de explicar;
+  - o custo medido no cardápio é de 6,42 contra 6,61 de hipervolume mediano (`resultados/fase3_objetivos_2x3.csv`);
+  - a incerteza continua em cada plano como faixa de 80%.
+- **Mahalanobis:**
+  - no modo quantidades, 0 de 193.920 avaliações violaram a restrição; os limites de ±30% seguram antes;
+  - no cardápio, ela barrou 794 de 175.740 avaliações durante a busca, e nenhum plano final mudaria sem ela.
+
+### O agente na coorte (`resultados/coorte_recomendacoes.csv`)
+
+| Modo | Planos | "Manter" | Redução mediana C / E / I (mg/dL) | Tempo por pessoa |
+| --- | ---: | ---: | --- | ---: |
+| Quantidades | 32 | 12 (piso de 90 mg/dL) | 2,3 / 5,1 / 8,9 | 0,35 s |
+| Cardápio | 24 | 20 (15 pelo piso, 5 sem plano que reduza) | 2,4 / 4,2 / 6,2 | 0,66 s |
+
+- No cardápio, o Conservador mediano troca 1 refeição, o Equilibrado 2 e o Intenso 4.
+- A faixa de 80% da redução tem largura mediana de 5,8 mg/dL (quantidades). A faixa da glicose prevista de cada cenário tem 34,1, porque a da redução é pareada: manter e plano vêm do mesmo membro do bootstrap.
+
+### Exemplo: CGMacros-018
+
+| Modo | Plano | Redução prevista | Faixa de 80% | O que muda |
+| --- | --- | ---: | ---: | --- |
+| Quantidades | Conservador | 2,3 mg/dL | 0,9 a 3,6 | carboidratos de D7 −11% |
+| Quantidades | Equilibrado | 5,4 mg/dL | 2,1 a 8,5 | carboidratos de D7 −25% |
+| Quantidades | Intenso | 8,9 mg/dL | 4,4 a 13,5 | carboidratos −30% em D7 e D8, gordura +5% para segurar a energia |
+| Cardápio | Conservador | 1,5 mg/dL | 0,6 a 2,4 | pular o lanche de D7 |
+
+O cardápio completo e as explicações estão em [`resultados/exemplo_cardapio.md`](resultados/exemplo_cardapio.md), e as telas do app em `figuras/app_*.png`.
+
+## Decisões
+
+- **Persistência como referência.** Qualquer modelo precisa ser comparado com "D9 = média de D1–D6". Mostramos isso mesmo com o resultado contra nós.
+- **Linear com sinais no otimizador.** O sinal forçado impede o AG de explorar efeitos implausíveis do tipo "comer mais carboidrato baixa a glicose". O ensemble de MLPs fica no app como modelo alternativo, com o MAE dele visível.
+- **Piso de 90 mg/dL.** É uma hipótese acadêmica: abaixo disso o custo satura, para não premiar hipoglicemia. Quem já está abaixo recebe "glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida".
+- **Faixa pareada.** A pergunta é "quanto o plano muda em relação a manter". O erro comum aos dois cenários cancela, então a faixa fica estreita onde o modelo concorda e larga onde não concorda.
+- **Cardápio típico como "manter".** No cardápio, o esforço conta refeições trocadas.
+  - O efeito colateral: o cardápio típico tem, em mediana, 27% menos energia que o dia médio. Por isso o "manter" do cardápio prevê em mediana 6,7 mg/dL a menos que o do modo quantidades, e mais pessoas caem abaixo do piso (15 contra 12).
+- **Sementes e versões fixas.** A semente é 42 e as versões estão em `requirements.txt` e nos JSON de `resultados/`.
+
+## O que não deu para fazer
+
+- **Validar a recomendação de verdade.** Não há contrafactual: ninguém seguiu os planos. Tudo o que medimos é a qualidade da previsão (LOO) e do otimizador (gap até o `linprog`).
+- **Usar proteína, gordura, fibra e Fitbit.** O modelo de produção só enxerga carboidratos, porque os outros genes pioraram o LOO externo.
+- **Vencer a persistência.** Nenhum modelo com genes de D7–D9 ficou abaixo de 9,18 mg/dL.
+- **Usar fotos das refeições e microbioma.** Ficaram de fora.
+- **Ter um solver exato para o cardápio.** É combinatório; comparamos o NSGA-II só com a busca aleatória.
+- **Fazer uma neuroevolução maior.** O orçamento foi limitado pelo tempo (população 10, 8 gerações); com 39 pessoas, mais busca tende a aumentar o otimismo.
+
+## Estrutura
+
+```
+cgm/            pacote: dados, atributos, modelos, neuro, ag, nsga2, cardapio, plausibilidade, explicar, recomendador
+app.py          demonstração em Streamlit
+scripts/        execuções pesadas que gravam resultados/ e figuras/
+resultados/     CSV e JSON gerados pelos scripts (no Git)
+figuras/        gráficos e prints do app (no Git)
+tests/          testes com dados sintéticos e do caminho da demonstração
+docs/           roteiro da apresentação, perguntas da defesa e histórico da versão 1
+Notebooks/      00_projeto_completo.ipynb; versao_1/ guarda os notebooks da versão anterior
 ```
 
-**Versão por fase:** use um ambiente Python com Jupyter/nbconvert, NumPy, pandas, PyArrow, Matplotlib, scikit-learn, SciPy, TensorFlow CPU e lxml. Execute os notebooks na ordem abaixo, preservando as saídas e os artefatos em `data/processed/`. Use o mesmo comando acima, substituindo o caminho pelo notebook de cada fase.
+Dados brutos e processados (`cgmacros/`, `data/`) e modelos treinados (`models/`) ficam fora do Git.
 
-1. [Limpeza dos dados](Notebooks/01_limpeza_dados.ipynb)
-2. [Atributos e comportamento](Notebooks/02_atributos.ipynb)
-3. [Previsão com MLP](Notebooks/03_previsao_mlp.ipynb)
-4. [Algoritmo genético](Notebooks/04_algoritmo_genetico.ipynb)
-5. [Resultados e conclusão](Notebooks/05_resultados_conclusao.ipynb)
+## Histórico
+
+A primeira versão (MLP Keras, AG de objetivo único, cinco notebooks) está em [`docs/historico_versao_1.md`](docs/historico_versao_1.md) e em [`Notebooks/versao_1/`](Notebooks/versao_1/), mantida para registro.

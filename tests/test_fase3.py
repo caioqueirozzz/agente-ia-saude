@@ -39,10 +39,9 @@ def test_cardapio_usa_refeicoes_reais_respeita_restricoes(modelo_sintetico):
     rec = recomendar(serie, modelo=modelo_sintetico, modo="cardapio", geracoes=40)
     assert rec.status == "plano"
     reais = (pd.to_numeric(serie["Carbs"], errors="coerce").dropna().round(6)).tolist()
-    padrao = rec.padrao["padrao_d1_d6"]
-    e0 = padrao[C.MACROS[:3]].to_numpy() @ C.PESOS_ENERGIA[:3]
+    e0 = rec.referencia.iloc[0][C.MACROS[:3]].to_numpy() @ C.PESOS_ENERGIA[:3]   # energia do cardápio típico
     for nome, card in rec.cardapios.items():
-        comidas = card.loc[card["origem"].ne("—")]
+        comidas = card.loc[~card["origem"].isin(["—", "típico"])]
         assert comidas["carboidratos_g"].round(6).isin(reais).all()          # refeição registrada
         assert comidas["origem"].str.extract(r"D(\d)")[0].astype(int).le(6).all()
         assert comidas.groupby(["origem", "refeicao"]).size().max() <= 2    # repetição ≤ 2

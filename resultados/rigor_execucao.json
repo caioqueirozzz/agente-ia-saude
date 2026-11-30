@@ -1,10 +1,10 @@
 {
   "tempos": {
-    "sementes_e_lp_s": 65.7,
-    "varredura_s": 20.7,
-    "sensibilidade_estrategias_s": 9.8,
-    "cruzamentos_s": 198.7,
-    "total_s": 299.9
+    "sementes_e_lp_s": 60.6,
+    "varredura_s": 20.9,
+    "sensibilidade_estrategias_s": 9.5,
+    "cruzamentos_s": 222.5,
+    "total_s": 319.1
   },
   "nucleos": 16,
   "n_participantes": 44,
@@ -17,8 +17,5 @@
     "taxa_mutacao": 0.2,
     "torneio": 5
   },
-  "nsga_objetivos_por_modo": {
-    "quantidades": 2,
-    "cardapio": 3
-  }
+  "nsga_objetivos": 2
 }
