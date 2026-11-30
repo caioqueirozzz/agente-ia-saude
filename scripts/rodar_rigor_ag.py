@@ -38,11 +38,12 @@ from joblib import Parallel, delayed  # noqa: E402
 from scipy.optimize import linprog  # noqa: E402
 
 from cgm import ag, nsga2  # noqa: E402
+from cgm import explicar as E  # noqa: E402
 from cgm import config as C  # noqa: E402
 from cgm.cardapio import montar_cardapio  # noqa: E402
 from cgm.coorte import preparar_coorte, serie_d1_d6  # noqa: E402
 from cgm.modelos import ModeloLinearSinais, anexar_contexto_treino, carregar_modelo, casos_completos  # noqa: E402
-from cgm.recomendador import (Recomendacao, nsga_cardapio, nsga_quantidades, otimizar_quantidades,  # noqa: E402
+from cgm.recomendador import (Recomendacao, avaliador_cardapio, nsga_cardapio, nsga_quantidades, otimizar_quantidades,  # noqa: E402
                               preparar_contexto, recomendar)
 
 RES, FIG = C.RAIZ / "resultados", C.RAIZ / "figuras"
@@ -94,6 +95,8 @@ def sorteador(d):
 
 
 def pct_otimo(manter, custo, lp):
+    """% do ótimo = 100 × (custo_manter − custo_AG) / (custo_manter − custo_LP): a fração da melhora possível
+    no custo escalar (glicose prevista + 10 × esforço) que o método alcança."""
     return 100.0 if manter - lp < 1e-9 else 100 * (manter - custo) / (manter - lp)
 
 
@@ -169,6 +172,7 @@ def cruzamentos(subject, serie, modelo):
     card = montar_cardapio(serie6, ctx.padrao, ctx.confiavel)
     if card is None:
         return linhas
+    ctx.n_objetivos = C.N_OBJETIVOS_NSGA["cardapio"]
     for s in range(SEMENTES_CRUZAMENTO):
         for cz in ("um_ponto", "dois_pontos", "dia"):
             res, _ = nsga_cardapio(ctx, card, {}, s, C.POPULACAO_NSGA, C.GERACOES_NSGA, cruzamento=cz)
@@ -188,17 +192,8 @@ def cruzamentos(subject, serie, modelo):
 
 
 def _avaliador_cardapio(ctx, card):
-    """Mesma avaliação do nsga_cardapio (sem preferências), para a busca aleatória."""
-    livres = ctx.confiavel.to_numpy()
-    e0 = np.nan_to_num(ctx.padrao.to_numpy()) @ C.PESOS_ENERGIA
-
-    def avaliar(pop):
-        x = card.desvios(pop, livres)
-        F, viol, _ = ctx.avaliar(x)
-        energia = card.totais(pop) @ C.PESOS_ENERGIA
-        viol = viol + np.clip(np.abs(energia / e0 - 1) - C.DESVIO_ENERGIA, 0, None).sum(axis=1)
-        return F, viol + card.repeticoes(pop)
-    return avaliar
+    """Mesma avaliação do nsga_cardapio (preferências padrão), para a busca aleatória."""
+    return avaliador_cardapio(ctx, card, {})
 
 
 def sensibilidade_e_estrategias(subject, serie, modelo):
@@ -231,6 +226,47 @@ def sensibilidade_e_estrategias(subject, serie, modelo):
                             "dentro_do_dominio": ok,
                             "plausivel": bool(ctx.plaus.violacao(x[None], ctx.limite_plaus)[0] <= 0)})
     return linhas, estrategias
+
+
+def exemplo_cardapio(serie, modelo):
+    """Exemplo legível do 018, com o limite de ±30% por gene (padrão) e, para comparar, sem ele."""
+    rec = recomendar(serie, modelo=modelo, modo="cardapio")
+    livre = recomendar(serie, modelo=modelo, modo="cardapio", preferencias={"liberar_limite_gene": True})
+    texto = [f"# Exemplo de cardápio — {EXEMPLO} (modo cardápio, semente {C.SEMENTE})", "",
+             f"Pessoa que o modelo nunca viu (só tem 6 dias completos seguidos). Limite de "
+             f"±{100 * C.DESVIO_MAXIMO:.0f}% por medida e por dia, energia a ±{100 * C.DESVIO_ENERGIA:.0f}% "
+             f"do padrão, cada refeição no máximo 2 vezes.", ""]
+    for nome, r in rec.reducoes.iterrows():
+        texto += [E.virgula(f"## {nome}: redução prevista pelo modelo {r.reducao_prevista:.1f} mg/dL "
+                            f"(faixa de 80%: {r.faixa_inf_80:.1f} a {r.faixa_sup_80:.1f}), "
+                            f"esforço {100 * r.esforco:.0f}%"), ""]
+        texto += [f"- {linha}" for linha in rec.cardapios[nome]["texto"]] + ["", "Por quê:", ""]
+        texto += [f"- {f}" for f in rec.explicacoes[nome]] + [""]
+    x = livre.desvios["Intenso"].reshape(len(C.FUTURO), len(C.MEDIDAS))
+    r = livre.reducoes.loc["Intenso"]
+    texto += ["## Comparação: limite por gene liberado", "",
+              E.virgula(f"Sem o limite de ±{100 * C.DESVIO_MAXIMO:.0f}%, o Intenso prevê {r.reducao_prevista:.1f} mg/dL "
+              f"(faixa de 80%: {r.faixa_inf_80:.1f} a {r.faixa_sup_80:.1f}) e chega a "
+              f"{100 * x[:, 0].min():+.0f}% de carboidratos num dia. Fora de ±30% o modelo extrapola."), ""]
+    (RES / "exemplo_cardapio.md").write_text("\n".join(texto))
+
+
+def resumir_sementes(sem):
+    """Mediana entre pessoas das estatísticas por pessoa (20 sementes). % do ótimo: ver pct_otimo."""
+    por_pessoa = sem.groupby(["modelo", "metodo", "subject"]).agg(
+        melhor=("custo", "min"), mediana=("custo", "median"), dp=("custo", "std"),
+        pct_mediano=("pct_do_otimo", "median"), pct_min=("pct_do_otimo", "min"),
+        tempo=("tempo_s", "mean"), plausivel=("plausivel", "mean"), avaliacoes=("avaliacoes", "mean"),
+        geracoes=("geracoes", "median"))
+    resumo = por_pessoa.groupby(["modelo", "metodo"]).median().rename(columns=lambda c: c + " (mediana entre pessoas)")
+    resumo["pessoas"] = por_pessoa.groupby(["modelo", "metodo"]).size()
+    custos = sem.pivot_table(index=["modelo", "subject", "semente"], columns="metodo", values="custo")
+    vence = (custos["AG"] < custos["Busca aleatória"] - 1e-9).groupby("modelo").mean().mul(100)
+    resumo["AG_vence_em_%_das_execucoes"] = np.nan
+    for modelo, v in vence.items():
+        resumo.loc[(modelo, "AG"), "AG_vence_em_%_das_execucoes"] = v
+    resumo.to_csv(RES / "rigor_sementes_resumo.csv", float_format="%.4f")
+    return resumo
 
 
 # ------------------------------------------------------------------ figuras
@@ -343,16 +379,7 @@ def main():
     tempos["sementes_e_lp_s"] = time.perf_counter() - t
     sem = pd.DataFrame(linhas)
     sem.to_csv(RES / "rigor_sementes.csv", index=False, float_format="%.5f")
-    por_pessoa = sem.groupby(["modelo", "metodo", "subject"]).agg(
-        melhor=("custo", "min"), mediana=("custo", "median"), dp=("custo", "std"),
-        pct_mediano=("pct_do_otimo", "median"), pct_min=("pct_do_otimo", "min"),
-        tempo=("tempo_s", "mean"), plausivel=("plausivel", "mean"), avaliacoes=("avaliacoes", "mean"),
-        geracoes=("geracoes", "median"))
-    resumo = por_pessoa.groupby(["modelo", "metodo"]).median().rename(columns=lambda c: c + " (mediana entre pessoas)")
-    resumo["pessoas"] = por_pessoa.groupby(["modelo", "metodo"]).size()
-    vitorias = sem.pivot_table(index=["modelo", "subject", "semente"], columns="metodo", values="custo")
-    resumo["AG_vence_em_%_das_execucoes"] = (vitorias["AG"] < vitorias["Busca aleatória"] - 1e-9).groupby("modelo").mean().mul(100).reindex(resumo.index, level="modelo")
-    resumo.to_csv(RES / "rigor_sementes_resumo.csv", float_format="%.4f")
+    resumo = resumir_sementes(sem)
     print(resumo.round(3).T.to_string())
 
     t = time.perf_counter()
@@ -377,14 +404,7 @@ def main():
     tempos["cruzamentos_s"] = time.perf_counter() - t
     print(cz.groupby(["modo", "cruzamento"])[["hipervolume", "tem_viavel"]].median().round(4).to_string())
 
-    # Exemplo legível de cardápio
-    rec = recomendar(series[EXEMPLO], modelo=prod, modo="cardapio")
-    texto = [f"# Exemplo de cardápio — {EXEMPLO} (modo cardápio, semente {C.SEMENTE})", ""]
-    for nome, r in rec.reducoes.iterrows():
-        texto += [f"## {nome}: redução prevista pelo modelo {r.reducao_prevista:.1f} mg/dL "
-                  f"(faixa de 80%: {r.faixa_inf_80:.1f} a {r.faixa_sup_80:.1f}), esforço {100 * r.esforco:.0f}%", ""]
-        texto += [f"- {linha}" for linha in rec.cardapios[nome]["texto"]] + [""]
-    (RES / "exemplo_cardapio.md").write_text("\n".join(texto))
+    exemplo_cardapio(series[EXEMPLO], prod)
 
     figuras(series[EXEMPLO], prod)
     figura_varredura()
@@ -393,12 +413,24 @@ def main():
     tempos["total_s"] = round(time.perf_counter() - t0, 1)
     (RES / "rigor_execucao.json").write_text(json.dumps({
         "tempos": tempos, "nucleos": os.cpu_count(), "n_participantes": len(ids), "n_sementes": N_SEMENTES,
-        "orcamento_varredura": ORCAMENTO_VARREDURA, "exemplo": EXEMPLO}, indent=2, ensure_ascii=False))
+        "orcamento_varredura": ORCAMENTO_VARREDURA, "exemplo": EXEMPLO,
+        "definicao_pct_do_otimo": "100 × (custo_manter − custo_método) / (custo_manter − custo_linprog), "
+                                  "custo = glicose prevista + 10 × esforço",
+        "ag_padrao": {"populacao": C.POPULACAO, "taxa_mutacao": C.TAXA_MUTACAO, "torneio": C.TORNEIO},
+        "nsga_objetivos_por_modo": C.N_OBJETIVOS_NSGA}, indent=2, ensure_ascii=False))
     print(json.dumps(tempos, indent=2))
     return 0
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--resumos"]:          # refaz resumo, exemplo e figuras a partir dos CSVs salvos
+        coorte = preparar_coorte()
+        resumir_sementes(pd.read_csv(RES / "rigor_sementes.csv"))
+        exemplo_cardapio(serie_d1_d6(coorte, EXEMPLO), carregar_modelo())
+        figuras(serie_d1_d6(coorte, EXEMPLO), carregar_modelo())
+        figura_varredura()
+        figura_sensibilidade()
+        sys.exit(0)
     if sys.argv[1:] == ["--figuras"]:
         coorte = preparar_coorte()
         figuras(serie_d1_d6(coorte, EXEMPLO), carregar_modelo())

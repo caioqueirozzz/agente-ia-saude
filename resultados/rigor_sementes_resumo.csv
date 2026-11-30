@@ -1,5 +1,5 @@
 modelo,metodo,melhor (mediana entre pessoas),mediana (mediana entre pessoas),dp (mediana entre pessoas),pct_mediano (mediana entre pessoas),pct_min (mediana entre pessoas),tempo (mediana entre pessoas),plausivel (mediana entre pessoas),avaliacoes (mediana entre pessoas),geracoes (mediana entre pessoas),pessoas,AG_vence_em_%_das_execucoes
-Linear 15 genes (antigo),AG,101.1389,101.1653,0.0133,99.5660,99.3195,0.3475,1.0000,3622.2500,118.2500,44,100.0000
-Linear 15 genes (antigo),Busca aleatória,102.8750,103.5228,0.2913,77.4643,74.0342,0.2890,1.0000,3622.2500,118.2500,44,100.0000
-Produção (só carboidratos),AG,103.1090,103.1302,0.0155,99.1857,98.7738,0.2968,1.0000,3175.2500,103.5000,44,100.0000
-Produção (só carboidratos),Busca aleatória,104.1418,104.4851,0.1493,82.4691,78.0912,0.2428,1.0000,3175.2500,103.5000,44,100.0000
+Linear 15 genes (antigo),AG,101.1299,101.1511,0.0141,99.7176,99.3885,0.3001,1.0000,1753.0500,122.7500,44,100.0000
+Linear 15 genes (antigo),Busca aleatória,102.8750,103.5880,0.4680,76.5740,66.7675,0.2531,1.0000,1753.0500,122.7500,44,
+Produção (só carboidratos),AG,103.0914,103.1179,0.0158,99.3246,98.9312,0.2783,1.0000,1681.6500,118.2500,44,100.0000
+Produção (só carboidratos),Busca aleatória,104.1605,104.5106,0.1885,81.6166,76.4190,0.2392,1.0000,1681.6500,118.2500,44,

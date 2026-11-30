@@ -1,0 +1,69 @@
+{
+  "regra": "por modo: 2 objetivos se a mediana da correlação por pessoa > 0.9",
+  "correlacao": {
+    "cardapio": {
+      "pessoas_com_frente": 29,
+      "mediana": 0.5023630120454029,
+      "p25": 0.08646782752002527,
+      "minimo": -0.6286528925836722,
+      "pessoas_acima_de_0_9": 0
+    },
+    "quantidades": {
+      "pessoas_com_frente": 32,
+      "mediana": 0.9525491071254106,
+      "p25": 0.9499844916082263,
+      "minimo": 0.7623711699151486,
+      "pessoas_acima_de_0_9": 30
+    }
+  },
+  "n_objetivos_por_modo": {
+    "cardapio": 3,
+    "quantidades": 2
+  },
+  "verificacao_2x3_objetivos": {
+    "quantidades": {
+      "pessoas": 32,
+      "intenso_mediano_2": 8.91039874899319,
+      "intenso_mediano_3": 8.91039874899319,
+      "hipervolume_mediano_2": 3.2972860231096877,
+      "hipervolume_mediano_3": 3.2723161544994457,
+      "pessoas_hv_2_maior": 31
+    },
+    "cardapio": {
+      "pessoas": 30,
+      "intenso_mediano_2": 6.062696068489896,
+      "intenso_mediano_3": 6.159685553433702,
+      "hipervolume_mediano_2": 1.8881941398867217,
+      "hipervolume_mediano_3": 1.9082068176422768,
+      "pessoas_hv_2_maior": 12
+    }
+  },
+  "mahalanobis": {
+    "quantidades": {
+      "pessoas": 32,
+      "avaliacoes": 193920,
+      "avaliacoes_que_violam": 0,
+      "maior_distancia_sobre_limite": 0.8601079296326724
+    },
+    "cardapio": {
+      "pessoas": 32,
+      "avaliacoes_nsga": 193920,
+      "avaliacoes_nsga_que_violam": 1324,
+      "pessoas_com_alguma_violacao": 28,
+      "sorteios_que_cumprem_outras_restricoes": 86,
+      "desses_barrados_por_mahalanobis": 0,
+      "frac_pop_final_sem_restricao_que_violaria_mediana": 0.0,
+      "planos_sem_restricao_que_violariam": 0,
+      "planos_comparados": 84,
+      "diferenca_reducao_mediana_por_plano": {
+        "Conservador": 0.0,
+        "Equilibrado": 0.0,
+        "Intenso": 0.0
+      },
+      "diferenca_reducao_maxima": 1.9555447485404613,
+      "pessoas_com_diferenca_maior_que_0_5": 7
+    }
+  },
+  "tempo_s": 86.9,
+  "nucleos": 16
+}

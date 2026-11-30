@@ -78,7 +78,7 @@ class Cardapio:
         with np.errstate(divide="ignore", invalid="ignore"):
             d = self.totais(pop) / p - 1
         d[..., ~livres] = 0.0
-        return np.nan_to_num(d).reshape(len(pop), -1)
+        return np.nan_to_num(d).reshape(len(pop), len(C.GENES))
 
     def repeticoes(self, pop):
         """Excesso de repetições: soma de max(0, vezes − REPETICAO_MAXIMA) por refeição."""

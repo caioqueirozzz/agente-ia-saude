@@ -62,18 +62,25 @@ QUANTIS = (0.05, 0.95)
 PESOS_ENERGIA = np.array([4.0, 4.0, 9.0, 0.0, 0.0])
 PENALIDADE_DESVIO = 10.0
 
-# AG (quantidades, objetivo único)
-POPULACAO = 32
+# AG (quantidades, objetivo único). População, mutação e torneio: melhor configuração da varredura
+# com orçamento fixo (resultados/rigor_varredura.csv). A varredura mede a OTIMIZAÇÃO (% do ótimo do
+# linprog) sobre um modelo já treinado, não a previsão; por isso não gera vazamento.
+POPULACAO = 16
 GERACOES = 200            # máximo; para antes por estagnação
 PACIENCIA_AG = 30         # gerações sem melhora > TOLERANCIA_AG no melhor custo
 TOLERANCIA_AG = 0.01
 EFEITO_NULO = 1e-6        # |efeito| abaixo disso: gene sem efeito no modelo
 ELITES = 2
-TORNEIO = 3
+TORNEIO = 5
 TAXA_MUTACAO = 0.20
 ESCALA_MUTACAO = 0.10
 
-# NSGA-II (Fase 3): objetivos = glicose prevista (saturada), esforço, incerteza da redução
+# NSGA-II (Fase 3): objetivos = glicose prevista (saturada), esforço e incerteza da redução
+# (desvio-padrão entre membros do bootstrap). Regra da revisão, aplicada por modo: se a correlação
+# mediana entre incerteza e esforço nos pontos da frente passar de 0,9, a incerteza sai dos objetivos
+# e fica só na saída (faixa de 80%). Quantidades: 0,95 → 2 objetivos. Cardápio: 0,50 → 3 objetivos.
+# (resultados/fase3_correlacao_incerteza.csv e fase3_ajustes_execucao.json)
+N_OBJETIVOS_NSGA = {"quantidades": 2, "cardapio": 3}
 PISO_GLICOSE = 90.0       # hipótese acadêmica: abaixo disso o custo satura (não premiamos hipoglicemia)
 POPULACAO_NSGA = 60
 GERACOES_NSGA = 100

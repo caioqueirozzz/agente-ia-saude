@@ -130,22 +130,38 @@ jupyter nbconvert --to notebook --execute --inplace Notebooks/04_algoritmo_genet
 
 ## Como executar
 
-**Pacote `cgm/` (em construção):** testado com Python 3.11.2 e as versões de `requirements.txt`.
+**Pacote `cgm/` e app (branch `agente-planejamento`):** testado com Python 3.11.2 e as versões de `requirements.txt`.
 
 ```sh
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest                       # testes com dados sintéticos
-.venv/bin/python -m cgm.treinar_producao         # treina e salva models/modelo_producao.joblib
-.venv/bin/python scripts/exportar_6_dias.py CGMacros-001   # gera data/entradas/CGMacros-001_d1_d6.csv
-.venv/bin/python scripts/rodar_neuroevolucao.py      # Fase 2: LOO aninhado (~3 min em 16 núcleos) → resultados/ e figuras/
+.venv/bin/python -m pytest                           # testes (os do app pulam sem models/ e data/entradas/)
+.venv/bin/python scripts/rodar_neuroevolucao.py      # Fase 2: LOO aninhado (~3 min em 16 núcleos)
+.venv/bin/python scripts/rodar_selecao_linear.py     # seleção de atributos do modelo linear por AG
+.venv/bin/python -m cgm.treinar_producao             # salva models/modelo_producao.joblib e modelo_alternativo.joblib
+.venv/bin/python scripts/exportar_6_dias.py CGMacros-018   # gera data/entradas/CGMacros-018_d1_d6.csv
+.venv/bin/python scripts/rodar_ajustes_fase3.py      # correlação incerteza × esforço e ablação de Mahalanobis
+.venv/bin/python scripts/rodar_rigor_ag.py           # Fase 3C: sementes, linprog, varredura (~5 min)
+.venv/bin/streamlit run app.py                       # demonstração
+.venv/bin/python scripts/capturar_app.py             # prints de cada aba em figuras/app_*.png (usa o Chrome do sistema)
 ```
 
 ```python
 import pandas as pd
 from cgm.recomendador import recomendar
-rec = recomendar(pd.read_csv("data/entradas/CGMacros-001_d1_d6.csv"))
+rec = recomendar(pd.read_csv("data/entradas/CGMacros-018_d1_d6.csv"), modo="quantidades")  # ou "cardapio"
 print(rec.resumo())
 ```
+
+**Rigor do AG de recomendação.** 20 sementes × 44 pessoas, AG de objetivo único (custo = glicose de D9 prevista + 10 × esforço) contra busca aleatória com o mesmo número de avaliações (`resultados/rigor_sementes_resumo.csv`).
+
+| Modelo | AG: % do ótimo | Busca aleatória: % do ótimo | Desvio-padrão do AG entre sementes | AG vence |
+| --- | ---: | ---: | ---: | ---: |
+| Linear com sinais, 15 genes (antigo) | 99,7% | 76,6% | 0,014 mg/dL | 100% das execuções |
+| Produção: linear com sinais, só carboidratos | 99,3% | 81,6% | 0,016 mg/dL | 100% das execuções |
+
+*% do ótimo = (custo de manter − custo do método) / (custo de manter − custo do `linprog`), ou seja, a fração da melhora possível no custo que o método alcança. Mediana entre pessoas da mediana entre sementes. O ótimo exato só existe porque o modelo é linear; no modo cardápio não há solver exato simples.*
+
+**Hiperparâmetros do AG.** População 16, mutação 0,2 e torneio 5 vieram da varredura com orçamento fixo (`figuras/ag_varredura_heatmap.png`). A varredura mede o otimizador (% do ótimo do `linprog` sobre um modelo já treinado), não a previsão: ela não usa a glicose observada de ninguém e por isso não gera vazamento.
 
 **Versão para entrega:** abra o [notebook completo](Notebooks/00_projeto_completo.ipynb) e preencha os campos de identificação. Ele executa as cinco fases em ordem a partir dos CSVs oficiais, sem depender dos outros notebooks nem de artefatos intermediários. Por padrão, lê `cgmacros/CGMacros/`; ajuste `PASTA_CSV` na primeira célula se os dados estiverem em outro local.
 
