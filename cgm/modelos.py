@@ -54,6 +54,7 @@ def _ajustar_sinais(x, y, alpha, sinais):
 class ModeloLinearSinais:
     """Regressão L2 com sinais restritos nos genes (carb/prot/gord ≥ 0; fibra/Fitbit ≤ 0).
 
+    `genes` escolhe quais dos 15 genes entram (None = todos). Genes fora da entrada têm efeito zero.
     Guarda membros bootstrap para medir a incerteza entre ajustes.
     """
     historico: list = field(default_factory=lambda: list(C.HISTORICO_BASICO))
@@ -61,16 +62,24 @@ class ModeloLinearSinais:
     n_bootstrap: int = C.N_BOOTSTRAP_LINEAR
     semente: int = C.SEMENTE
     nome: str = "Linear com sinais"
+    genes: list | None = None
+
+    @property
+    def indices_genes(self):
+        return list(range(len(C.GENES))) if self.genes is None else sorted(self.genes)
 
     def fit(self, tabela):
         h = tabela[self.historico].to_numpy(dtype=float)
         self.medianas_ = np.nanmedian(h, axis=0)
-        x = np.column_stack([h, desvios_observados(tabela)])
+        h = np.where(np.isnan(h), self.medianas_, h)
+        idx = self.indices_genes
+        x = np.column_stack([h, desvios_observados(tabela)[:, idx]])
         y = (tabela[C.ALVO] - tabela[C.BASE]).to_numpy(dtype=float)
-        self.principal_ = _ajustar_sinais(x, y, self.alpha, C.SINAIS)
+        sinais = C.SINAIS[idx]
+        self.principal_ = _ajustar_sinais(x, y, self.alpha, sinais)
         rng = np.random.default_rng(self.semente)
         self.membros_ = [
-            _ajustar_sinais(x[i], y[i], self.alpha, C.SINAIS)
+            _ajustar_sinais(x[i], y[i], self.alpha, sinais)
             for i in (rng.integers(len(x), size=len(x)) for _ in range(self.n_bootstrap))
         ]
         self.n_treino_ = len(x)
@@ -78,7 +87,7 @@ class ModeloLinearSinais:
 
     def _matriz(self, h, desvios):
         h = np.where(np.isnan(h), self.medianas_, h)
-        return np.column_stack([np.tile(h, (len(desvios), 1)), desvios])
+        return np.column_stack([np.tile(h, (len(desvios), 1)), desvios[:, self.indices_genes]])
 
     @staticmethod
     def _delta(ajuste, x):
@@ -98,15 +107,25 @@ class ModeloLinearSinais:
         principal, membros = self.prever_membros(h, desvios)
         return principal, membros.std(axis=0)
 
+    def _efeito(self, ajuste):
+        _, escala, coef, _ = ajuste
+        k = len(self.indices_genes)
+        efeito = np.zeros(len(C.GENES))
+        if k:
+            efeito[self.indices_genes] = coef[-k:] / escala[-k:]
+        return efeito
+
     def efeito_genes(self, h=None, desvios=None):
         """mg/dL por unidade de desvio relativo de cada gene (15,). No linear não depende do ponto."""
-        _, escala, coef, _ = self.principal_
-        return coef[-len(C.GENES):] / escala[-len(C.GENES):]
+        return self._efeito(self.principal_)
+
+    def efeito_membros(self):
+        """(B, 15): efeito de cada gene em cada membro bootstrap."""
+        return np.stack([self._efeito(m) for m in self.membros_])
 
     def coeficientes_genes(self):
         """Efeito em mg/dL de +10% em cada gene (ajuste principal)."""
-        _, escala, coef, _ = self.principal_
-        return pd.Series(0.10 * coef[-len(C.GENES):] / escala[-len(C.GENES):], index=C.GENES)
+        return pd.Series(0.10 * self.efeito_genes(), index=C.GENES)
 
 
 def prever_tabela(modelo, tabela):
