@@ -2,7 +2,11 @@
 
 Saída: resultados/coorte_recomendacoes.csv (uma linha por pessoa × modo × plano) e
 resultados/coorte_execucao.json (contagens, medianas e tempo).
-Os participantes de treino estão dentro do ajuste do modelo: isto descreve o comportamento do agente
+Situação de cada pessoa em relação ao treino:
+- "no treino": um dos 39 casos completos (casos_completos), os únicos que entraram no ajuste;
+- "elegível, mas sem atributos completos: o modelo não viu": tem D1–D9, mas falta algum gene ou o alvo;
+- "fora do treino": não tem 9 dias seguidos (CGMacros-018).
+Quem está no treino está dentro do ajuste do modelo: isto descreve o comportamento do agente
 (status, reduções previstas, largura das faixas, tempo), não a qualidade da previsão.
 
 Uso: python scripts/rodar_coorte.py
@@ -19,10 +23,11 @@ import pandas as pd  # noqa: E402
 
 from cgm import config as C  # noqa: E402
 from cgm.coorte import preparar_coorte, serie_d1_d6  # noqa: E402
-from cgm.modelos import carregar_modelo  # noqa: E402
+from cgm.modelos import carregar_modelo, casos_completos  # noqa: E402
 from cgm.recomendador import recomendar  # noqa: E402
 
 RES = C.RAIZ / "resultados"
+SITUACOES = ["no treino", "elegível, mas sem atributos completos: o modelo não viu", "fora do treino"]
 
 
 def main():
@@ -31,6 +36,12 @@ def main():
     modelo = carregar_modelo()
     janelas = coorte.janelas.set_index("subject")
     ids = janelas.index[janelas.elegivel_inferencia].tolist()
+    no_treino = set(casos_completos(coorte.tabela).index)
+
+    def situacao(s):
+        if s in no_treino:
+            return SITUACOES[0]
+        return SITUACOES[1] if janelas.loc[s, "elegivel_treino"] else SITUACOES[2]
     linhas, tipicos, manter_q = [], [], {}
     for s in ids:
         serie = serie_d1_d6(coorte, s)
@@ -39,7 +50,7 @@ def main():
             rec = recomendar(serie, modelo=modelo, modo=modo)
             tempo = time.perf_counter() - t
             base = {"subject": s, "modo": modo, "status": rec.status, "motivo": rec.motivo, "tempo_s": tempo,
-                    "em_treino": bool(janelas.loc[s, "elegivel_treino"]),
+                    "situacao_treino": situacao(s),
                     "glicose_manter": (rec.previsoes.loc["Manter hábito", "glicose_d9_prevista"]
                                        if rec.previsoes is not None else np.nan)}
             if modo == "cardapio" and rec.diferenca_tipico:
@@ -90,7 +101,10 @@ def main():
               "glicose_manter_diferenca_absoluta_mediana": float(t["dif_glicose_manter"].abs().median()),
               "combinacoes_medianas": float(t["combinacoes"].median()),
               "combinacoes_max": int(t["combinacoes"].max())}
-    saida = {"pessoas": len(ids), "resumo": resumo, "cardapio_tipico_vs_dia_medio": tipico, "tempo_total_s": round(time.perf_counter() - t0, 1)}
+    sit = d.drop_duplicates("subject").set_index("subject")["situacao_treino"]
+    saida = {"pessoas": len(ids), "situacao_treino": {k: sorted(sit.index[sit.eq(k)]) if k != SITUACOES[0]
+                                                      else int(sit.eq(k).sum()) for k in SITUACOES},
+             "resumo": resumo, "cardapio_tipico_vs_dia_medio": tipico, "tempo_total_s": round(time.perf_counter() - t0, 1)}
     (RES / "coorte_execucao.json").write_text(json.dumps(saida, indent=2, ensure_ascii=False))
     print(json.dumps(saida, indent=2, ensure_ascii=False))
     return 0

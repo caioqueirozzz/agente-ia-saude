@@ -11,7 +11,7 @@
 7. Cruzamento por blocos diários × aritmético (NSGA-II, quantidades) e 1 ponto × 2 pontos × por dia
    (cardápio), medidos por hipervolume 2D (glicose prevista × esforço).
 
-Os participantes de treino estão dentro do ajuste do modelo de produção: aqui medimos a qualidade da
+Os 39 casos completos (o treino) estão dentro do ajuste do modelo de produção: aqui medimos a qualidade da
 OTIMIZAÇÃO sobre um modelo fixo, não a qualidade da previsão.
 
 Uso: python scripts/rodar_rigor_ag.py
@@ -40,7 +40,7 @@ from scipy.optimize import linprog  # noqa: E402
 from cgm import ag, nsga2  # noqa: E402
 from cgm import explicar as E  # noqa: E402
 from cgm import config as C  # noqa: E402
-from cgm.cardapio import montar_cardapio  # noqa: E402
+from cgm.cardapio import montar_cardapio, mudanca_relativa  # noqa: E402
 from cgm.coorte import preparar_coorte, serie_d1_d6  # noqa: E402
 from cgm.modelos import ModeloLinearSinais, anexar_contexto_treino, carregar_modelo, casos_completos  # noqa: E402
 from cgm.recomendador import (Recomendacao, avaliador_cardapio, contexto_cardapio, nsga_cardapio, nsga_quantidades, otimizar_quantidades,  # noqa: E402
@@ -239,7 +239,8 @@ def exemplo_cardapio(serie, modelo):
     ref = rec.referencia.iloc[0]
     padrao = rec.padrao["padrao_d1_d6"]
     texto = [f"# Exemplo de cardápio — {EXEMPLO} (modo cardápio, semente {C.SEMENTE})", "",
-             "Pessoa que o modelo nunca viu (só tem 6 dias completos seguidos).", "",
+             "Pessoa que o modelo nunca viu (só tem 8 dias completos seguidos; o treino exige 9).", "",
+             f"Faixa de 80% da redução = incerteza do ajuste do modelo (bootstrap pareado). {C.AVISO_FAIXA_REDUCAO}", "",
              "## Cardápio típico (o \"manter\" do modo cardápio)", "",
              f"Combinação de uma refeição registrada por vaga cujos totais ficam mais perto do dia médio de D1–D6 "
              f"(busca exaustiva em {rec.diferenca_tipico['combinacoes']} combinações).", ""]
@@ -253,16 +254,16 @@ def exemplo_cardapio(serie, modelo):
         "Esforço = fração de vagas trocadas + 0,5 × média das mudanças nos totais (desempate).", ""]
     for nome, r in rec.reducoes.iterrows():
         texto += [E.virgula(f"## {nome}: redução prevista pelo modelo {r.reducao_prevista:.1f} mg/dL "
-                            f"(faixa de 80%: {r.faixa_inf_80:.1f} a {r.faixa_sup_80:.1f}), "
+                            f"(faixa de 80% da redução: {r.faixa_inf_80:.1f} a {r.faixa_sup_80:.1f}), "
                             f"esforço {100 * r.esforco:.0f}%"), ""]
         texto += [f"- {linha}" for linha in rec.cardapios[nome]["texto"]] + ["", "Por quê:", ""]
         texto += [f"- {f}" for f in rec.explicacoes[nome]] + [""]
-    x = (livre.desvios["Intenso"] - livre.contexto.x_manter).reshape(len(C.FUTURO), len(C.MEDIDAS))
+    x = mudanca_relativa(livre.desvios["Intenso"], livre.contexto.x_manter).reshape(len(C.FUTURO), len(C.MEDIDAS))
     r = livre.reducoes.loc["Intenso"]
     texto += ["## Comparação: limite por gene liberado", "",
               E.virgula(f"Sem o limite de ±{100 * C.DESVIO_MAXIMO:.0f}%, o Intenso prevê {r.reducao_prevista:.1f} mg/dL "
-              f"(faixa de 80%: {r.faixa_inf_80:.1f} a {r.faixa_sup_80:.1f}) e chega a "
-              f"{100 * x[:, 0].min():+.0f}% de carboidratos num dia em relação ao cardápio típico (em fração do padrão). "
+              f"(faixa de 80% da redução: {r.faixa_inf_80:.1f} a {r.faixa_sup_80:.1f}) e chega a "
+              f"{100 * x[:, 0].min():+.0f}% de carboidratos num dia em relação ao cardápio típico. "
               "Fora de ±30% o modelo extrapola."), ""]
     (RES / "exemplo_cardapio.md").write_text("\n".join(texto))
 

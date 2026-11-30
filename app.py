@@ -247,20 +247,20 @@ with abas[3]:
             p = rec.previsoes.loc["Manter hábito"]
             st.metric("Glicose média de D9 prevista pelo modelo, mantendo o hábito",
                       f"{num(p.glicose_d9_prevista)} mg/dL")
-            st.caption(f"Faixa de 80%: {num(p.faixa_inf_80)} a {num(p.faixa_sup_80)} mg/dL.")
+            st.caption(f"Intervalo de previsão de 80%: {num(p.faixa_inf_80)} a {num(p.faixa_sup_80)} mg/dL.")
     elif rec.status == "abstencao":
         st.warning(f"Sem recomendação: {rec.motivo}")
     else:
         manter = rec.previsoes.loc["Manter hábito"]
         st.caption(f"Mantendo {'o hábito' if rec.modo == 'quantidades' else 'o cardápio típico'}, glicose média de D9 "
                    f"prevista pelo modelo: **{num(manter.glicose_d9_prevista)} "
-                   f"mg/dL** (faixa de 80%: {num(manter.faixa_inf_80)} a {num(manter.faixa_sup_80)}).")
+                   f"mg/dL** (intervalo de previsão de 80%: {num(manter.faixa_inf_80)} a {num(manter.faixa_sup_80)}).")
         colunas = st.columns(3)
         for col, (nome, r) in zip(colunas, rec.reducoes.iterrows()):
             with col:
                 st.markdown(f"#### {nome}")
                 st.metric("Redução prevista pelo modelo", f"{num(r.reducao_prevista)} mg/dL")
-                st.caption(f"Faixa de 80%: {num(r.faixa_inf_80)} a {num(r.faixa_sup_80)} mg/dL · "
+                st.caption(f"Faixa de 80% da redução: {num(r.faixa_inf_80)} a {num(r.faixa_sup_80)} mg/dL · "
                            f"esforço {num(100 * r.esforco, 0)}%")
                 plano = rec.planos[nome]
                 with np.errstate(divide="ignore", invalid="ignore"):
@@ -315,8 +315,8 @@ with abas[3]:
         rotulos = destaque.mark_text(align="left", dx=9, dy=-9, color="#333").encode(text="plano:N")
         st.altair_chart((pontos + destaque + rotulos).properties(height=320), use_container_width=True)
         st.caption(f"{rec.parada['n_frente']} pontos viáveis na frente, {rec.parada['avaliacoes']} avaliações. "
-                   "A faixa de 80% da redução é pareada: as previsões de manter e do plano vêm do mesmo "
-                   "membro do bootstrap.")
+                   f"{C.NOME_FAIXA_REDUCAO[0].upper() + C.NOME_FAIXA_REDUCAO[1:]}: as previsões de manter e do "
+                   f"plano vêm do mesmo membro do bootstrap. {C.AVISO_FAIXA_REDUCAO}")
         if rec.avisos:
             with st.expander("Avisos"):
                 for a in rec.avisos:
@@ -386,9 +386,10 @@ with abas[5]:
         c1, c2, c3 = st.columns(3)
         c1.metric("Glicose média de D9 prevista", f"{num(p.glicose_d9_prevista)} mg/dL",
                   f"{num(-r.reducao_prevista)} mg/dL vs. manter", delta_color="inverse")
-        c1.caption(f"Faixa de 80%: {num(p.faixa_inf_80)} a {num(p.faixa_sup_80)} mg/dL")
+        c1.caption(f"Intervalo de previsão de 80%: {num(p.faixa_inf_80)} a {num(p.faixa_sup_80)} mg/dL")
         c2.metric("Redução prevista pelo modelo", f"{num(r.reducao_prevista)} mg/dL")
-        c2.caption(f"Faixa de 80% pareada: {num(r.faixa_inf_80)} a {num(r.faixa_sup_80)}")
+        c2.caption(f"Faixa de 80% da redução (incerteza do ajuste, bootstrap pareado): "
+                   f"{num(r.faixa_inf_80)} a {num(r.faixa_sup_80)}. {C.AVISO_FAIXA_REDUCAO}")
         pesos = C.PESOS_ENERGIA * np.nan_to_num(ctx.padrao.to_numpy(dtype=float))
         energia_dia = x @ pesos / pesos.sum()
         c3.metric("Esforço", f"{num(100 * np.abs(xv).mean(), 1)}%")
@@ -453,7 +454,7 @@ with abas[6]:
         st.markdown(
             f"- **2 objetivos nos dois modos:** incerteza e esforço têm correlação mediana de {num(cq['mediana'], 2)} "
             f"nos pontos da frente no modo quantidades e de {num(cc['mediana'], 2)} no cardápio. A incerteza saiu dos "
-            "objetivos para a fronteira ficar em 2D e continua em cada plano como faixa de 80%.\n"
+            "objetivos para a fronteira ficar em 2D e continua em cada plano como faixa de 80% da redução.\n"
             f"- **Mahalanobis, quantidades:** {mq['avaliacoes_que_violam']} de {milhar(mq['avaliacoes'])} avaliações violaram "
             "a restrição: os limites de ±30% seguram antes.\n"
             f"- **Mahalanobis, cardápio:** {milhar(mc['avaliacoes_nsga_que_violam'])} de {milhar(mc['avaliacoes_nsga'])} avaliações "

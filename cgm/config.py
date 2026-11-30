@@ -78,9 +78,15 @@ ESCALA_MUTACAO = 0.10
 # NSGA-II (Fase 3): objetivos = glicose prevista (saturada) e esforço, nos dois modos. A incerteza da
 # redução (desvio-padrão entre membros do bootstrap) foi o 3º objetivo; saiu porque acompanha o esforço
 # (correlação na frente em resultados/fase3_correlacao_incerteza.csv) e porque uma fronteira 2D é mais
-# fácil de explicar. Continua na saída como faixa de 80% de cada plano. Comparação 2 × 3 objetivos:
+# fácil de explicar. Continua na saída como faixa de 80% da redução de cada plano. Comparação 2 × 3 objetivos:
 # resultados/fase3_objetivos_2x3.csv.
 N_OBJETIVOS_NSGA = 2
+# Nomes das faixas (app, resumo, README): a glicose de cada cenário tem um intervalo de previsão; a
+# redução tem uma faixa que mede só a incerteza do ajuste (bootstrap pareado).
+NOME_INTERVALO = "intervalo de previsão de 80%"
+NOME_FAIXA_REDUCAO = "faixa de 80% da redução (incerteza do ajuste do modelo, bootstrap pareado)"
+AVISO_FAIXA_REDUCAO = ("A faixa da redução não inclui o erro do modelo comum aos dois cenários nem mede o "
+                       "efeito real.")
 PISO_GLICOSE = 90.0       # hipótese acadêmica: abaixo disso o custo satura (não premiamos hipoglicemia)
 POPULACAO_NSGA = 60
 GERACOES_NSGA = 100

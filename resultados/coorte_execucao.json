@@ -1,5 +1,17 @@
 {
   "pessoas": 44,
+  "situacao_treino": {
+    "no treino": 39,
+    "elegível, mas sem atributos completos: o modelo não viu": [
+      "CGMacros-001",
+      "CGMacros-016",
+      "CGMacros-019",
+      "CGMacros-033"
+    ],
+    "fora do treino": [
+      "CGMacros-018"
+    ]
+  },
   "resumo": {
     "cardapio": {
       "status": {
@@ -7,23 +19,23 @@
         "manter": 15
       },
       "reducao_mediana": {
-        "Conservador": 2.462,
-        "Equilibrado": 4.397,
-        "Intenso": 5.66
+        "Conservador": 2.677,
+        "Equilibrado": 5.092,
+        "Intenso": 5.855
       },
       "esforco_mediano": {
-        "Conservador": 0.0909,
-        "Equilibrado": 0.156,
-        "Intenso": 0.2042
+        "Conservador": 0.0776,
+        "Equilibrado": 0.1834,
+        "Intenso": 0.2248
       },
-      "largura_pareada_mediana": 5.006826792639205,
-      "largura_marginal_mediana": 33.767106495198945,
-      "tempo_mediano_s": 0.6598747844991522,
-      "tempo_max_s": 0.8303856289985561,
+      "largura_pareada_mediana": 5.2255176521958475,
+      "largura_marginal_mediana": 33.65626285643921,
+      "tempo_mediano_s": 0.6247438125001281,
+      "tempo_max_s": 0.667395698999826,
       "trocas_medianas": {
         "Conservador": 1.0,
         "Equilibrado": 2.0,
-        "Intenso": 2.0
+        "Intenso": 3.0
       }
     },
     "quantidades": {
@@ -42,9 +54,9 @@
         "Intenso": 0.0498
       },
       "largura_pareada_mediana": 5.751172095873763,
-      "largura_marginal_mediana": 34.068245827026225,
-      "tempo_mediano_s": 0.34523849850029364,
-      "tempo_max_s": 0.5378228819990909
+      "largura_marginal_mediana": 34.00415147444189,
+      "tempo_mediano_s": 0.3293906560002142,
+      "tempo_max_s": 0.35230103399953805
     }
   },
   "cardapio_tipico_vs_dia_medio": {
@@ -53,10 +65,10 @@
     "carboidratos_mediana": 0.011800631497666636,
     "pessoas_com_energia_fora_de_10pct": 4,
     "pessoas_com_refeicoes_extras": 2,
-    "glicose_manter_cardapio_menos_quantidades_mediana": 0.33053943424988574,
+    "glicose_manter_cardapio_menos_quantidades_mediana": 0.37044944664437196,
     "glicose_manter_diferenca_absoluta_mediana": 0.9053936770972086,
     "combinacoes_medianas": 1065.0,
     "combinacoes_max": 291600
   },
-  "tempo_total_s": 37.2
+  "tempo_total_s": 33.4
 }

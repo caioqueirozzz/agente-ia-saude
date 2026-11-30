@@ -30,7 +30,7 @@ Caio fala ~7 min e Roberto ~7 min 15 s. A demonstração é o ponto de risco: se
 ## 1. O problema — *Caio* (0:45)
 
 - Entrada: seis dias de uma pessoa (D1–D6), com glicose do Libre, refeições com macros e gasto do Fitbit.
-- Saída: um plano para D7–D9 que reduza a **glicose média de D9 prevista pelo modelo**, em três versões (Conservador, Equilibrado e Intenso), cada uma com faixa de 80% e explicação.
+- Saída: um plano para D7–D9 que reduza a **glicose média de D9 prevista pelo modelo**, em três versões (Conservador, Equilibrado e Intenso), cada uma com a faixa de 80% da redução (incerteza do ajuste do modelo, bootstrap pareado) e uma explicação.
 - Aviso único: é uma previsão de um modelo observacional com 39 pessoas, não efeito causal nem orientação médica.
 
 ## 2. Dados e limpeza — *Caio* (1:00)
@@ -96,7 +96,7 @@ Figura: `figuras/ag_pareto_exemplo.png`.
 
 - **Dois objetivos:** a glicose de D9 prevista (saturada no piso de 90 mg/dL) e o esforço.
   - A incerteza era o 3º objetivo. Saiu porque acompanha o esforço (correlação de 0,95 no modo quantidades) e porque uma fronteira 2D se explica melhor.
-  - Ela continua em cada plano como faixa de 80%.
+  - Ela continua em cada plano como faixa de 80% da redução. A faixa da redução não inclui o erro do modelo comum aos dois cenários nem mede o efeito real.
 - **Restrições:**
   - ±30% por medida e por dia;
   - faixa do treino;
@@ -114,12 +114,18 @@ Plano B: `figuras/app_evolucao.png`, `app_planos.png`, `app_porque.png`, `app_si
 
 **1. Otimizar e ver os planos (~1:15).** Abrir o app (o 018 já vem carregado), clicar em **Otimizar** na aba Evolução ao vivo (~1 s) e ir para **Planos**.
 
-| Modo | Plano | Redução prevista | Faixa de 80% | O que muda |
+| Modo | Plano | Redução prevista | Faixa de 80% da redução | O que muda |
 | --- | --- | ---: | ---: | --- |
 | Quantidades | Conservador | 2,3 mg/dL | 0,9 a 3,6 | carboidratos de D7 −11% |
 | Quantidades | Equilibrado | 5,4 mg/dL | 2,1 a 8,5 | carboidratos de D7 −25% |
 | Quantidades | Intenso | 8,9 mg/dL | 4,4 a 13,5 | carboidratos −30% em D7 e D8 |
 | Cardápio (se der tempo) | Conservador | 3,8 mg/dL | — | uma troca: no lanche da tarde de D7, o lanche do D1 (16 g de carboidrato) no lugar do típico (57 g) |
+
+**Segunda opção de pessoa nunca vista** (se perguntarem, ou se o 018 der problema).
+- O `CGMacros-001` tem 9 dias, mas falta a fibra de D9; por isso não está nos 39 casos do treino.
+- Para usá-lo, gerar o arquivo com `python scripts/exportar_6_dias.py CGMacros-001` e enviar `data/entradas/CGMacros-001_d1_d6.csv` em "Enviar CSV".
+- No modo quantidades: Conservador 2,2, Equilibrado 4,7 e Intenso 7,5 mg/dL. No cardápio, o Conservador troca 1 refeição (2,1 mg/dL).
+- Para mostrar o "manter": o `CGMacros-019` (também nunca visto) tem previsão de 86,6 mg/dL e recebe "glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida".
 
 **2. Mostrar o "Por quê?" (~0:30).** No Equilibrado, carboidratos respondem pela redução inteira.
 
@@ -175,4 +181,4 @@ Figuras: `figuras/ag_varredura_heatmap.png`, `figuras/ag_convergencia_diversidad
 ## 12. Conclusão — *Caio e Roberto* (0:30)
 
 - *Caio:* o AG apareceu três vezes. Escolheu a rede (e mostrou o otimismo), escolheu os atributos do linear (só carboidratos) e montou os planos, chegando a 99% do ótimo onde dá para medir.
-- *Roberto:* o agente entrega três planos explicados em ~1 s, com faixa pareada, e se recusa a recomendar quando a previsão já está abaixo do piso. Tudo é reproduzível pelos scripts e pelo notebook.
+- *Roberto:* o agente entrega três planos explicados em ~1 s, com a faixa de 80% da redução (bootstrap pareado), e se recusa a recomendar quando a previsão já está abaixo do piso. Tudo é reproduzível pelos scripts e pelo notebook.

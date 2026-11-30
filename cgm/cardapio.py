@@ -22,6 +22,16 @@ from . import ag
 from . import config as C
 from .atributos import refeicoes_validas
 
+def mudanca_relativa(x, x0):
+    """Mudança relativa em relação a "manter": (1 + x) / (1 + x0) − 1, com x e x0 em desvio relativo ao
+    dia médio. Onde 1 + x0 ≤ 0 (manter sem a medida), devolve 0. Usada nos limites por medida, nas
+    restrições ativas e nas explicações do cardápio, para os três usarem o mesmo cálculo."""
+    x, x0 = np.broadcast_arrays(np.asarray(x, dtype=float), np.asarray(x0, dtype=float))
+    base = 1.0 + x0
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return np.where(base > 0, (1.0 + x) / np.where(base > 0, base, 1.0) - 1.0, 0.0)
+
+
 NOMES_TIPO = {"breakfast": "café da manhã", "lunch": "almoço", "dinner": "jantar", "snack": "lanche"}
 ORDEM_TIPO = ["breakfast", "lunch", "snack", "dinner"]
 PULAVEIS = {"snack"}

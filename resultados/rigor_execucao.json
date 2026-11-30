@@ -1,10 +1,10 @@
 {
   "tempos": {
-    "sementes_e_lp_s": 59.2,
-    "varredura_s": 20.5,
-    "sensibilidade_estrategias_s": 9.6,
-    "cruzamentos_s": 224.1,
-    "total_s": 319.2
+    "sementes_e_lp_s": 67.6,
+    "varredura_s": 22.3,
+    "sensibilidade_estrategias_s": 9.9,
+    "cruzamentos_s": 232.2,
+    "total_s": 337.2
   },
   "nucleos": 16,
   "n_participantes": 44,

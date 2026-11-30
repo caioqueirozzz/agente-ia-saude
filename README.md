@@ -1,6 +1,6 @@
 # Agente de planejamento D7–D9 (CGMacros)
 
-O agente recebe seis dias de uma pessoa (D1–D6: glicose do Libre, refeições com macros e gasto do Fitbit) e devolve três planos para os três dias seguintes (D7–D9): Conservador, Equilibrado e Intenso. Cada plano vem com a redução da glicose média de D9 **prevista pelo modelo**, uma faixa de 80% e uma explicação. O algoritmo genético aparece duas vezes: primeiro para escolher o modelo (neuroevolução e seleção de atributos), depois para montar os planos (NSGA-II).
+O agente recebe seis dias de uma pessoa (D1–D6: glicose do Libre, refeições com macros e gasto do Fitbit) e devolve três planos para os três dias seguintes (D7–D9): Conservador, Equilibrado e Intenso. Cada plano vem com a redução da glicose média de D9 **prevista pelo modelo**, uma faixa de 80% da redução (incerteza do ajuste do modelo, bootstrap pareado) e uma explicação. O algoritmo genético aparece duas vezes: primeiro para escolher o modelo (neuroevolução e seleção de atributos), depois para montar os planos (NSGA-II).
 
 Usamos o [CGMacros v1.0.0](https://doi.org/10.13026/3z8q-x658) (PhysioNet). As reduções são previsões de um modelo observacional treinado com 39 pessoas, não efeito causal nem orientação médica.
 
@@ -45,8 +45,11 @@ print(rec.resumo())
 
 1. **Dados** (`cgm/dados.py`)
    - Um dia é válido com ≥ 80% dos minutos com Libre e ≥ 1 refeição registrada.
-   - Para treinar, a pessoa precisa de 9 dias válidos seguidos: são 43 de 45, e 39 têm todos os atributos. Para receber recomendação bastam 6 dias: são 44.
-   - O `CGMacros-018` tem 8 dias seguidos, então fica fora do treino. É a pessoa da demonstração.
+   - Para treinar, a pessoa precisa de 9 dias válidos seguidos e de todos os atributos. Para receber recomendação bastam 6 dias: são 44 pessoas.
+   - Situação de cada pessoa em relação ao treino:
+     - **no treino:** 39 casos completos, os únicos que entram em qualquer ajuste;
+     - **elegível, mas sem atributos completos (o modelo não viu):** `CGMacros-001` (falta fibra de D9), `CGMacros-016` e `CGMacros-019` (faltam fibras de D7–D9) e `CGMacros-033` (falta Fitbit de D9);
+     - **fora do treino:** `CGMacros-018`, que tem 8 dias seguidos. É a pessoa da demonstração. O `CGMacros-007` não tem nenhum dia válido.
 2. **Atributos** (`cgm/atributos.py`)
    - O histórico de D1–D6 tem 8 atributos: média, desvio e tendência da glicose, carboidratos, refeições, horários e Fitbit.
    - Os genes são os 5 totais diários (carboidratos, proteínas, gorduras, fibras e Fitbit) em D7, D8 e D9, medidos como desvio relativo ao padrão da própria pessoa.
@@ -75,7 +78,7 @@ print(rec.resumo())
 **Vazamento:**
 - A pessoa de teste nunca entra em escala, imputação, seleção, hiperparâmetros, neuroevolução nem limites do AG.
 - Na inferência, nenhuma função do recomendador lê D7–D9.
-- A faixa do modelo usa resíduos das dobras externas.
+- O intervalo de previsão usa resíduos das dobras externas.
 
 ## Resultados
 
@@ -127,26 +130,26 @@ print(rec.resumo())
   - no modo quantidades, o cruzamento por blocos diários venceu o aritmético em hipervolume em 32 de 44 pessoas;
   - no cardápio, só 0,05% dos cardápios sorteados ao acaso são viáveis, contra 100% da população final do NSGA-II.
 - **2 objetivos, não 3:**
-  - a incerteza saiu dos objetivos porque, no modo quantidades, a correlação dela com o esforço nos pontos da frente é 0,95; no cardápio é 0,46, e mesmo assim preferimos uma fronteira 2D, que é mais fácil de explicar;
-  - o custo medido no cardápio é de 6,03 contra 6,32 de hipervolume mediano; 2 objetivos venceram em 6 de 31 pessoas (`resultados/fase3_objetivos_2x3.csv`);
-  - a incerteza continua em cada plano como faixa de 80%.
+  - a incerteza saiu dos objetivos porque, no modo quantidades, a correlação dela com o esforço nos pontos da frente é 0,95; no cardápio é 0,40, e mesmo assim preferimos uma fronteira 2D, que é mais fácil de explicar;
+  - o custo medido no cardápio é de 5,88 contra 6,24 de hipervolume mediano; 2 objetivos venceram em 8 de 31 pessoas (`resultados/fase3_objetivos_2x3.csv`);
+  - a incerteza continua em cada plano como faixa de 80% da redução.
 - **Mahalanobis:**
   - no modo quantidades, 0 de 193.920 avaliações violaram a restrição; os limites de ±30% seguram antes;
-  - no cardápio, ela barrou 1.344 de 193.920 avaliações durante a busca, e nenhum plano final mudaria sem ela.
+  - no cardápio, ela barrou 1.311 de 193.920 avaliações durante a busca, e nenhum plano final mudaria sem ela.
 
 ### O agente na coorte (`resultados/coorte_recomendacoes.csv`)
 
 | Modo | Planos | "Manter" | Redução mediana C / E / I (mg/dL) | Tempo por pessoa |
 | --- | ---: | ---: | --- | ---: |
-| Quantidades | 32 | 12 (piso de 90 mg/dL) | 2,3 / 5,1 / 8,9 | 0,35 s |
-| Cardápio | 29 | 15 (12 pelo piso, 3 sem plano que reduza) | 2,5 / 4,4 / 5,7 | 0,66 s |
+| Quantidades | 32 | 12 (piso de 90 mg/dL) | 2,3 / 5,1 / 8,9 | 0,33 s |
+| Cardápio | 29 | 15 (12 pelo piso, 3 sem plano que reduza) | 2,7 / 5,1 / 5,9 | 0,62 s |
 
-- No cardápio, o Conservador mediano troca 1 refeição, o Equilibrado 2 e o Intenso 2.
-- A faixa de 80% da redução tem largura mediana de 5,8 mg/dL (quantidades). A faixa da glicose prevista de cada cenário tem 34,1, porque a da redução é pareada: manter e plano vêm do mesmo membro do bootstrap.
+- No cardápio, o Conservador mediano troca 1 refeição, o Equilibrado 2 e o Intenso 3.
+- No modo quantidades, a faixa de 80% da redução tem largura mediana de 5,8 mg/dL, e o intervalo de previsão de 80% da glicose de cada cenário tem 34,0. A diferença vem do pareamento: manter e plano vêm do mesmo membro do bootstrap. A faixa da redução não inclui o erro do modelo comum aos dois cenários nem mede o efeito real.
 
 ### Exemplo: CGMacros-018
 
-| Modo | Plano | Redução prevista | Faixa de 80% | O que muda |
+| Modo | Plano | Redução prevista | Faixa de 80% da redução | O que muda |
 | --- | --- | ---: | ---: | --- |
 | Quantidades | Conservador | 2,3 mg/dL | 0,9 a 3,6 | carboidratos de D7 −11% |
 | Quantidades | Equilibrado | 5,4 mg/dL | 2,1 a 8,5 | carboidratos de D7 −25% |
@@ -160,12 +163,15 @@ O cardápio completo e as explicações estão em [`resultados/exemplo_cardapio.
 - **Persistência como referência.** Qualquer modelo precisa ser comparado com "D9 = média de D1–D6". Mostramos isso mesmo com o resultado contra nós.
 - **Linear com sinais no otimizador.** O sinal forçado impede o AG de explorar efeitos implausíveis do tipo "comer mais carboidrato baixa a glicose". O ensemble de MLPs fica no app como modelo alternativo, com o MAE dele visível.
 - **Piso de 90 mg/dL.** É uma hipótese acadêmica: abaixo disso o custo satura, para não premiar hipoglicemia. Quem já está abaixo recebe "glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida".
-- **Faixa pareada.** A pergunta é "quanto o plano muda em relação a manter". O erro comum aos dois cenários cancela, então a faixa fica estreita onde o modelo concorda e larga onde não concorda.
+- **Dois nomes, duas faixas.**
+  - A glicose de cada cenário tem um **intervalo de previsão de 80%**: resíduos do LOO externo mais a dispersão entre membros.
+  - A redução tem uma **faixa de 80% da redução (incerteza do ajuste do modelo, bootstrap pareado)**: para cada membro do bootstrap, manter − plano. O erro comum aos dois cenários cancela.
+  - A faixa da redução não inclui o erro do modelo comum aos dois cenários nem mede o efeito real.
 - **Cardápio típico como "manter".**
   - No cardápio, o esforço conta refeições trocadas, e o cardápio típico é escolhido em conjunto para ficar perto do dia médio.
   - A diferença que sobra fica em `resultados/cardapio_tipico_vs_dia_medio.csv`. A energia difere em mediana 2,5% em valor absoluto; em 4 pessoas passa de 10%, e o app avisa.
   - Em 2 pessoas o cardápio não cobre todas as refeições do dia.
-  - O "manter" do cardápio prevê em mediana +0,35 mg/dL em relação ao do modo quantidades, e as mesmas 12 pessoas ficam abaixo do piso nos dois modos.
+  - O "manter" do cardápio prevê em mediana +0,37 mg/dL em relação ao do modo quantidades, e as mesmas 12 pessoas ficam abaixo do piso nos dois modos.
 - **Sementes e versões fixas.** A semente é 42 e as versões estão em `requirements.txt` e nos JSON de `resultados/`.
 
 ## O que não deu para fazer

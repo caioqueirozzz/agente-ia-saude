@@ -129,11 +129,12 @@ def restricoes_quantidades(x, dominio, plaus=None, limite_plaus=np.inf, travar=(
 
 def restricoes_cardapio(x, card, cromossomo, desvio_energia, limites_gene, plaus=None, limite_plaus=np.inf,
                         x_manter=None, e0=None):
-    """Restrições ativas de um cardápio, em relação ao cardápio típico. Como as escolhas são discretas,
-    "ativa" = a menos de 1 p.p. do limite."""
+    """Restrições ativas de um cardápio, em relação ao cardápio típico (mudanca_relativa). Como as escolhas
+    são discretas, "ativa" = a menos de 1 p.p. do limite."""
     from .cardapio import NOMES_TIPO, REPETICAO_MAXIMA
     x_manter = np.zeros(len(C.GENES)) if x_manter is None else x_manter
-    x3 = (np.asarray(x) - x_manter).reshape(N_DIAS, N_MED)
+    from .cardapio import mudanca_relativa
+    x3 = mudanca_relativa(x, x_manter).reshape(N_DIAS, N_MED)
     linhas = []
     e0 = np.nan_to_num(card.padrao) @ C.PESOS_ENERGIA if e0 is None else e0
     energia = card.totais(np.asarray(cromossomo)[None])[0] @ C.PESOS_ENERGIA / e0 - 1

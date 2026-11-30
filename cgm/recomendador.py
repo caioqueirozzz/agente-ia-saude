@@ -6,7 +6,7 @@ Dois modos:
 Objetivos (minimizar): glicose média de D9 prevista (saturada em PISO_GLICOSE) e esforço de mudança
 (no cardápio: fração de vagas trocadas em relação ao cardápio típico). Com n_objetivos=3 entra também
 a incerteza da redução (desvio-padrão, entre os membros do bootstrap, da diferença manter − plano);
-o padrão é 2 (ver C.N_OBJETIVOS_NSGA). A incerteza sempre aparece na saída como faixa de 80%. Plausibilidade (Mahalanobis) entra como restrição.
+o padrão é 2 (ver C.N_OBJETIVOS_NSGA). A incerteza sempre aparece na saída como faixa de 80% da redução. Plausibilidade (Mahalanobis) entra como restrição.
 
 Nada aqui lê D7–D9 ou o D9 observado: a entrada é recortada para seis dias antes de qualquer cálculo.
 """
@@ -20,7 +20,7 @@ from . import config as C
 from . import explicar as E
 from . import nsga2
 from .atributos import atributos_historicos, padrao_pessoal, totais_diarios
-from .cardapio import NOMES_TIPO, gerador_filhos, montar_cardapio
+from .cardapio import NOMES_TIPO, gerador_filhos, montar_cardapio, mudanca_relativa
 from .dados import selecionar_entrada
 from .modelos import carregar_modelo, faixa_incerteza
 
@@ -40,8 +40,8 @@ class Recomendacao:
     padrao: pd.DataFrame | None = None
     planos: dict = field(default_factory=dict)          # nome → DataFrame D7–D9 × medidas (totais)
     cardapios: dict = field(default_factory=dict)       # nome → DataFrame legível (modo cardápio)
-    previsoes: pd.DataFrame | None = None               # cenário → glicose prevista e faixa marginal
-    reducoes: pd.DataFrame | None = None                # plano → redução prevista e faixa pareada
+    previsoes: pd.DataFrame | None = None               # cenário → glicose prevista e intervalo de previsão de 80%
+    reducoes: pd.DataFrame | None = None                # plano → redução prevista e faixa de 80% da redução
     explicacoes: dict = field(default_factory=dict)     # nome → lista de frases
     fronteira: pd.DataFrame | None = None               # pontos da 1ª frente viável
     avisos: list = field(default_factory=list)
@@ -70,8 +70,10 @@ class Recomendacao:
         if self.reducoes is not None:
             for nome, r in self.reducoes.iterrows():
                 linhas.append(f"Plano {nome}: redução prevista pelo modelo {r.reducao_prevista:.1f} mg/dL "
-                              f"(faixa de 80%: {r.faixa_inf_80:.1f} a {r.faixa_sup_80:.1f}); "
+                              f"({C.NOME_FAIXA_REDUCAO}: {r.faixa_inf_80:.1f} a {r.faixa_sup_80:.1f}); "
                               f"esforço {100 * r.esforco:.0f}%")
+        if self.reducoes is not None:
+            linhas.append(C.AVISO_FAIXA_REDUCAO)
         if self.parada:
             linhas.append(f"NSGA-II: {self.parada['geracoes']} gerações, {self.parada['avaliacoes']} avaliações, "
                           f"{self.parada['n_frente']} pontos na frente viável.")
@@ -83,7 +85,7 @@ class Recomendacao:
                 linhas += list(self.cardapios[nome]["texto"])
             linhas += [f"  · {f}" for f in self.explicacoes.get(nome, [])]
         if self.previsoes is not None:
-            linhas += ["", "Glicose média de D9 prevista pelo modelo (mg/dL), faixas marginais:",
+            linhas += ["", f"Glicose média de D9 prevista pelo modelo (mg/dL), com {C.NOME_INTERVALO}:",
                        self.previsoes.round(1).to_string()]
         if self.avisos:
             linhas += ["", "Avisos:"] + [f"- {a}" for a in self.avisos]
@@ -300,7 +302,7 @@ def avaliador_cardapio(ctx, card, preferencias):
         energia = card.totais(pop) @ C.PESOS_ENERGIA
         viol = viol + np.clip(np.abs(energia / e0 - 1) - de, 0, None).sum(axis=1)
         viol = viol + card.repeticoes(pop)
-        x3 = x.reshape(len(x), N_DIAS, N_MED) - x0
+        x3 = mudanca_relativa(x.reshape(len(x), N_DIAS, N_MED), x0)
         for j, v in idx_lim:
             viol = viol + np.clip(np.abs(x3[:, :, j]) - v, 0, None).sum(axis=1)
         return F[:, :ctx.n_objetivos], viol
@@ -317,16 +319,22 @@ def nsga_cardapio(ctx, card, preferencias, semente, populacao, geracoes, cruzame
     return res, card.desvios(res.populacao, ctx.confiavel.to_numpy())
 
 
+def reducao_saturada(glicose, glicose_manter):
+    return glicose_manter - np.maximum(np.asarray(glicose, dtype=float), C.PISO_GLICOSE)
+
+
 def escolher_planos(F, glicose, glicose_manter):
     """Índices (na frente) dos planos Conservador, Equilibrado e Intenso, ou {} se não há redução.
 
     A escolha usa só o compromisso redução × esforço: primeiro filtramos os pontos não dominados
     nesses dois eixos (com 3 objetivos a frente tem pontos que só estão nela por terem incerteza menor).
+    A redução é saturada no piso, como no objetivo do NSGA-II: glicose_manter − max(glicose, PISO).
+    Abaixo do piso não há ganho; entre pontos empatados pela saturação, fica o de menor esforço.
     - Intenso: maior redução prevista (empate: menor esforço);
     - Conservador: menor esforço entre os que alcançam ≥ FRACAO_CONSERVADOR da maior redução;
     - Equilibrado: joelho da curva redução × esforço, no trecho entre o conservador e o intenso.
     """
-    reducao = glicose_manter - glicose
+    reducao = reducao_saturada(glicose, glicose_manter)
     com_reducao = np.flatnonzero(reducao > C.REDUCAO_MINIMA)
     if not len(com_reducao):
         return {}
@@ -471,7 +479,8 @@ def recomendar(serie_6_dias: pd.DataFrame, bio: dict | None = None, preferencias
     F_frente = ctx.avaliar(X[frente])[0]          # objetivos já com o polimento aplicado
     if card is not None:
         F_frente[:, 1] = card.esforco(res.populacao[frente], confiavel.to_numpy())
-    fronteira = pd.DataFrame({"glicose_d9_prevista": glic_frente, "reducao_prevista": ctx.glicose_manter - glic_frente,
+    fronteira = pd.DataFrame({"glicose_d9_prevista": glic_frente,
+                              "reducao_prevista": reducao_saturada(glic_frente, ctx.glicose_manter),
                               "esforco": F_frente[:, 1], "incerteza": F_frente[:, 2], "plano": ""})
     escolhidos = escolher_planos(F_frente, glic_frente, ctx.glicose_manter)
     if not escolhidos:
@@ -500,8 +509,7 @@ def recomendar(serie_6_dias: pd.DataFrame, bio: dict | None = None, preferencias
         esforcos[nome] = float(F_frente[i, 1])
         shapley[nome] = {"medida": E.shapley_grupos(modelo, h, x, E.grupos_por_medida(), ctx.x_manter),
                          "dia": E.shapley_grupos(modelo, h, x, E.grupos_por_dia(), ctx.x_manter)}
-        with np.errstate(divide="ignore", invalid="ignore"):     # mudança relativa a "manter"
-            rel = np.where(1 + ctx.x_manter > 0, (1 + x) / (1 + ctx.x_manter) - 1, 0.0)
+        rel = mudanca_relativa(x, ctx.x_manter)                  # mudança relativa a "manter"
         explicacoes[nome] = E.frases(rel, shapley[nome]["medida"], shapley[nome]["dia"],
                                      restricoes[nome], compensa, livre,
                                      referencia="cardápio típico" if card is not None else "padrão")
@@ -520,8 +528,9 @@ MENSAGEM_PISO = (f"glicose prevista já abaixo do piso de {C.PISO_GLICOSE:.0f} m
 
 
 def avaliar_cenarios(ctx, cenarios, esforcos=None):
-    """Glicose de D9 prevista (faixa marginal de 80%) para "Manter hábito" + cenários, e a redução de cada
-    cenário com faixa de 80% PAREADA (quantis 10–90% da diferença manter − cenário entre os membros).
+    """Glicose de D9 prevista (intervalo de previsão de 80%: resíduos do LOO externo + dispersão entre membros)
+    para "Manter hábito" + cenários, e a redução de cada cenário com a faixa de 80% da redução: quantis
+    10–90% da diferença manter − cenário entre os membros do bootstrap (incerteza do ajuste, pareada).
     esforcos: esforço já calculado por cenário (cardápio); senão, média dos |desvios| em relação a manter."""
     nomes = ["Manter hábito"] + list(cenarios)
     x0 = np.zeros(len(C.GENES)) if ctx.x_manter is None else ctx.x_manter

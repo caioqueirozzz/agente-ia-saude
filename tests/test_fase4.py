@@ -53,8 +53,9 @@ def test_cardapio_respeita_30_por_cento_e_liberar_avisa(modelo_sintetico):
     serie = gerar_serie(n_dias=6, semente=22)
     rec = recomendar(serie, modelo=modelo_sintetico, modo="cardapio", geracoes=40)
     assert rec.status == "plano"
+    from cgm.cardapio import mudanca_relativa
     for x in rec.desvios.values():                       # limite em relação ao cardápio típico
-        assert np.abs(x - rec.contexto.x_manter).max() <= C.DESVIO_MAXIMO + 1e-9
+        assert np.abs(mudanca_relativa(x, rec.contexto.x_manter)).max() <= C.DESVIO_MAXIMO + 1e-9
     livre = recomendar(serie, modelo=modelo_sintetico, modo="cardapio", geracoes=40,
                        preferencias={"liberar_limite_gene": True})
     assert any("extrapolar" in a for a in livre.avisos)
@@ -110,3 +111,22 @@ def test_cardapio_tipico_e_a_combinacao_mais_proxima_do_dia_medio():
     escolhido = [ix[k] for ix, k in zip(card.indices_por_vaga, card.tipica[:len(card.vagas)])]
     assert np.isclose(dist(escolhido), melhor)
     assert card.info_tipico["combinacoes"] == np.prod([len(ix) for ix in card.indices_por_vaga])
+
+
+def test_piso_na_escolha_dos_planos():
+    from cgm.recomendador import escolher_planos
+    glicose = np.array([92.0, 89.0, 85.0])
+    F = np.column_stack([np.maximum(glicose, C.PISO_GLICOSE), [0.01, 0.02, 0.03]])
+    planos = escolher_planos(F, glicose, glicose_manter=95.0)
+    assert planos["Intenso"] == 1                    # 89 com menos esforço; nunca o 85 só por ser mais baixo
+    F[:, 1] = [0.01, 0.04, 0.03]                     # o de 89 custa mais que o de 85: empate saturado → menor esforço
+    assert escolher_planos(F, glicose, 95.0)["Intenso"] == 2
+    F[:, 1] = [0.01, 0.04, 0.05]                     # 89 custa mais e 85 mais ainda: fica o de 89 (maior redução)
+    assert escolher_planos(F, glicose, 95.0)["Intenso"] == 1
+
+
+def test_mudanca_relativa_do_cardapio():
+    from cgm.cardapio import mudanca_relativa
+    assert np.isclose(mudanca_relativa(0.5, 0.2), 0.25)              # +25%, não +30%
+    assert abs(mudanca_relativa(0.5, 0.2)) > 0.20                    # barrado por ±20%
+    assert mudanca_relativa(0.3, -1.0) == 0.0                         # proteção para 1 + x0 ≤ 0

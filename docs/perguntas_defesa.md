@@ -16,10 +16,12 @@ Números de `resultados/`. Se a pergunta for sobre outro número, abra o CSV ind
 - É uma hipótese acadêmica, não um alvo clínico: abaixo de 90, o custo satura e o otimizador não ganha nada reduzindo mais. Assim ele não premia hipoglicemia.
 - 12 das 44 pessoas já têm previsão abaixo do piso e recebem "nenhuma mudança sugerida".
 
-**Por que a faixa de 80% é pareada?**
+**Por que a faixa de 80% da redução é pareada? E qual a diferença para o intervalo de previsão?**
 - A pergunta é "quanto o plano muda em relação a manter". Para cada um dos 100 membros do bootstrap calculamos manter − plano, e a faixa vem dos quantis 10% e 90% dessas diferenças.
-- O erro comum aos dois cenários (por exemplo, o intercepto) cancela.
-- No modo quantidades, a largura mediana fica em 5,8 mg/dL, contra 34,1 mg/dL da faixa da glicose de cada cenário (`resultados/coorte_execucao.json`).
+- O erro comum aos dois cenários (por exemplo, o intercepto) cancela. Por isso ela mede só a incerteza do ajuste do modelo.
+- A glicose de cada cenário tem outra coisa, o **intervalo de previsão de 80%**: resíduos do LOO externo mais a dispersão entre membros.
+- No modo quantidades, a largura mediana da faixa da redução é 5,8 mg/dL, contra 34,0 mg/dL do intervalo de previsão (`resultados/coorte_execucao.json`).
+- A faixa da redução não inclui o erro do modelo comum aos dois cenários nem mede o efeito real.
 
 **Se a persistência ganha, por que não usar a persistência?**
 - A persistência não depende do comportamento de D7–D9: não serve para recomendar nada.
@@ -41,12 +43,12 @@ Números de `resultados/`. Se a pergunta for sobre outro número, abra o CSV ind
 
 **Por que 2 objetivos e não 3?**
 - No modo quantidades, a incerteza tem correlação de 0,95 com o esforço nos pontos da frente: é quase redundante.
-- No cardápio, a correlação é 0,46, e o NSGA-II com 3 objetivos teve hipervolume um pouco maior (6,32 contra 6,03; 2 objetivos venceram em 6 de 31 pessoas). Preferimos uma fronteira 2D, que é mais clara.
-- A incerteza continua em cada plano como faixa de 80%.
+- No cardápio, a correlação é 0,40, e o NSGA-II com 3 objetivos teve hipervolume um pouco maior (6,24 contra 5,88; 2 objetivos venceram em 8 de 31 pessoas). Preferimos uma fronteira 2D, que é mais clara.
+- A incerteza continua em cada plano como faixa de 80% da redução.
 
 **A restrição de Mahalanobis serve para quê, se nunca fica ativa?**
 - No modo quantidades, 0 de 193.920 avaliações a violaram, porque os limites de ±30% seguram antes.
-- No cardápio, ela barrou 1.344 de 193.920 avaliações durante a busca, mas nenhum plano final mudaria sem ela.
+- No cardápio, ela barrou 1.311 de 193.920 avaliações durante a busca, mas nenhum plano final mudaria sem ela.
 - É uma salvaguarda para preferências mais soltas (por exemplo, "liberar limite por gene").
 
 **Por que o modelo dá mais peso a D7 que a D9?**
@@ -58,7 +60,7 @@ Números de `resultados/`. Se a pergunta for sobre outro número, abra o CSV ind
 - É o "manter" do modo cardápio: a combinação de uma refeição registrada por vaga (café, almoço, lanche, jantar) cujos totais diários ficam mais perto do dia médio de D1–D6.
 - Distância relativa com peso 2 em energia e carboidratos e peso 1 em proteína, gordura e fibra. A busca é exaustiva: 1.065 combinações na mediana, 291.600 no máximo.
 - A diferença que sobra fica em `resultados/cardapio_tipico_vs_dia_medio.csv`: mediana de 2,5% em energia, em valor absoluto. Em 4 pessoas passa de 10%, e o app avisa.
-- Com isso, o "manter" do cardápio prevê em mediana +0,35 mg/dL em relação ao modo quantidades.
+- Com isso, o "manter" do cardápio prevê em mediana +0,37 mg/dL em relação ao modo quantidades.
 - O Conservador do 018 troca uma refeição: o lanche da tarde de D7 vira o lanche do D1, com 16 g de carboidrato no lugar de 57 g.
 
 **Por que não usaram o ensemble no otimizador, se ele usa mais medidas?**
@@ -71,6 +73,7 @@ Números de `resultados/`. Se a pergunta for sobre outro número, abra o CSV ind
 
 **O 018 é mesmo "nunca visto"?**
 - Sim. Ele tem 8 dias válidos seguidos e o treino exige 9; portanto não está nos 39 casos de nenhum modelo, nem nos limites do treino.
+- Treino é o conjunto dos 39 casos completos, não os 43 com 9 dias. `CGMacros-001`, `CGMacros-016`, `CGMacros-019` e `CGMacros-033` têm 9 dias, mas falta algum gene (fibra ou Fitbit em D7–D9). Por isso o modelo também nunca os viu.
 
 **O que fariam com mais tempo?**
 - Um estudo em que pessoas sigam os planos (contrafactual), mais participantes, índice glicêmico das refeições, fotos e uma neuroevolução com orçamento maior, sempre com LOO aninhado.

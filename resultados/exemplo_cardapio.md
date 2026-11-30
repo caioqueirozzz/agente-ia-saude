@@ -1,6 +1,8 @@
 # Exemplo de cardápio — CGMacros-018 (modo cardápio, semente 42)
 
-Pessoa que o modelo nunca viu (só tem 6 dias completos seguidos).
+Pessoa que o modelo nunca viu (só tem 8 dias completos seguidos; o treino exige 9).
+
+Faixa de 80% da redução = incerteza do ajuste do modelo (bootstrap pareado). A faixa da redução não inclui o erro do modelo comum aos dois cenários nem mede o efeito real.
 
 ## Cardápio típico (o "manter" do modo cardápio)
 
@@ -17,7 +19,7 @@ Um dia do cardápio típico tem 230 g de carboidrato, contra 227 g no dia médio
 
 Restrições, todas em relação ao cardápio típico: energia a ±10% por dia, ±30% por medida e por dia, e cada refeição trocada aparece no máximo 2 vezes. Esforço = fração de vagas trocadas + 0,5 × média das mudanças nos totais (desempate).
 
-## Conservador: redução prevista pelo modelo 3,8 mg/dL (faixa de 80%: 1,5 a 6,0), esforço 7%
+## Conservador: redução prevista pelo modelo 3,8 mg/dL (faixa de 80% da redução: 1,5 a 6,0), esforço 7%
 
 - D7 — lanche 1: repetir o lanche do D1 (16 g de carboidrato; no cardápio típico é o do D4, com 57 g de carboidrato).
 - Demais refeições: como de costume.
@@ -30,7 +32,7 @@ Por quê:
 - Fibras em relação ao cardápio típico: D7 +18%.
 - D7: energia em -10% do cardápio típico (limite ±10%).
 
-## Equilibrado: redução prevista pelo modelo 7,8 mg/dL (faixa de 80%: 3,6 a 11,8), esforço 26%
+## Equilibrado: redução prevista pelo modelo 7,8 mg/dL (faixa de 80% da redução: 3,6 a 11,8), esforço 26%
 
 - D7 — almoço: repetir o almoço do D1 (16 g de carboidrato; no cardápio típico é o do D3, com 19 g de carboidrato).
 - D7 — lanche 1: pular (no cardápio típico é o do D4, com 57 g de carboidrato).
@@ -51,7 +53,7 @@ Por quê:
 - D8: energia em -10% do cardápio típico (limite ±10%).
 - Carboidratos em D7: -29% (limite ±30% por gene).
 
-## Intenso: redução prevista pelo modelo 8,8 mg/dL (faixa de 80%: 4,3 a 13,3), esforço 39%
+## Intenso: redução prevista pelo modelo 8,8 mg/dL (faixa de 80% da redução: 4,3 a 13,3), esforço 39%
 
 - D7 — almoço: repetir o almoço do D1 (16 g de carboidrato; no cardápio típico é o do D3, com 19 g de carboidrato).
 - D7 — lanche 1: pular (no cardápio típico é o do D4, com 57 g de carboidrato).
@@ -79,4 +81,4 @@ Por quê:
 
 ## Comparação: limite por gene liberado
 
-Sem o limite de ±30%, o Intenso prevê 13,1 mg/dL (faixa de 80%: 5,3 a 20,2) e chega a -53% de carboidratos num dia em relação ao cardápio típico (em fração do padrão). Fora de ±30% o modelo extrapola.
+Sem o limite de ±30%, o Intenso prevê 13,1 mg/dL (faixa de 80% da redução: 5,3 a 20,2) e chega a -53% de carboidratos num dia em relação ao cardápio típico. Fora de ±30% o modelo extrapola.
