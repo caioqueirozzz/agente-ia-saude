@@ -130,6 +130,22 @@ jupyter nbconvert --to notebook --execute --inplace Notebooks/04_algoritmo_genet
 
 ## Como executar
 
+**Pacote `cgm/` (em construção):** testado com Python 3.11.2 e as versões de `requirements.txt`.
+
+```sh
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m pytest                       # testes com dados sintéticos
+.venv/bin/python -m cgm.treinar_producao         # treina e salva models/modelo_producao.joblib
+.venv/bin/python scripts/exportar_6_dias.py CGMacros-001   # gera data/entradas/CGMacros-001_d1_d6.csv
+```
+
+```python
+import pandas as pd
+from cgm.recomendador import recomendar
+rec = recomendar(pd.read_csv("data/entradas/CGMacros-001_d1_d6.csv"))
+print(rec.resumo())
+```
+
 **Versão para entrega:** abra o [notebook completo](Notebooks/00_projeto_completo.ipynb) e preencha os campos de identificação. Ele executa as cinco fases em ordem a partir dos CSVs oficiais, sem depender dos outros notebooks nem de artefatos intermediários. Por padrão, lê `cgmacros/CGMacros/`; ajuste `PASTA_CSV` na primeira célula se os dados estiverem em outro local.
 
 ```sh
