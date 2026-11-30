@@ -70,7 +70,8 @@ def test_mesma_semente_mesmo_resultado(modelo_sintetico):
     a = recomendar(serie, modelo=modelo_sintetico, semente=5, geracoes=6)
     b = recomendar(serie, modelo=modelo_sintetico, semente=5, geracoes=6)
     pd.testing.assert_frame_equal(a.previsoes, b.previsoes)
-    pd.testing.assert_frame_equal(a.historico_ag, b.historico_ag)
+    pd.testing.assert_frame_equal(a.historico, b.historico)
+    pd.testing.assert_frame_equal(a.reducoes, b.reducoes)
 
 
 def test_elitismo_nunca_piora_o_melhor():
@@ -123,7 +124,7 @@ def test_cruzamento_por_blocos_preserva_dias():
 def test_fitbit_nao_cai_depois_do_polimento(modelo_sintetico):
     assert (modelo_sintetico.efeito_genes()[4::5] <= 0).all()
     for s in range(6):
-        rec = recomendar(gerar_serie(n_dias=6, semente=200 + s), modelo=modelo_sintetico, semente=s)
+        rec = recomendar(gerar_serie(n_dias=6, semente=200 + s), modelo=modelo_sintetico, semente=s, geracoes=30)
         for plano in rec.planos.values():
             assert (plano["fitbit_kcal"] >= rec.padrao.at["fitbit_kcal", "padrao_d1_d6"] - 1e-6).all()
 

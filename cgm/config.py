@@ -72,3 +72,12 @@ ELITES = 2
 TORNEIO = 3
 TAXA_MUTACAO = 0.20
 ESCALA_MUTACAO = 0.10
+
+# NSGA-II (Fase 3): objetivos = glicose prevista (saturada), esforço, incerteza da redução
+PISO_GLICOSE = 90.0       # hipótese acadêmica: abaixo disso o custo satura (não premiamos hipoglicemia)
+POPULACAO_NSGA = 60
+GERACOES_NSGA = 100
+TAXA_MUTACAO_NSGA = 0.20
+CRUZAMENTO_QUANTIDADES = "aritmetico"   # ou "blocos" (troca dias inteiros)
+FRACAO_CONSERVADOR = 0.25  # conservador: menor esforço com ≥ 25% da maior redução da frente
+REDUCAO_MINIMA = 0.1      # mg/dL; abaixo disso a frente não traz redução e recomendamos manter

@@ -157,6 +157,8 @@ def anexar_contexto_treino(modelo, tabela, residuos_loo=None):
     comp = comportamentos_diarios(tabela)
     modelo.limites_treino_ = np.nanquantile(comp, C.QUANTIS, axis=0)   # (2, 5)
     modelo.comportamentos_treino_ = comp
+    from .plausibilidade import Plausibilidade
+    modelo.plausibilidade_ = Plausibilidade().fit(desvios_observados(tabela).reshape(-1, len(C.MEDIDAS)))
     if residuos_loo is not None:
         modelo.residuos_loo_ = np.asarray(residuos_loo, dtype=float)
     return modelo
