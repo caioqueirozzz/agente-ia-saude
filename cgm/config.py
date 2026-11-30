@@ -53,7 +53,7 @@ HORAS_NOTURNAS = (0, 6)   # [0h, 6h)
 # Modelo linear com sinais (Fase 4 antiga)
 ALPHA_LINEAR = 10.0
 SINAIS = np.tile([1, 1, 1, -1, -1], len(FUTURO))
-N_BOOTSTRAP_LINEAR = 20
+N_BOOTSTRAP_LINEAR = 100
 
 # Domínio de busca
 DESVIO_MAXIMO = 0.30
@@ -64,7 +64,10 @@ PENALIDADE_DESVIO = 10.0
 
 # AG (quantidades, objetivo único)
 POPULACAO = 32
-GERACOES = 24
+GERACOES = 200            # máximo; para antes por estagnação
+PACIENCIA_AG = 30         # gerações sem melhora > TOLERANCIA_AG no melhor custo
+TOLERANCIA_AG = 0.01
+EFEITO_NULO = 1e-6        # |efeito| abaixo disso: gene sem efeito no modelo
 ELITES = 2
 TORNEIO = 3
 TAXA_MUTACAO = 0.20

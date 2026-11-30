@@ -129,15 +129,20 @@ class ResultadoAG:
     melhor_custo: float
     historico: pd.DataFrame      # geração, avaliações, melhor, médio, diversidade
     avaliacoes: int
-    populacao: np.ndarray
-    custos: np.ndarray
+    populacao: np.ndarray | None
+    custos: np.ndarray | None
+    geracoes: int = 0            # gerações efetivamente rodadas
+    motivo_parada: str = ""
 
 
-def evoluir(avaliar, inicial, gerar_filhos, geracoes, elites, rng, ao_gerar=None):
-    """Laço geracional com elitismo.
+def evoluir(avaliar, inicial, gerar_filhos, geracoes, elites, rng, ao_gerar=None,
+            paciencia=None, tolerancia=0.01):
+    """Laço geracional com elitismo e critério de parada.
 
     avaliar(pop) -> custos; gerar_filhos(pop, custos, geracao, rng) -> filhos (len(pop) − elites).
-    Os elites passam sem reavaliação, então o melhor custo nunca piora.
+    Para em `geracoes` (máximo) ou, se `paciencia` for dado, depois de `paciencia` gerações seguidas
+    sem melhora maior que `tolerancia` no melhor custo. Os elites passam sem reavaliação, então o
+    melhor custo nunca piora.
     """
     pop = inicial.copy()
     custos = np.asarray(avaliar(pop), dtype=float)
@@ -151,6 +156,7 @@ def evoluir(avaliar, inicial, gerar_filhos, geracoes, elites, rng, ao_gerar=None
             ao_gerar(linhas[-1], pop, custos)
 
     registrar(0)
+    referencia, sem_melhora, motivo, g = custos.min(), 0, "máximo de gerações", 0
     for g in range(1, geracoes + 1):
         filhos = gerar_filhos(pop, custos, g, rng)
         custo_f = np.asarray(avaliar(filhos), dtype=float)
@@ -159,21 +165,32 @@ def evoluir(avaliar, inicial, gerar_filhos, geracoes, elites, rng, ao_gerar=None
         pop = np.concatenate([pop[e], filhos])
         custos = np.r_[custos[e], custo_f]
         registrar(g)
+        if custos.min() < referencia - tolerancia:
+            referencia, sem_melhora = custos.min(), 0
+        else:
+            sem_melhora += 1
+        if paciencia is not None and sem_melhora >= paciencia:
+            motivo = f"{paciencia} gerações sem melhora > {tolerancia}"
+            break
     i = custos.argmin()
-    return ResultadoAG(pop[i].copy(), float(custos[i]), pd.DataFrame(linhas), avaliacoes, pop, custos)
+    return ResultadoAG(pop[i].copy(), float(custos[i]), pd.DataFrame(linhas), avaliacoes, pop, custos,
+                       geracoes=g, motivo_parada=motivo)
 
 
-def busca_aleatoria(avaliar, inicial, sortear, geracoes, n_por_geracao, rng):
-    """Mesmo orçamento do AG: população inicial + `geracoes` lotes de candidatos sorteados."""
+def busca_aleatoria(avaliar, inicial, sortear, orcamento, n_por_lote, rng):
+    """Busca aleatória com o mesmo número total de avaliações (`orcamento`) que o AG gastou."""
     custos = np.asarray(avaliar(inicial), dtype=float)
     i = custos.argmin()
     melhor, melhor_custo = inicial[i].copy(), custos[i]
     avaliacoes, linhas = len(inicial), [{"geracao": 0, "avaliacoes": len(inicial), "melhor": melhor_custo}]
-    for g in range(1, geracoes + 1):
-        lote = sortear(n_por_geracao, rng)
+    g = 0
+    while avaliacoes < orcamento:
+        g += 1
+        lote = sortear(min(n_por_lote, orcamento - avaliacoes), rng)
         c = np.asarray(avaliar(lote), dtype=float)
         avaliacoes += len(lote)
         if c.min() < melhor_custo:
             melhor, melhor_custo = lote[c.argmin()].copy(), c.min()
         linhas.append({"geracao": g, "avaliacoes": avaliacoes, "melhor": melhor_custo})
-    return ResultadoAG(melhor, float(melhor_custo), pd.DataFrame(linhas), avaliacoes, None, None)
+    return ResultadoAG(melhor, float(melhor_custo), pd.DataFrame(linhas), avaliacoes, None, None,
+                       geracoes=g, motivo_parada="orçamento do AG esgotado")

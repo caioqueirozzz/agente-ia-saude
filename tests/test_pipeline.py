@@ -14,7 +14,7 @@ from conftest import gerar_serie
 def test_recomenda_a_partir_de_csv_de_6_dias(tmp_path, modelo_sintetico):
     arquivo = tmp_path / "entrada.csv"
     gerar_serie(n_dias=6, semente=1).to_csv(arquivo, index=False)
-    rec = recomendar(pd.read_csv(arquivo), modelo=modelo_sintetico, geracoes=8)
+    rec = recomendar(pd.read_csv(arquivo), modelo=modelo_sintetico)
     assert rec.status in {"plano", "manter"}
     assert "Manter hábito" in rec.previsoes.index
     assert (rec.previsoes["faixa_inf_80"] <= rec.previsoes["glicose_d9_prevista"]).all()
@@ -118,3 +118,41 @@ def test_cruzamento_por_blocos_preserva_dias():
     pai, mae = np.zeros((40, 15)), np.ones((40, 15))
     filho = ag.cruzamento_blocos(pai, mae, rng, tamanho_bloco=5).reshape(40, 3, 5)
     assert np.all(filho.min(axis=2) == filho.max(axis=2))   # cada dia vem inteiro de um pai
+
+
+def test_fitbit_nao_cai_depois_do_polimento(modelo_sintetico):
+    assert (modelo_sintetico.efeito_genes()[4::5] <= 0).all()
+    for s in range(6):
+        rec = recomendar(gerar_serie(n_dias=6, semente=200 + s), modelo=modelo_sintetico, semente=s)
+        for plano in rec.planos.values():
+            assert (plano["fitbit_kcal"] >= rec.padrao.at["fitbit_kcal", "padrao_d1_d6"] - 1e-6).all()
+
+
+def test_polimento_zera_genes_sem_efeito_e_compensa_energia():
+    from cgm.recomendador import polir
+    pesos = C.PESOS_ENERGIA * np.array([200.0, 80, 60, 20, 2000])
+    e = 0.10 * pesos.sum()
+    dominio = {"lo": np.tile([-0.3, -0.3, -0.3, -0.3, -0.3], 3), "hi": np.tile([0.3] * 5, 3),
+               "pesos": pesos, "e_lo": -e, "e_hi": e}
+    efeito = np.tile([20.0, 0, 0, 0, -5.0], 3)          # só carboidrato e Fitbit têm efeito
+    x = np.tile([-0.30, 0.25, 0.10, 0.05, -0.10], 3)
+    y, compensa = polir(x, efeito, dominio)
+    y = y.reshape(3, 5)
+    assert np.allclose(y[:, 0], -0.30) and np.allclose(y[:, 3:], 0)   # fibra e Fitbit voltam ao padrão
+    assert np.allclose(y @ pesos, -e)                                  # energia no limite, sem folga
+    assert compensa[:, 1:3].any() and not compensa[:, [0, 3, 4]].any()
+    assert ag.dentro_do_dominio(y.reshape(1, -1), dominio["lo"], dominio["hi"], pesos, -e, e)[0]
+
+
+def test_parada_por_estagnacao_e_mesmo_orcamento():
+    rng = np.random.default_rng(0)
+    custo = lambda p: (p ** 2).sum(axis=1)
+
+    def gerar(pop, c, g, rng):
+        return ag.mutacao_gaussiana(pop[ag.selecao_torneio(c, len(pop) - 2, 3, rng)], 0.3, 0.1, rng)
+
+    res = ag.evoluir(custo, rng.uniform(-1, 1, (12, 4)), gerar, 200, 2, rng, paciencia=10, tolerancia=0.01)
+    assert res.geracoes < 200 and "sem melhora" in res.motivo_parada
+    ale = ag.busca_aleatoria(custo, rng.uniform(-1, 1, (12, 4)),
+                             lambda n, r: r.uniform(-1, 1, (n, 4)), res.avaliacoes, 10, rng)
+    assert ale.avaliacoes == res.avaliacoes

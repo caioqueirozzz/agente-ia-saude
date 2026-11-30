@@ -85,13 +85,23 @@ class ModeloLinearSinais:
         media, escala, coef, intercepto = ajuste
         return ((x - media) / escala) @ coef + intercepto
 
-    def prever_delta(self, h, desvios):
-        """h: vetor histórico (k,); desvios: (m, 15). Devolve (delta médio, desvio-padrão entre membros)."""
+    def prever_membros(self, h, desvios):
+        """Delta do ajuste principal (m,) e de cada membro bootstrap (B, m), nos mesmos cenários."""
         desvios = np.atleast_2d(desvios)
         x = self._matriz(np.asarray(h, dtype=float), desvios)
         principal = self._delta(self.principal_, x)
         membros = np.stack([self._delta(m, x) for m in self.membros_]) if self.membros_ else principal[None]
+        return principal, membros
+
+    def prever_delta(self, h, desvios):
+        """h: vetor histórico (k,); desvios: (m, 15). Devolve (delta, desvio-padrão entre membros)."""
+        principal, membros = self.prever_membros(h, desvios)
         return principal, membros.std(axis=0)
+
+    def efeito_genes(self, h=None, desvios=None):
+        """mg/dL por unidade de desvio relativo de cada gene (15,). No linear não depende do ponto."""
+        _, escala, coef, _ = self.principal_
+        return coef[-len(C.GENES):] / escala[-len(C.GENES):]
 
     def coeficientes_genes(self):
         """Efeito em mg/dL de +10% em cada gene (ajuste principal)."""
