@@ -1,0 +1,8 @@
+cgmacros-a-scientific-dataset-for-personalized-nutrition-and-diet-monitoring-1.0.0/
+cgmacros/
+data/
+models/
+*.zip
+*.parquet
+.DS_Store
+.ipynb_checkpoints/
