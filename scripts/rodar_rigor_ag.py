@@ -240,12 +240,14 @@ def exemplo_cardapio(serie, modelo):
     padrao = rec.padrao["padrao_d1_d6"]
     texto = [f"# Exemplo de cardápio — {EXEMPLO} (modo cardápio, semente {C.SEMENTE})", "",
              "Pessoa que o modelo nunca viu (só tem 6 dias completos seguidos).", "",
-             "## Cardápio típico (o \"manter\" do modo cardápio)", ""]
+             "## Cardápio típico (o \"manter\" do modo cardápio)", "",
+             f"Combinação de uma refeição registrada por vaga cujos totais ficam mais perto do dia médio de D1–D6 "
+             f"(busca exaustiva em {rec.diferenca_tipico['combinacoes']} combinações).", ""]
     texto += [f"- {linha}" for linha in rec.cardapio_tipico]
     texto += ["", E.virgula(
         f"Um dia do cardápio típico tem {ref['carboidratos_g']:.0f} g de carboidrato, contra {padrao['carboidratos_g']:.0f} g "
-        f"no dia médio de D1–D6. Por isso a glicose de D9 prevista mantendo o cardápio típico é {g_tipico:.1f} mg/dL, "
-        f"contra {g_padrao:.1f} mg/dL mantendo o padrão médio (modo quantidades)."), "",
+        f"no dia médio de D1–D6. A glicose de D9 prevista mantendo o cardápio típico é {g_tipico:.1f} mg/dL, "
+        f"contra {g_padrao:.1f} mg/dL mantendo o dia médio (modo quantidades)."), "",
         f"Restrições, todas em relação ao cardápio típico: energia a ±{100 * C.DESVIO_ENERGIA:.0f}% por dia, "
         f"±{100 * C.DESVIO_MAXIMO:.0f}% por medida e por dia, e cada refeição trocada aparece no máximo 2 vezes. "
         "Esforço = fração de vagas trocadas + 0,5 × média das mudanças nos totais (desempate).", ""]

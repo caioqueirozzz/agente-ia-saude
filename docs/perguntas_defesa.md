@@ -37,16 +37,16 @@ Números de `resultados/`. Se a pergunta for sobre outro número, abra o CSV ind
 
 **Por que um AG se existe `linprog`?**
 - O `linprog` só resolve o caso linear de objetivo único, e o usamos para medir o gap: o AG chega a 99,3% do ótimo.
-- O cardápio é combinatório e com restrições: só 0,03% dos cardápios aleatórios são viáveis. O NSGA-II também entrega a fronteira inteira, não um ponto.
+- O cardápio é combinatório e com restrições: só 0,05% dos cardápios aleatórios são viáveis. O NSGA-II também entrega a fronteira inteira, não um ponto.
 
 **Por que 2 objetivos e não 3?**
 - No modo quantidades, a incerteza tem correlação de 0,95 com o esforço nos pontos da frente: é quase redundante.
-- No cardápio, a correlação é 0,47, e o NSGA-II com 3 objetivos teve hipervolume um pouco maior (6,61 contra 6,42). Preferimos uma fronteira 2D, que é mais clara.
+- No cardápio, a correlação é 0,46, e o NSGA-II com 3 objetivos teve hipervolume um pouco maior (6,32 contra 6,03; 2 objetivos venceram em 6 de 31 pessoas). Preferimos uma fronteira 2D, que é mais clara.
 - A incerteza continua em cada plano como faixa de 80%.
 
 **A restrição de Mahalanobis serve para quê, se nunca fica ativa?**
 - No modo quantidades, 0 de 193.920 avaliações a violaram, porque os limites de ±30% seguram antes.
-- No cardápio, ela barrou 794 de 175.740 avaliações durante a busca, mas nenhum plano final mudaria sem ela.
+- No cardápio, ela barrou 1.344 de 193.920 avaliações durante a busca, mas nenhum plano final mudaria sem ela.
 - É uma salvaguarda para preferências mais soltas (por exemplo, "liberar limite por gene").
 
 **Por que o modelo dá mais peso a D7 que a D9?**
@@ -55,9 +55,15 @@ Números de `resultados/`. Se a pergunta for sobre outro número, abra o CSV ind
 - É padrão de comportamento, não fisiologia; o app diz isso na explicação.
 
 **O que é o "cardápio típico"?**
-- Em cada vaga (café, almoço, lanche, jantar), é a refeição registrada em D1–D6 mais próxima da média daquele tipo, nos macros padronizados. Ele é o "manter" do modo cardápio.
-- O esforço é a fração de vagas trocadas. O Conservador do 018 troca uma refeição: pula o lanche de D7.
-- Efeito colateral medido: o cardápio típico tem em mediana 27% menos energia que o dia médio.
+- É o "manter" do modo cardápio: a combinação de uma refeição registrada por vaga (café, almoço, lanche, jantar) cujos totais diários ficam mais perto do dia médio de D1–D6.
+- Distância relativa com peso 2 em energia e carboidratos e peso 1 em proteína, gordura e fibra. A busca é exaustiva: 1.065 combinações na mediana, 291.600 no máximo.
+- A diferença que sobra fica em `resultados/cardapio_tipico_vs_dia_medio.csv`: mediana de 2,5% em energia, em valor absoluto. Em 4 pessoas passa de 10%, e o app avisa.
+- Com isso, o "manter" do cardápio prevê em mediana +0,35 mg/dL em relação ao modo quantidades.
+- O Conservador do 018 troca uma refeição: o lanche da tarde de D7 vira o lanche do D1, com 16 g de carboidrato no lugar de 57 g.
+
+**Por que não usaram o ensemble no otimizador, se ele usa mais medidas?**
+- Ele erra mais (MAE 11,51 contra 9,54) e aprende efeitos sem sentido. No 018, subir a gordura de D9 em 30% baixa a glicose prevista de 95,8 para 92,0, e cortar 30% dos carboidratos de D7 a sobe para 96,0.
+- O otimizador exploraria exatamente esses efeitos. No app ele aparece como modelo alternativo, com o MAE visível.
 
 **Como sabem que o AG convergiu?**
 - Parada por estagnação: 30 gerações sem melhora maior que 0,01, com máximo de 200. A mediana foi de 118 gerações.

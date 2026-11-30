@@ -63,7 +63,9 @@ print(rec.resumo())
      - Equilibrado: o joelho entre os dois.
 5. **Cardápio** (`cgm/cardapio.py`)
    - No segundo modo, o cromossomo escolhe refeições reais que a pessoa registrou em D1–D6.
-   - "Manter" é o cardápio típico: em cada vaga, a refeição mais próxima da média do tipo. O esforço é a fração de vagas trocadas.
+   - "Manter" é o cardápio típico: a combinação de uma refeição registrada por vaga cujos totais ficam mais perto do dia médio de D1–D6. Energia e carboidratos têm peso 2; proteína, gordura e fibra, peso 1. É uma busca exaustiva, sem otimizador: 1.065 combinações na mediana.
+   - Quem costuma fazer mais refeições do que há vagas ganha uma segunda vaga de lanche.
+   - O esforço é a fração de vagas trocadas.
 6. **Explicação** (`cgm/explicar.py`)
    - Shapley exato por grupo (5 medidas ou 3 dias), restrições ativas e frases curtas por regra.
 7. **App** (`app.py`)
@@ -123,23 +125,23 @@ print(rec.resumo())
 - **Limite por gene:** com ±10%, ±20% e ±30%, o Intenso mediano prevê 3,0, 5,9 e 8,9 mg/dL (`figuras/ag_sensibilidade_limites.png`).
 - **Cruzamento:**
   - no modo quantidades, o cruzamento por blocos diários venceu o aritmético em hipervolume em 32 de 44 pessoas;
-  - no cardápio, só 0,03% dos cardápios sorteados ao acaso são viáveis, contra 100% da população final do NSGA-II.
+  - no cardápio, só 0,05% dos cardápios sorteados ao acaso são viáveis, contra 100% da população final do NSGA-II.
 - **2 objetivos, não 3:**
-  - a incerteza saiu dos objetivos porque, no modo quantidades, a correlação dela com o esforço nos pontos da frente é 0,95; no cardápio é 0,47, e mesmo assim preferimos uma fronteira 2D, que é mais fácil de explicar;
-  - o custo medido no cardápio é de 6,42 contra 6,61 de hipervolume mediano (`resultados/fase3_objetivos_2x3.csv`);
+  - a incerteza saiu dos objetivos porque, no modo quantidades, a correlação dela com o esforço nos pontos da frente é 0,95; no cardápio é 0,46, e mesmo assim preferimos uma fronteira 2D, que é mais fácil de explicar;
+  - o custo medido no cardápio é de 6,03 contra 6,32 de hipervolume mediano; 2 objetivos venceram em 6 de 31 pessoas (`resultados/fase3_objetivos_2x3.csv`);
   - a incerteza continua em cada plano como faixa de 80%.
 - **Mahalanobis:**
   - no modo quantidades, 0 de 193.920 avaliações violaram a restrição; os limites de ±30% seguram antes;
-  - no cardápio, ela barrou 794 de 175.740 avaliações durante a busca, e nenhum plano final mudaria sem ela.
+  - no cardápio, ela barrou 1.344 de 193.920 avaliações durante a busca, e nenhum plano final mudaria sem ela.
 
 ### O agente na coorte (`resultados/coorte_recomendacoes.csv`)
 
 | Modo | Planos | "Manter" | Redução mediana C / E / I (mg/dL) | Tempo por pessoa |
 | --- | ---: | ---: | --- | ---: |
 | Quantidades | 32 | 12 (piso de 90 mg/dL) | 2,3 / 5,1 / 8,9 | 0,35 s |
-| Cardápio | 24 | 20 (15 pelo piso, 5 sem plano que reduza) | 2,4 / 4,2 / 6,2 | 0,66 s |
+| Cardápio | 29 | 15 (12 pelo piso, 3 sem plano que reduza) | 2,5 / 4,4 / 5,7 | 0,66 s |
 
-- No cardápio, o Conservador mediano troca 1 refeição, o Equilibrado 2 e o Intenso 4.
+- No cardápio, o Conservador mediano troca 1 refeição, o Equilibrado 2 e o Intenso 2.
 - A faixa de 80% da redução tem largura mediana de 5,8 mg/dL (quantidades). A faixa da glicose prevista de cada cenário tem 34,1, porque a da redução é pareada: manter e plano vêm do mesmo membro do bootstrap.
 
 ### Exemplo: CGMacros-018
@@ -149,7 +151,7 @@ print(rec.resumo())
 | Quantidades | Conservador | 2,3 mg/dL | 0,9 a 3,6 | carboidratos de D7 −11% |
 | Quantidades | Equilibrado | 5,4 mg/dL | 2,1 a 8,5 | carboidratos de D7 −25% |
 | Quantidades | Intenso | 8,9 mg/dL | 4,4 a 13,5 | carboidratos −30% em D7 e D8, gordura +5% para segurar a energia |
-| Cardápio | Conservador | 1,5 mg/dL | 0,6 a 2,4 | pular o lanche de D7 |
+| Cardápio | Conservador | 3,8 mg/dL | 1,5 a 6,0 | no lanche da tarde de D7, repetir o lanche do D1 (16 g de carboidrato em vez de 57 g) |
 
 O cardápio completo e as explicações estão em [`resultados/exemplo_cardapio.md`](resultados/exemplo_cardapio.md), e as telas do app em `figuras/app_*.png`.
 
@@ -159,8 +161,11 @@ O cardápio completo e as explicações estão em [`resultados/exemplo_cardapio.
 - **Linear com sinais no otimizador.** O sinal forçado impede o AG de explorar efeitos implausíveis do tipo "comer mais carboidrato baixa a glicose". O ensemble de MLPs fica no app como modelo alternativo, com o MAE dele visível.
 - **Piso de 90 mg/dL.** É uma hipótese acadêmica: abaixo disso o custo satura, para não premiar hipoglicemia. Quem já está abaixo recebe "glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida".
 - **Faixa pareada.** A pergunta é "quanto o plano muda em relação a manter". O erro comum aos dois cenários cancela, então a faixa fica estreita onde o modelo concorda e larga onde não concorda.
-- **Cardápio típico como "manter".** No cardápio, o esforço conta refeições trocadas.
-  - O efeito colateral: o cardápio típico tem, em mediana, 27% menos energia que o dia médio. Por isso o "manter" do cardápio prevê em mediana 6,7 mg/dL a menos que o do modo quantidades, e mais pessoas caem abaixo do piso (15 contra 12).
+- **Cardápio típico como "manter".**
+  - No cardápio, o esforço conta refeições trocadas, e o cardápio típico é escolhido em conjunto para ficar perto do dia médio.
+  - A diferença que sobra fica em `resultados/cardapio_tipico_vs_dia_medio.csv`. A energia difere em mediana 2,5% em valor absoluto; em 4 pessoas passa de 10%, e o app avisa.
+  - Em 2 pessoas o cardápio não cobre todas as refeições do dia.
+  - O "manter" do cardápio prevê em mediana +0,35 mg/dL em relação ao do modo quantidades, e as mesmas 12 pessoas ficam abaixo do piso nos dois modos.
 - **Sementes e versões fixas.** A semente é 42 e as versões estão em `requirements.txt` e nos JSON de `resultados/`.
 
 ## O que não deu para fazer

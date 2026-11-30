@@ -54,7 +54,8 @@ class Recomendacao:
     restricoes: dict = field(default_factory=dict)      # nome → DataFrame de restrições ativas
     contexto: object = None                             # Contexto usado (para o simulador do app)
     referencia: pd.DataFrame | None = None              # totais de "manter" (padrão ou cardápio típico)
-    cardapio_tipico: list = field(default_factory=list) # frases: qual é a refeição típica de cada tipo
+    cardapio_tipico: list = field(default_factory=list) # frases: qual refeição ocupa cada vaga no típico
+    diferenca_tipico: dict = field(default_factory=dict)# cardápio típico × dia médio (fração) e extras
 
     @property
     def abstencao(self):
@@ -417,6 +418,13 @@ def recomendar(serie_6_dias: pd.DataFrame, bio: dict | None = None, preferencias
             return _abster("sem refeições completas em D1–D6 para montar um cardápio.", **comum)
         ctx = contexto_cardapio(ctx, card)
         comum["cardapio_tipico"] = card.descrever_tipico()
+        comum["diferenca_tipico"] = dict(card.info_tipico)
+        if abs(card.info_tipico["energia"]) > C.DESVIO_ENERGIA:
+            avisos.append(f"Seu cardápio típico difere {100 * card.info_tipico['energia']:+.0f}% do seu dia médio "
+                          "em energia.")
+        if card.info_tipico["refeicoes_extras"]:
+            avisos.append(f"O cardápio típico tem {len(card.vagas)} vagas por dia e não inclui as refeições extras "
+                          f"(mediana de {card.info_tipico['refeicoes_dia']:.0f} refeições por dia em D1–D6).")
     comum["referencia"] = (_tabela_plano(padrao, ctx.x_manter) if card is None else
                            pd.DataFrame(card.totais(card.tipica[None])[0], index=[f"D{d}" for d in C.FUTURO],
                                         columns=C.MEDIDAS))

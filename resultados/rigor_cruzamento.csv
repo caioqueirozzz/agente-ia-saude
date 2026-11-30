@@ -19,45 +19,45 @@ CGMacros-001,quantidades,aritmetico,8,2.83004,True,
 CGMacros-001,quantidades,blocos,8,2.84177,True,
 CGMacros-001,quantidades,aritmetico,9,2.83261,True,
 CGMacros-001,quantidades,blocos,9,2.84276,True,
-CGMacros-001,cardapio,um_ponto,0,4.73026,True,1.00000
-CGMacros-001,cardapio,dois_pontos,0,4.73026,True,1.00000
-CGMacros-001,cardapio,dia,0,4.72990,True,1.00000
-CGMacros-001,cardapio,busca aleatória,0,0.77387,True,0.00033
-CGMacros-001,cardapio,um_ponto,1,4.72990,True,1.00000
-CGMacros-001,cardapio,dois_pontos,1,4.68986,True,1.00000
-CGMacros-001,cardapio,dia,1,4.68833,True,1.00000
-CGMacros-001,cardapio,busca aleatória,1,0.00000,False,0.00000
-CGMacros-001,cardapio,um_ponto,2,4.66267,True,1.00000
-CGMacros-001,cardapio,dois_pontos,2,4.68832,True,1.00000
-CGMacros-001,cardapio,dia,2,4.68833,True,1.00000
-CGMacros-001,cardapio,busca aleatória,2,0.00000,True,0.00017
-CGMacros-001,cardapio,um_ponto,3,4.68833,True,1.00000
-CGMacros-001,cardapio,dois_pontos,3,4.68833,True,1.00000
-CGMacros-001,cardapio,dia,3,4.68833,True,1.00000
-CGMacros-001,cardapio,busca aleatória,3,0.00000,True,0.00017
-CGMacros-001,cardapio,um_ponto,4,4.68833,True,1.00000
-CGMacros-001,cardapio,dois_pontos,4,4.73026,True,1.00000
-CGMacros-001,cardapio,dia,4,4.68833,True,1.00000
+CGMacros-001,cardapio,um_ponto,0,7.23645,True,1.00000
+CGMacros-001,cardapio,dois_pontos,0,7.27505,True,1.00000
+CGMacros-001,cardapio,dia,0,7.31295,True,1.00000
+CGMacros-001,cardapio,busca aleatória,0,0.00000,False,0.00000
+CGMacros-001,cardapio,um_ponto,1,7.23645,True,1.00000
+CGMacros-001,cardapio,dois_pontos,1,7.23645,True,1.00000
+CGMacros-001,cardapio,dia,1,7.23645,True,1.00000
+CGMacros-001,cardapio,busca aleatória,1,0.00000,True,0.00017
+CGMacros-001,cardapio,um_ponto,2,7.23638,True,1.00000
+CGMacros-001,cardapio,dois_pontos,2,6.96789,True,1.00000
+CGMacros-001,cardapio,dia,2,7.27648,True,1.00000
+CGMacros-001,cardapio,busca aleatória,2,0.00000,False,0.00000
+CGMacros-001,cardapio,um_ponto,3,7.23645,True,1.00000
+CGMacros-001,cardapio,dois_pontos,3,7.26011,True,1.00000
+CGMacros-001,cardapio,dia,3,7.26018,True,1.00000
+CGMacros-001,cardapio,busca aleatória,3,0.00000,False,0.00000
+CGMacros-001,cardapio,um_ponto,4,7.23645,True,1.00000
+CGMacros-001,cardapio,dois_pontos,4,7.27622,True,1.00000
+CGMacros-001,cardapio,dia,4,7.23645,True,1.00000
 CGMacros-001,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-001,cardapio,um_ponto,5,4.68833,True,1.00000
-CGMacros-001,cardapio,dois_pontos,5,4.73026,True,1.00000
-CGMacros-001,cardapio,dia,5,4.68970,True,1.00000
+CGMacros-001,cardapio,um_ponto,5,7.33294,True,1.00000
+CGMacros-001,cardapio,dois_pontos,5,7.33294,True,1.00000
+CGMacros-001,cardapio,dia,5,7.23548,True,1.00000
 CGMacros-001,cardapio,busca aleatória,5,0.00000,False,0.00000
-CGMacros-001,cardapio,um_ponto,6,4.68833,True,1.00000
-CGMacros-001,cardapio,dois_pontos,6,4.73020,True,1.00000
-CGMacros-001,cardapio,dia,6,4.73026,True,1.00000
+CGMacros-001,cardapio,um_ponto,6,7.23645,True,1.00000
+CGMacros-001,cardapio,dois_pontos,6,7.23645,True,1.00000
+CGMacros-001,cardapio,dia,6,7.27614,True,1.00000
 CGMacros-001,cardapio,busca aleatória,6,0.00000,False,0.00000
-CGMacros-001,cardapio,um_ponto,7,4.68833,True,1.00000
-CGMacros-001,cardapio,dois_pontos,7,4.72990,True,1.00000
-CGMacros-001,cardapio,dia,7,4.68833,True,1.00000
+CGMacros-001,cardapio,um_ponto,7,7.25979,True,1.00000
+CGMacros-001,cardapio,dois_pontos,7,7.26011,True,1.00000
+CGMacros-001,cardapio,dia,7,7.23619,True,1.00000
 CGMacros-001,cardapio,busca aleatória,7,0.00000,False,0.00000
-CGMacros-001,cardapio,um_ponto,8,4.68833,True,1.00000
-CGMacros-001,cardapio,dois_pontos,8,4.68833,True,1.00000
-CGMacros-001,cardapio,dia,8,4.68832,True,1.00000
-CGMacros-001,cardapio,busca aleatória,8,0.42170,True,0.00033
-CGMacros-001,cardapio,um_ponto,9,4.68833,True,1.00000
-CGMacros-001,cardapio,dois_pontos,9,4.68832,True,1.00000
-CGMacros-001,cardapio,dia,9,4.72990,True,1.00000
+CGMacros-001,cardapio,um_ponto,8,7.25621,True,1.00000
+CGMacros-001,cardapio,dois_pontos,8,7.23645,True,1.00000
+CGMacros-001,cardapio,dia,8,7.33270,True,1.00000
+CGMacros-001,cardapio,busca aleatória,8,0.00000,False,0.00000
+CGMacros-001,cardapio,um_ponto,9,7.25854,True,1.00000
+CGMacros-001,cardapio,dois_pontos,9,7.23645,True,1.00000
+CGMacros-001,cardapio,dia,9,7.23632,True,1.00000
 CGMacros-001,cardapio,busca aleatória,9,0.00000,False,0.00000
 CGMacros-002,quantidades,aritmetico,0,0.00000,True,
 CGMacros-002,quantidades,blocos,0,0.00000,True,
@@ -82,11 +82,11 @@ CGMacros-002,quantidades,blocos,9,0.00000,True,
 CGMacros-002,cardapio,um_ponto,0,0.00000,True,1.00000
 CGMacros-002,cardapio,dois_pontos,0,0.00000,True,1.00000
 CGMacros-002,cardapio,dia,0,0.00000,True,1.00000
-CGMacros-002,cardapio,busca aleatória,0,0.00000,False,0.00000
+CGMacros-002,cardapio,busca aleatória,0,0.00000,True,0.00050
 CGMacros-002,cardapio,um_ponto,1,0.00000,True,1.00000
 CGMacros-002,cardapio,dois_pontos,1,0.00000,True,1.00000
 CGMacros-002,cardapio,dia,1,0.00000,True,1.00000
-CGMacros-002,cardapio,busca aleatória,1,0.00000,False,0.00000
+CGMacros-002,cardapio,busca aleatória,1,0.00000,True,0.00017
 CGMacros-002,cardapio,um_ponto,2,0.00000,True,1.00000
 CGMacros-002,cardapio,dois_pontos,2,0.00000,True,1.00000
 CGMacros-002,cardapio,dia,2,0.00000,True,1.00000
@@ -94,27 +94,27 @@ CGMacros-002,cardapio,busca aleatória,2,0.00000,False,0.00000
 CGMacros-002,cardapio,um_ponto,3,0.00000,True,1.00000
 CGMacros-002,cardapio,dois_pontos,3,0.00000,True,1.00000
 CGMacros-002,cardapio,dia,3,0.00000,True,1.00000
-CGMacros-002,cardapio,busca aleatória,3,0.00000,True,0.00033
+CGMacros-002,cardapio,busca aleatória,3,0.00000,True,0.00017
 CGMacros-002,cardapio,um_ponto,4,0.00000,True,1.00000
 CGMacros-002,cardapio,dois_pontos,4,0.00000,True,1.00000
 CGMacros-002,cardapio,dia,4,0.00000,True,1.00000
-CGMacros-002,cardapio,busca aleatória,4,0.00000,False,0.00000
+CGMacros-002,cardapio,busca aleatória,4,0.00000,True,0.00017
 CGMacros-002,cardapio,um_ponto,5,0.00000,True,1.00000
 CGMacros-002,cardapio,dois_pontos,5,0.00000,True,1.00000
 CGMacros-002,cardapio,dia,5,0.00000,True,1.00000
-CGMacros-002,cardapio,busca aleatória,5,0.00000,True,0.00017
+CGMacros-002,cardapio,busca aleatória,5,0.00000,True,0.00050
 CGMacros-002,cardapio,um_ponto,6,0.00000,True,1.00000
 CGMacros-002,cardapio,dois_pontos,6,0.00000,True,1.00000
 CGMacros-002,cardapio,dia,6,0.00000,True,1.00000
-CGMacros-002,cardapio,busca aleatória,6,0.00000,False,0.00000
+CGMacros-002,cardapio,busca aleatória,6,0.00000,True,0.00033
 CGMacros-002,cardapio,um_ponto,7,0.00000,True,1.00000
 CGMacros-002,cardapio,dois_pontos,7,0.00000,True,1.00000
 CGMacros-002,cardapio,dia,7,0.00000,True,1.00000
-CGMacros-002,cardapio,busca aleatória,7,0.00000,False,0.00000
+CGMacros-002,cardapio,busca aleatória,7,0.00000,True,0.00017
 CGMacros-002,cardapio,um_ponto,8,0.00000,True,1.00000
 CGMacros-002,cardapio,dois_pontos,8,0.00000,True,1.00000
 CGMacros-002,cardapio,dia,8,0.00000,True,1.00000
-CGMacros-002,cardapio,busca aleatória,8,0.00000,False,0.00000
+CGMacros-002,cardapio,busca aleatória,8,0.00000,True,0.00033
 CGMacros-002,cardapio,um_ponto,9,0.00000,True,1.00000
 CGMacros-002,cardapio,dois_pontos,9,0.00000,True,1.00000
 CGMacros-002,cardapio,dia,9,0.00000,True,1.00000
@@ -139,46 +139,46 @@ CGMacros-003,quantidades,aritmetico,8,3.25246,True,
 CGMacros-003,quantidades,blocos,8,3.28718,True,
 CGMacros-003,quantidades,aritmetico,9,3.26683,True,
 CGMacros-003,quantidades,blocos,9,3.28263,True,
-CGMacros-003,cardapio,um_ponto,0,1.05000,True,1.00000
-CGMacros-003,cardapio,dois_pontos,0,1.05000,True,1.00000
-CGMacros-003,cardapio,dia,0,1.05000,True,1.00000
+CGMacros-003,cardapio,um_ponto,0,5.76412,True,1.00000
+CGMacros-003,cardapio,dois_pontos,0,5.76412,True,1.00000
+CGMacros-003,cardapio,dia,0,5.76412,True,1.00000
 CGMacros-003,cardapio,busca aleatória,0,0.00000,False,0.00000
-CGMacros-003,cardapio,um_ponto,1,3.86127,True,1.00000
-CGMacros-003,cardapio,dois_pontos,1,1.05000,True,1.00000
-CGMacros-003,cardapio,dia,1,3.87296,True,1.00000
-CGMacros-003,cardapio,busca aleatória,1,0.00000,True,0.00017
-CGMacros-003,cardapio,um_ponto,2,3.86127,True,1.00000
-CGMacros-003,cardapio,dois_pontos,2,3.86127,True,1.00000
-CGMacros-003,cardapio,dia,2,3.86127,True,1.00000
-CGMacros-003,cardapio,busca aleatória,2,0.34113,True,0.00017
-CGMacros-003,cardapio,um_ponto,3,3.86127,True,1.00000
-CGMacros-003,cardapio,dois_pontos,3,3.86127,True,1.00000
-CGMacros-003,cardapio,dia,3,4.74447,True,1.00000
+CGMacros-003,cardapio,um_ponto,1,5.76412,True,1.00000
+CGMacros-003,cardapio,dois_pontos,1,5.76412,True,1.00000
+CGMacros-003,cardapio,dia,1,5.98880,True,1.00000
+CGMacros-003,cardapio,busca aleatória,1,0.00000,False,0.00000
+CGMacros-003,cardapio,um_ponto,2,5.76412,True,1.00000
+CGMacros-003,cardapio,dois_pontos,2,5.76412,True,1.00000
+CGMacros-003,cardapio,dia,2,6.31974,True,1.00000
+CGMacros-003,cardapio,busca aleatória,2,0.00000,False,0.00000
+CGMacros-003,cardapio,um_ponto,3,5.76412,True,1.00000
+CGMacros-003,cardapio,dois_pontos,3,5.76412,True,1.00000
+CGMacros-003,cardapio,dia,3,5.76412,True,1.00000
 CGMacros-003,cardapio,busca aleatória,3,0.00000,True,0.00017
-CGMacros-003,cardapio,um_ponto,4,2.18682,True,1.00000
-CGMacros-003,cardapio,dois_pontos,4,3.86127,True,1.00000
-CGMacros-003,cardapio,dia,4,3.86127,True,1.00000
-CGMacros-003,cardapio,busca aleatória,4,0.00000,True,0.00017
-CGMacros-003,cardapio,um_ponto,5,1.05000,True,1.00000
-CGMacros-003,cardapio,dois_pontos,5,2.18682,True,1.00000
-CGMacros-003,cardapio,dia,5,1.05000,True,1.00000
+CGMacros-003,cardapio,um_ponto,4,5.76412,True,1.00000
+CGMacros-003,cardapio,dois_pontos,4,6.31974,True,1.00000
+CGMacros-003,cardapio,dia,4,5.76412,True,1.00000
+CGMacros-003,cardapio,busca aleatória,4,1.35434,True,0.00033
+CGMacros-003,cardapio,um_ponto,5,6.31974,True,1.00000
+CGMacros-003,cardapio,dois_pontos,5,5.76412,True,1.00000
+CGMacros-003,cardapio,dia,5,5.76412,True,1.00000
 CGMacros-003,cardapio,busca aleatória,5,0.00000,True,0.00017
-CGMacros-003,cardapio,um_ponto,6,3.86127,True,1.00000
-CGMacros-003,cardapio,dois_pontos,6,3.86127,True,1.00000
-CGMacros-003,cardapio,dia,6,4.13445,True,1.00000
-CGMacros-003,cardapio,busca aleatória,6,0.00000,False,0.00000
-CGMacros-003,cardapio,um_ponto,7,3.86127,True,1.00000
-CGMacros-003,cardapio,dois_pontos,7,3.86127,True,1.00000
-CGMacros-003,cardapio,dia,7,2.18682,True,1.00000
-CGMacros-003,cardapio,busca aleatória,7,0.12204,True,0.00017
-CGMacros-003,cardapio,um_ponto,8,2.18682,True,1.00000
-CGMacros-003,cardapio,dois_pontos,8,2.29729,True,1.00000
-CGMacros-003,cardapio,dia,8,4.98964,True,1.00000
+CGMacros-003,cardapio,um_ponto,6,5.98880,True,1.00000
+CGMacros-003,cardapio,dois_pontos,6,5.76412,True,1.00000
+CGMacros-003,cardapio,dia,6,5.98880,True,1.00000
+CGMacros-003,cardapio,busca aleatória,6,0.25168,True,0.00033
+CGMacros-003,cardapio,um_ponto,7,5.76412,True,1.00000
+CGMacros-003,cardapio,dois_pontos,7,5.76412,True,1.00000
+CGMacros-003,cardapio,dia,7,6.31974,True,1.00000
+CGMacros-003,cardapio,busca aleatória,7,0.00000,False,0.00000
+CGMacros-003,cardapio,um_ponto,8,5.76412,True,1.00000
+CGMacros-003,cardapio,dois_pontos,8,5.76412,True,1.00000
+CGMacros-003,cardapio,dia,8,5.76412,True,1.00000
 CGMacros-003,cardapio,busca aleatória,8,0.00000,False,0.00000
-CGMacros-003,cardapio,um_ponto,9,3.86127,True,1.00000
-CGMacros-003,cardapio,dois_pontos,9,2.18682,True,1.00000
-CGMacros-003,cardapio,dia,9,4.98964,True,1.00000
-CGMacros-003,cardapio,busca aleatória,9,0.63331,True,0.00033
+CGMacros-003,cardapio,um_ponto,9,5.76412,True,1.00000
+CGMacros-003,cardapio,dois_pontos,9,5.76412,True,1.00000
+CGMacros-003,cardapio,dia,9,5.76412,True,1.00000
+CGMacros-003,cardapio,busca aleatória,9,2.11507,True,0.00017
 CGMacros-004,quantidades,aritmetico,0,0.00000,True,
 CGMacros-004,quantidades,blocos,0,0.00000,True,
 CGMacros-004,quantidades,aritmetico,1,0.00000,True,
@@ -202,7 +202,7 @@ CGMacros-004,quantidades,blocos,9,0.00000,True,
 CGMacros-004,cardapio,um_ponto,0,0.00000,True,1.00000
 CGMacros-004,cardapio,dois_pontos,0,0.00000,True,1.00000
 CGMacros-004,cardapio,dia,0,0.00000,True,1.00000
-CGMacros-004,cardapio,busca aleatória,0,0.00000,True,0.00066
+CGMacros-004,cardapio,busca aleatória,0,0.00000,True,0.00182
 CGMacros-004,cardapio,um_ponto,1,0.00000,True,1.00000
 CGMacros-004,cardapio,dois_pontos,1,0.00000,True,1.00000
 CGMacros-004,cardapio,dia,1,0.00000,True,1.00000
@@ -210,35 +210,35 @@ CGMacros-004,cardapio,busca aleatória,1,0.00000,True,0.00149
 CGMacros-004,cardapio,um_ponto,2,0.00000,True,1.00000
 CGMacros-004,cardapio,dois_pontos,2,0.00000,True,1.00000
 CGMacros-004,cardapio,dia,2,0.00000,True,1.00000
-CGMacros-004,cardapio,busca aleatória,2,0.00000,True,0.00099
+CGMacros-004,cardapio,busca aleatória,2,0.00000,True,0.00132
 CGMacros-004,cardapio,um_ponto,3,0.00000,True,1.00000
 CGMacros-004,cardapio,dois_pontos,3,0.00000,True,1.00000
 CGMacros-004,cardapio,dia,3,0.00000,True,1.00000
-CGMacros-004,cardapio,busca aleatória,3,0.00000,True,0.00033
+CGMacros-004,cardapio,busca aleatória,3,0.00000,True,0.00099
 CGMacros-004,cardapio,um_ponto,4,0.00000,True,1.00000
 CGMacros-004,cardapio,dois_pontos,4,0.00000,True,1.00000
 CGMacros-004,cardapio,dia,4,0.00000,True,1.00000
-CGMacros-004,cardapio,busca aleatória,4,0.00000,True,0.00033
+CGMacros-004,cardapio,busca aleatória,4,0.00000,True,0.00165
 CGMacros-004,cardapio,um_ponto,5,0.00000,True,1.00000
 CGMacros-004,cardapio,dois_pontos,5,0.00000,True,1.00000
 CGMacros-004,cardapio,dia,5,0.00000,True,1.00000
-CGMacros-004,cardapio,busca aleatória,5,0.00000,True,0.00033
+CGMacros-004,cardapio,busca aleatória,5,0.00000,True,0.00116
 CGMacros-004,cardapio,um_ponto,6,0.00000,True,1.00000
 CGMacros-004,cardapio,dois_pontos,6,0.00000,True,1.00000
 CGMacros-004,cardapio,dia,6,0.00000,True,1.00000
-CGMacros-004,cardapio,busca aleatória,6,0.00000,True,0.00099
+CGMacros-004,cardapio,busca aleatória,6,0.00000,True,0.00132
 CGMacros-004,cardapio,um_ponto,7,0.00000,True,1.00000
 CGMacros-004,cardapio,dois_pontos,7,0.00000,True,1.00000
 CGMacros-004,cardapio,dia,7,0.00000,True,1.00000
-CGMacros-004,cardapio,busca aleatória,7,0.00000,True,0.00050
+CGMacros-004,cardapio,busca aleatória,7,0.00000,True,0.00165
 CGMacros-004,cardapio,um_ponto,8,0.00000,True,1.00000
 CGMacros-004,cardapio,dois_pontos,8,0.00000,True,1.00000
 CGMacros-004,cardapio,dia,8,0.00000,True,1.00000
-CGMacros-004,cardapio,busca aleatória,8,0.00000,True,0.00099
+CGMacros-004,cardapio,busca aleatória,8,0.00000,True,0.00182
 CGMacros-004,cardapio,um_ponto,9,0.00000,True,1.00000
 CGMacros-004,cardapio,dois_pontos,9,0.00000,True,1.00000
 CGMacros-004,cardapio,dia,9,0.00000,True,1.00000
-CGMacros-004,cardapio,busca aleatória,9,0.00000,True,0.00017
+CGMacros-004,cardapio,busca aleatória,9,0.00000,True,0.00231
 CGMacros-005,quantidades,aritmetico,0,3.25792,True,
 CGMacros-005,quantidades,blocos,0,3.28175,True,
 CGMacros-005,quantidades,aritmetico,1,3.23757,True,
@@ -259,46 +259,46 @@ CGMacros-005,quantidades,aritmetico,8,3.24228,True,
 CGMacros-005,quantidades,blocos,8,3.28589,True,
 CGMacros-005,quantidades,aritmetico,9,3.26058,True,
 CGMacros-005,quantidades,blocos,9,3.28202,True,
-CGMacros-005,cardapio,um_ponto,0,7.72863,True,1.00000
-CGMacros-005,cardapio,dois_pontos,0,7.72863,True,1.00000
-CGMacros-005,cardapio,dia,0,7.43624,True,1.00000
-CGMacros-005,cardapio,busca aleatória,0,1.30112,True,0.00099
-CGMacros-005,cardapio,um_ponto,1,7.72863,True,1.00000
-CGMacros-005,cardapio,dois_pontos,1,6.81413,True,1.00000
-CGMacros-005,cardapio,dia,1,7.72863,True,1.00000
-CGMacros-005,cardapio,busca aleatória,1,1.07521,True,0.00050
-CGMacros-005,cardapio,um_ponto,2,7.72863,True,1.00000
-CGMacros-005,cardapio,dois_pontos,2,7.15734,True,1.00000
-CGMacros-005,cardapio,dia,2,7.72863,True,1.00000
-CGMacros-005,cardapio,busca aleatória,2,0.92282,True,0.00132
-CGMacros-005,cardapio,um_ponto,3,6.81413,True,1.00000
-CGMacros-005,cardapio,dois_pontos,3,7.35979,True,1.00000
-CGMacros-005,cardapio,dia,3,8.03661,True,1.00000
-CGMacros-005,cardapio,busca aleatória,3,2.43409,True,0.00165
-CGMacros-005,cardapio,um_ponto,4,6.81413,True,1.00000
-CGMacros-005,cardapio,dois_pontos,4,7.72766,True,1.00000
-CGMacros-005,cardapio,dia,4,6.81413,True,1.00000
-CGMacros-005,cardapio,busca aleatória,4,1.42718,True,0.00116
-CGMacros-005,cardapio,um_ponto,5,7.72863,True,1.00000
-CGMacros-005,cardapio,dois_pontos,5,7.35979,True,1.00000
-CGMacros-005,cardapio,dia,5,7.72863,True,1.00000
-CGMacros-005,cardapio,busca aleatória,5,1.05397,True,0.00116
-CGMacros-005,cardapio,um_ponto,6,7.25230,True,1.00000
-CGMacros-005,cardapio,dois_pontos,6,7.72863,True,1.00000
-CGMacros-005,cardapio,dia,6,7.72863,True,1.00000
-CGMacros-005,cardapio,busca aleatória,6,2.17184,True,0.00149
-CGMacros-005,cardapio,um_ponto,7,7.72863,True,1.00000
-CGMacros-005,cardapio,dois_pontos,7,7.72863,True,1.00000
-CGMacros-005,cardapio,dia,7,6.81413,True,1.00000
-CGMacros-005,cardapio,busca aleatória,7,0.71080,True,0.00215
-CGMacros-005,cardapio,um_ponto,8,7.72863,True,1.00000
-CGMacros-005,cardapio,dois_pontos,8,7.28528,True,1.00000
-CGMacros-005,cardapio,dia,8,7.72863,True,1.00000
-CGMacros-005,cardapio,busca aleatória,8,1.75045,True,0.00165
-CGMacros-005,cardapio,um_ponto,9,6.81413,True,1.00000
-CGMacros-005,cardapio,dois_pontos,9,6.44563,True,1.00000
-CGMacros-005,cardapio,dia,9,6.81413,True,1.00000
-CGMacros-005,cardapio,busca aleatória,9,1.40401,True,0.00198
+CGMacros-005,cardapio,um_ponto,0,7.86708,True,1.00000
+CGMacros-005,cardapio,dois_pontos,0,6.91287,True,1.00000
+CGMacros-005,cardapio,dia,0,7.32239,True,1.00000
+CGMacros-005,cardapio,busca aleatória,0,1.68928,True,0.00066
+CGMacros-005,cardapio,um_ponto,1,7.86468,True,1.00000
+CGMacros-005,cardapio,dois_pontos,1,6.82396,True,1.00000
+CGMacros-005,cardapio,dia,1,7.71743,True,1.00000
+CGMacros-005,cardapio,busca aleatória,1,2.26977,True,0.00231
+CGMacros-005,cardapio,um_ponto,2,8.36365,True,1.00000
+CGMacros-005,cardapio,dois_pontos,2,7.86468,True,1.00000
+CGMacros-005,cardapio,dia,2,7.86708,True,1.00000
+CGMacros-005,cardapio,busca aleatória,2,1.41133,True,0.00083
+CGMacros-005,cardapio,um_ponto,3,7.45971,True,1.00000
+CGMacros-005,cardapio,dois_pontos,3,7.89856,True,1.00000
+CGMacros-005,cardapio,dia,3,8.03398,True,1.00000
+CGMacros-005,cardapio,busca aleatória,3,1.80070,True,0.00066
+CGMacros-005,cardapio,um_ponto,4,7.86468,True,1.00000
+CGMacros-005,cardapio,dois_pontos,4,7.86468,True,1.00000
+CGMacros-005,cardapio,dia,4,7.46575,True,1.00000
+CGMacros-005,cardapio,busca aleatória,4,1.82774,True,0.00099
+CGMacros-005,cardapio,um_ponto,5,7.77675,True,1.00000
+CGMacros-005,cardapio,dois_pontos,5,8.35745,True,1.00000
+CGMacros-005,cardapio,dia,5,7.86468,True,1.00000
+CGMacros-005,cardapio,busca aleatória,5,0.85289,True,0.00066
+CGMacros-005,cardapio,um_ponto,6,8.32410,True,1.00000
+CGMacros-005,cardapio,dois_pontos,6,7.33234,True,1.00000
+CGMacros-005,cardapio,dia,6,8.09441,True,1.00000
+CGMacros-005,cardapio,busca aleatória,6,0.70123,True,0.00099
+CGMacros-005,cardapio,um_ponto,7,8.19052,True,1.00000
+CGMacros-005,cardapio,dois_pontos,7,6.39967,True,1.00000
+CGMacros-005,cardapio,dia,7,7.88239,True,1.00000
+CGMacros-005,cardapio,busca aleatória,7,1.23892,True,0.00083
+CGMacros-005,cardapio,um_ponto,8,7.86468,True,1.00000
+CGMacros-005,cardapio,dois_pontos,8,7.47315,True,1.00000
+CGMacros-005,cardapio,dia,8,6.40048,True,1.00000
+CGMacros-005,cardapio,busca aleatória,8,2.23598,True,0.00099
+CGMacros-005,cardapio,um_ponto,9,7.86708,True,1.00000
+CGMacros-005,cardapio,dois_pontos,9,6.91859,True,1.00000
+CGMacros-005,cardapio,dia,9,7.45971,True,1.00000
+CGMacros-005,cardapio,busca aleatória,9,0.80322,True,0.00050
 CGMacros-006,quantidades,aritmetico,0,0.77920,True,
 CGMacros-006,quantidades,blocos,0,0.77954,True,
 CGMacros-006,quantidades,aritmetico,1,0.77905,True,
@@ -319,46 +319,46 @@ CGMacros-006,quantidades,aritmetico,8,0.77915,True,
 CGMacros-006,quantidades,blocos,8,0.77942,True,
 CGMacros-006,quantidades,aritmetico,9,0.77935,True,
 CGMacros-006,quantidades,blocos,9,0.77948,True,
-CGMacros-006,cardapio,um_ponto,0,0.00000,True,1.00000
-CGMacros-006,cardapio,dois_pontos,0,0.00000,True,1.00000
-CGMacros-006,cardapio,dia,0,0.00000,True,1.00000
-CGMacros-006,cardapio,busca aleatória,0,0.00000,True,0.00066
-CGMacros-006,cardapio,um_ponto,1,0.00000,True,1.00000
-CGMacros-006,cardapio,dois_pontos,1,0.00000,True,1.00000
-CGMacros-006,cardapio,dia,1,0.00000,True,1.00000
-CGMacros-006,cardapio,busca aleatória,1,0.00000,True,0.00033
-CGMacros-006,cardapio,um_ponto,2,0.00000,True,1.00000
-CGMacros-006,cardapio,dois_pontos,2,0.00000,True,1.00000
-CGMacros-006,cardapio,dia,2,0.00000,True,1.00000
-CGMacros-006,cardapio,busca aleatória,2,0.00000,True,0.00017
-CGMacros-006,cardapio,um_ponto,3,0.00000,True,1.00000
-CGMacros-006,cardapio,dois_pontos,3,0.00000,True,1.00000
-CGMacros-006,cardapio,dia,3,0.00000,True,1.00000
-CGMacros-006,cardapio,busca aleatória,3,0.00000,True,0.00033
-CGMacros-006,cardapio,um_ponto,4,0.00000,True,1.00000
-CGMacros-006,cardapio,dois_pontos,4,0.00000,True,1.00000
-CGMacros-006,cardapio,dia,4,0.00000,True,1.00000
-CGMacros-006,cardapio,busca aleatória,4,0.00000,True,0.00066
-CGMacros-006,cardapio,um_ponto,5,0.00000,True,1.00000
-CGMacros-006,cardapio,dois_pontos,5,0.00000,True,1.00000
-CGMacros-006,cardapio,dia,5,0.00000,True,1.00000
-CGMacros-006,cardapio,busca aleatória,5,0.00000,True,0.00050
-CGMacros-006,cardapio,um_ponto,6,0.00000,True,1.00000
-CGMacros-006,cardapio,dois_pontos,6,0.00000,True,1.00000
-CGMacros-006,cardapio,dia,6,0.00000,True,1.00000
-CGMacros-006,cardapio,busca aleatória,6,0.00000,True,0.00033
-CGMacros-006,cardapio,um_ponto,7,0.00000,True,1.00000
-CGMacros-006,cardapio,dois_pontos,7,0.00000,True,1.00000
-CGMacros-006,cardapio,dia,7,0.00000,True,1.00000
-CGMacros-006,cardapio,busca aleatória,7,0.00000,True,0.00033
-CGMacros-006,cardapio,um_ponto,8,0.00000,True,1.00000
-CGMacros-006,cardapio,dois_pontos,8,0.00000,True,1.00000
-CGMacros-006,cardapio,dia,8,0.00000,True,1.00000
-CGMacros-006,cardapio,busca aleatória,8,0.00000,True,0.00033
-CGMacros-006,cardapio,um_ponto,9,0.00000,True,1.00000
-CGMacros-006,cardapio,dois_pontos,9,0.00000,True,1.00000
-CGMacros-006,cardapio,dia,9,0.00000,True,1.00000
-CGMacros-006,cardapio,busca aleatória,9,0.00000,True,0.00033
+CGMacros-006,cardapio,um_ponto,0,1.78214,True,1.00000
+CGMacros-006,cardapio,dois_pontos,0,1.78214,True,1.00000
+CGMacros-006,cardapio,dia,0,1.78214,True,1.00000
+CGMacros-006,cardapio,busca aleatória,0,0.32313,True,0.00033
+CGMacros-006,cardapio,um_ponto,1,1.78214,True,1.00000
+CGMacros-006,cardapio,dois_pontos,1,1.78214,True,1.00000
+CGMacros-006,cardapio,dia,1,1.78214,True,1.00000
+CGMacros-006,cardapio,busca aleatória,1,0.43422,True,0.00017
+CGMacros-006,cardapio,um_ponto,2,1.78214,True,1.00000
+CGMacros-006,cardapio,dois_pontos,2,1.78214,True,1.00000
+CGMacros-006,cardapio,dia,2,1.78214,True,1.00000
+CGMacros-006,cardapio,busca aleatória,2,0.00000,True,0.00033
+CGMacros-006,cardapio,um_ponto,3,1.78214,True,1.00000
+CGMacros-006,cardapio,dois_pontos,3,1.78214,True,1.00000
+CGMacros-006,cardapio,dia,3,1.78214,True,1.00000
+CGMacros-006,cardapio,busca aleatória,3,0.28311,True,0.00033
+CGMacros-006,cardapio,um_ponto,4,1.78214,True,1.00000
+CGMacros-006,cardapio,dois_pontos,4,1.78214,True,1.00000
+CGMacros-006,cardapio,dia,4,1.78214,True,1.00000
+CGMacros-006,cardapio,busca aleatória,4,0.68269,True,0.00033
+CGMacros-006,cardapio,um_ponto,5,1.78214,True,1.00000
+CGMacros-006,cardapio,dois_pontos,5,1.78214,True,1.00000
+CGMacros-006,cardapio,dia,5,1.78214,True,1.00000
+CGMacros-006,cardapio,busca aleatória,5,0.19644,True,0.00066
+CGMacros-006,cardapio,um_ponto,6,1.78214,True,1.00000
+CGMacros-006,cardapio,dois_pontos,6,1.78214,True,1.00000
+CGMacros-006,cardapio,dia,6,1.78214,True,1.00000
+CGMacros-006,cardapio,busca aleatória,6,0.83124,True,0.00083
+CGMacros-006,cardapio,um_ponto,7,1.78214,True,1.00000
+CGMacros-006,cardapio,dois_pontos,7,1.78214,True,1.00000
+CGMacros-006,cardapio,dia,7,1.78214,True,1.00000
+CGMacros-006,cardapio,busca aleatória,7,0.68601,True,0.00033
+CGMacros-006,cardapio,um_ponto,8,1.78214,True,1.00000
+CGMacros-006,cardapio,dois_pontos,8,1.78214,True,1.00000
+CGMacros-006,cardapio,dia,8,1.78214,True,1.00000
+CGMacros-006,cardapio,busca aleatória,8,0.00000,True,0.00017
+CGMacros-006,cardapio,um_ponto,9,1.78214,True,1.00000
+CGMacros-006,cardapio,dois_pontos,9,1.78214,True,1.00000
+CGMacros-006,cardapio,dia,9,1.78214,True,1.00000
+CGMacros-006,cardapio,busca aleatória,9,0.67370,True,0.00099
 CGMacros-008,quantidades,aritmetico,0,3.27575,True,
 CGMacros-008,quantidades,blocos,0,3.30187,True,
 CGMacros-008,quantidades,aritmetico,1,3.27240,True,
@@ -379,46 +379,46 @@ CGMacros-008,quantidades,aritmetico,8,3.25433,True,
 CGMacros-008,quantidades,blocos,8,3.29698,True,
 CGMacros-008,quantidades,aritmetico,9,3.28352,True,
 CGMacros-008,quantidades,blocos,9,3.29653,True,
-CGMacros-008,cardapio,um_ponto,0,4.93114,True,1.00000
-CGMacros-008,cardapio,dois_pontos,0,4.29899,True,1.00000
-CGMacros-008,cardapio,dia,0,4.54899,True,1.00000
-CGMacros-008,cardapio,busca aleatória,0,0.55408,True,0.00149
-CGMacros-008,cardapio,um_ponto,1,4.93114,True,1.00000
-CGMacros-008,cardapio,dois_pontos,1,4.54899,True,1.00000
-CGMacros-008,cardapio,dia,1,4.93114,True,1.00000
-CGMacros-008,cardapio,busca aleatória,1,1.76730,True,0.00132
-CGMacros-008,cardapio,um_ponto,2,4.93114,True,1.00000
-CGMacros-008,cardapio,dois_pontos,2,4.93114,True,1.00000
-CGMacros-008,cardapio,dia,2,4.93114,True,1.00000
-CGMacros-008,cardapio,busca aleatória,2,0.16878,True,0.00099
-CGMacros-008,cardapio,um_ponto,3,4.29899,True,1.00000
-CGMacros-008,cardapio,dois_pontos,3,4.91722,True,1.00000
-CGMacros-008,cardapio,dia,3,4.54899,True,1.00000
-CGMacros-008,cardapio,busca aleatória,3,0.00000,True,0.00066
-CGMacros-008,cardapio,um_ponto,4,4.93114,True,1.00000
-CGMacros-008,cardapio,dois_pontos,4,4.29899,True,1.00000
-CGMacros-008,cardapio,dia,4,4.29899,True,1.00000
-CGMacros-008,cardapio,busca aleatória,4,0.59091,True,0.00149
-CGMacros-008,cardapio,um_ponto,5,5.10171,True,1.00000
-CGMacros-008,cardapio,dois_pontos,5,4.29899,True,1.00000
-CGMacros-008,cardapio,dia,5,4.29899,True,1.00000
-CGMacros-008,cardapio,busca aleatória,5,0.49483,True,0.00066
-CGMacros-008,cardapio,um_ponto,6,5.15465,True,1.00000
-CGMacros-008,cardapio,dois_pontos,6,4.93114,True,1.00000
-CGMacros-008,cardapio,dia,6,4.93114,True,1.00000
-CGMacros-008,cardapio,busca aleatória,6,1.32871,True,0.00132
-CGMacros-008,cardapio,um_ponto,7,4.93114,True,1.00000
-CGMacros-008,cardapio,dois_pontos,7,4.29899,True,1.00000
-CGMacros-008,cardapio,dia,7,4.93114,True,1.00000
-CGMacros-008,cardapio,busca aleatória,7,0.54071,True,0.00099
-CGMacros-008,cardapio,um_ponto,8,4.54899,True,1.00000
-CGMacros-008,cardapio,dois_pontos,8,4.54899,True,1.00000
-CGMacros-008,cardapio,dia,8,4.93114,True,1.00000
-CGMacros-008,cardapio,busca aleatória,8,0.00000,True,0.00116
-CGMacros-008,cardapio,um_ponto,9,4.29899,True,1.00000
-CGMacros-008,cardapio,dois_pontos,9,4.93114,True,1.00000
-CGMacros-008,cardapio,dia,9,4.93114,True,1.00000
-CGMacros-008,cardapio,busca aleatória,9,0.15810,True,0.00149
+CGMacros-008,cardapio,um_ponto,0,1.74465,True,1.00000
+CGMacros-008,cardapio,dois_pontos,0,1.74465,True,1.00000
+CGMacros-008,cardapio,dia,0,2.52769,True,1.00000
+CGMacros-008,cardapio,busca aleatória,0,0.00000,True,0.00017
+CGMacros-008,cardapio,um_ponto,1,1.74465,True,1.00000
+CGMacros-008,cardapio,dois_pontos,1,2.69221,True,1.00000
+CGMacros-008,cardapio,dia,1,2.13312,True,1.00000
+CGMacros-008,cardapio,busca aleatória,1,0.00000,True,0.00017
+CGMacros-008,cardapio,um_ponto,2,2.37296,True,1.00000
+CGMacros-008,cardapio,dois_pontos,2,1.33090,True,1.00000
+CGMacros-008,cardapio,dia,2,1.74465,True,1.00000
+CGMacros-008,cardapio,busca aleatória,2,0.00000,False,0.00000
+CGMacros-008,cardapio,um_ponto,3,1.33090,True,1.00000
+CGMacros-008,cardapio,dois_pontos,3,1.74465,True,1.00000
+CGMacros-008,cardapio,dia,3,2.50087,True,1.00000
+CGMacros-008,cardapio,busca aleatória,3,0.28539,True,0.00017
+CGMacros-008,cardapio,um_ponto,4,3.21124,True,1.00000
+CGMacros-008,cardapio,dois_pontos,4,1.58498,True,1.00000
+CGMacros-008,cardapio,dia,4,2.69221,True,1.00000
+CGMacros-008,cardapio,busca aleatória,4,0.00000,False,0.00000
+CGMacros-008,cardapio,um_ponto,5,1.74465,True,1.00000
+CGMacros-008,cardapio,dois_pontos,5,1.05000,True,1.00000
+CGMacros-008,cardapio,dia,5,5.04272,True,1.00000
+CGMacros-008,cardapio,busca aleatória,5,0.79672,True,0.00017
+CGMacros-008,cardapio,um_ponto,6,2.15995,True,1.00000
+CGMacros-008,cardapio,dois_pontos,6,1.96571,True,1.00000
+CGMacros-008,cardapio,dia,6,1.74465,True,1.00000
+CGMacros-008,cardapio,busca aleatória,6,0.00000,False,0.00000
+CGMacros-008,cardapio,um_ponto,7,1.74465,True,1.00000
+CGMacros-008,cardapio,dois_pontos,7,1.33090,True,1.00000
+CGMacros-008,cardapio,dia,7,2.15995,True,1.00000
+CGMacros-008,cardapio,busca aleatória,7,0.00000,False,0.00000
+CGMacros-008,cardapio,um_ponto,8,1.33090,True,1.00000
+CGMacros-008,cardapio,dois_pontos,8,2.52769,True,1.00000
+CGMacros-008,cardapio,dia,8,5.04673,True,1.00000
+CGMacros-008,cardapio,busca aleatória,8,0.00000,True,0.00017
+CGMacros-008,cardapio,um_ponto,9,1.05000,True,1.00000
+CGMacros-008,cardapio,dois_pontos,9,2.66457,True,1.00000
+CGMacros-008,cardapio,dia,9,1.74465,True,1.00000
+CGMacros-008,cardapio,busca aleatória,9,0.00000,False,0.00000
 CGMacros-009,quantidades,aritmetico,0,3.27052,True,
 CGMacros-009,quantidades,blocos,0,3.28686,True,
 CGMacros-009,quantidades,aritmetico,1,3.25972,True,
@@ -439,46 +439,46 @@ CGMacros-009,quantidades,aritmetico,8,3.24298,True,
 CGMacros-009,quantidades,blocos,8,3.28310,True,
 CGMacros-009,quantidades,aritmetico,9,3.24828,True,
 CGMacros-009,quantidades,blocos,9,3.28601,True,
-CGMacros-009,cardapio,um_ponto,0,7.91676,True,1.00000
-CGMacros-009,cardapio,dois_pontos,0,5.92660,True,1.00000
-CGMacros-009,cardapio,dia,0,7.07009,True,1.00000
-CGMacros-009,cardapio,busca aleatória,0,0.94779,True,0.00050
-CGMacros-009,cardapio,um_ponto,1,5.65349,True,1.00000
-CGMacros-009,cardapio,dois_pontos,1,4.81296,True,1.00000
-CGMacros-009,cardapio,dia,1,5.62391,True,1.00000
-CGMacros-009,cardapio,busca aleatória,1,0.45356,True,0.00066
-CGMacros-009,cardapio,um_ponto,2,7.41429,True,1.00000
-CGMacros-009,cardapio,dois_pontos,2,7.14330,True,1.00000
-CGMacros-009,cardapio,dia,2,7.05804,True,1.00000
-CGMacros-009,cardapio,busca aleatória,2,0.37683,True,0.00033
-CGMacros-009,cardapio,um_ponto,3,7.21892,True,1.00000
-CGMacros-009,cardapio,dois_pontos,3,7.63948,True,1.00000
-CGMacros-009,cardapio,dia,3,7.36598,True,1.00000
-CGMacros-009,cardapio,busca aleatória,3,1.74774,True,0.00066
-CGMacros-009,cardapio,um_ponto,4,6.78199,True,1.00000
-CGMacros-009,cardapio,dois_pontos,4,4.96116,True,1.00000
-CGMacros-009,cardapio,dia,4,6.55187,True,1.00000
-CGMacros-009,cardapio,busca aleatória,4,1.01306,True,0.00033
-CGMacros-009,cardapio,um_ponto,5,7.59685,True,1.00000
-CGMacros-009,cardapio,dois_pontos,5,5.92660,True,1.00000
-CGMacros-009,cardapio,dia,5,7.86283,True,1.00000
-CGMacros-009,cardapio,busca aleatória,5,0.00000,True,0.00017
-CGMacros-009,cardapio,um_ponto,6,7.87565,True,1.00000
-CGMacros-009,cardapio,dois_pontos,6,7.47622,True,1.00000
-CGMacros-009,cardapio,dia,6,7.34606,True,1.00000
-CGMacros-009,cardapio,busca aleatória,6,0.70095,True,0.00083
-CGMacros-009,cardapio,um_ponto,7,7.59212,True,1.00000
-CGMacros-009,cardapio,dois_pontos,7,6.92507,True,1.00000
-CGMacros-009,cardapio,dia,7,7.22292,True,1.00000
-CGMacros-009,cardapio,busca aleatória,7,1.06564,True,0.00066
-CGMacros-009,cardapio,um_ponto,8,7.05883,True,1.00000
-CGMacros-009,cardapio,dois_pontos,8,7.36607,True,1.00000
-CGMacros-009,cardapio,dia,8,7.87739,True,1.00000
-CGMacros-009,cardapio,busca aleatória,8,1.62898,True,0.00083
-CGMacros-009,cardapio,um_ponto,9,7.21464,True,1.00000
-CGMacros-009,cardapio,dois_pontos,9,7.07019,True,1.00000
-CGMacros-009,cardapio,dia,9,7.64990,True,1.00000
-CGMacros-009,cardapio,busca aleatória,9,1.09496,True,0.00050
+CGMacros-009,cardapio,um_ponto,0,7.72339,True,1.00000
+CGMacros-009,cardapio,dois_pontos,0,7.13760,True,1.00000
+CGMacros-009,cardapio,dia,0,7.13760,True,1.00000
+CGMacros-009,cardapio,busca aleatória,0,0.82627,True,0.00083
+CGMacros-009,cardapio,um_ponto,1,7.72328,True,1.00000
+CGMacros-009,cardapio,dois_pontos,1,7.72328,True,1.00000
+CGMacros-009,cardapio,dia,1,8.58606,True,1.00000
+CGMacros-009,cardapio,busca aleatória,1,1.53805,True,0.00116
+CGMacros-009,cardapio,um_ponto,2,8.67257,True,1.00000
+CGMacros-009,cardapio,dois_pontos,2,8.58606,True,1.00000
+CGMacros-009,cardapio,dia,2,7.13741,True,1.00000
+CGMacros-009,cardapio,busca aleatória,2,0.72806,True,0.00099
+CGMacros-009,cardapio,um_ponto,3,7.13760,True,1.00000
+CGMacros-009,cardapio,dois_pontos,3,7.13760,True,1.00000
+CGMacros-009,cardapio,dia,3,7.13760,True,1.00000
+CGMacros-009,cardapio,busca aleatória,3,1.50045,True,0.00099
+CGMacros-009,cardapio,um_ponto,4,7.13760,True,1.00000
+CGMacros-009,cardapio,dois_pontos,4,7.13760,True,1.00000
+CGMacros-009,cardapio,dia,4,7.72328,True,1.00000
+CGMacros-009,cardapio,busca aleatória,4,1.96741,True,0.00165
+CGMacros-009,cardapio,um_ponto,5,7.36061,True,1.00000
+CGMacros-009,cardapio,dois_pontos,5,7.72328,True,1.00000
+CGMacros-009,cardapio,dia,5,7.13760,True,1.00000
+CGMacros-009,cardapio,busca aleatória,5,0.81053,True,0.00050
+CGMacros-009,cardapio,um_ponto,6,7.13760,True,1.00000
+CGMacros-009,cardapio,dois_pontos,6,7.13760,True,1.00000
+CGMacros-009,cardapio,dia,6,8.58575,True,1.00000
+CGMacros-009,cardapio,busca aleatória,6,0.89031,True,0.00083
+CGMacros-009,cardapio,um_ponto,7,7.72328,True,1.00000
+CGMacros-009,cardapio,dois_pontos,7,7.13760,True,1.00000
+CGMacros-009,cardapio,dia,7,7.13760,True,1.00000
+CGMacros-009,cardapio,busca aleatória,7,1.22202,True,0.00050
+CGMacros-009,cardapio,um_ponto,8,8.93596,True,1.00000
+CGMacros-009,cardapio,dois_pontos,8,7.13760,True,1.00000
+CGMacros-009,cardapio,dia,8,7.13760,True,1.00000
+CGMacros-009,cardapio,busca aleatória,8,0.07654,True,0.00050
+CGMacros-009,cardapio,um_ponto,9,7.13760,True,1.00000
+CGMacros-009,cardapio,dois_pontos,9,7.13760,True,1.00000
+CGMacros-009,cardapio,dia,9,7.13760,True,1.00000
+CGMacros-009,cardapio,busca aleatória,9,1.77424,True,0.00165
 CGMacros-010,quantidades,aritmetico,0,1.65609,True,
 CGMacros-010,quantidades,blocos,0,1.65699,True,
 CGMacros-010,quantidades,aritmetico,1,1.65578,True,
@@ -499,46 +499,46 @@ CGMacros-010,quantidades,aritmetico,8,1.65435,True,
 CGMacros-010,quantidades,blocos,8,1.65666,True,
 CGMacros-010,quantidades,aritmetico,9,1.65620,True,
 CGMacros-010,quantidades,blocos,9,1.65690,True,
-CGMacros-010,cardapio,um_ponto,0,0.00000,True,1.00000
-CGMacros-010,cardapio,dois_pontos,0,0.00000,True,1.00000
-CGMacros-010,cardapio,dia,0,0.00000,True,1.00000
-CGMacros-010,cardapio,busca aleatória,0,0.00000,True,0.00017
-CGMacros-010,cardapio,um_ponto,1,0.00000,True,1.00000
-CGMacros-010,cardapio,dois_pontos,1,0.00000,True,1.00000
-CGMacros-010,cardapio,dia,1,0.00000,True,1.00000
-CGMacros-010,cardapio,busca aleatória,1,0.00000,True,0.00033
-CGMacros-010,cardapio,um_ponto,2,0.00000,True,1.00000
-CGMacros-010,cardapio,dois_pontos,2,0.00000,True,1.00000
-CGMacros-010,cardapio,dia,2,0.00000,True,1.00000
-CGMacros-010,cardapio,busca aleatória,2,0.00000,True,0.00066
-CGMacros-010,cardapio,um_ponto,3,0.00000,True,1.00000
-CGMacros-010,cardapio,dois_pontos,3,0.00000,True,1.00000
-CGMacros-010,cardapio,dia,3,0.00000,True,1.00000
-CGMacros-010,cardapio,busca aleatória,3,0.00000,True,0.00017
-CGMacros-010,cardapio,um_ponto,4,0.00000,True,1.00000
-CGMacros-010,cardapio,dois_pontos,4,0.00000,True,1.00000
-CGMacros-010,cardapio,dia,4,0.00000,True,1.00000
-CGMacros-010,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-010,cardapio,um_ponto,5,0.00000,True,1.00000
-CGMacros-010,cardapio,dois_pontos,5,0.00000,True,1.00000
-CGMacros-010,cardapio,dia,5,0.00000,True,1.00000
-CGMacros-010,cardapio,busca aleatória,5,0.00000,True,0.00017
-CGMacros-010,cardapio,um_ponto,6,0.00000,True,1.00000
-CGMacros-010,cardapio,dois_pontos,6,0.00000,True,1.00000
-CGMacros-010,cardapio,dia,6,0.00000,True,1.00000
+CGMacros-010,cardapio,um_ponto,0,5.68582,True,1.00000
+CGMacros-010,cardapio,dois_pontos,0,5.68582,True,1.00000
+CGMacros-010,cardapio,dia,0,5.69592,True,1.00000
+CGMacros-010,cardapio,busca aleatória,0,0.12103,True,0.00017
+CGMacros-010,cardapio,um_ponto,1,5.68582,True,1.00000
+CGMacros-010,cardapio,dois_pontos,1,5.68582,True,1.00000
+CGMacros-010,cardapio,dia,1,5.68582,True,1.00000
+CGMacros-010,cardapio,busca aleatória,1,0.00000,False,0.00000
+CGMacros-010,cardapio,um_ponto,2,5.69592,True,1.00000
+CGMacros-010,cardapio,dois_pontos,2,5.68582,True,1.00000
+CGMacros-010,cardapio,dia,2,5.68582,True,1.00000
+CGMacros-010,cardapio,busca aleatória,2,0.00000,True,0.00033
+CGMacros-010,cardapio,um_ponto,3,5.69592,True,1.00000
+CGMacros-010,cardapio,dois_pontos,3,5.69592,True,1.00000
+CGMacros-010,cardapio,dia,3,5.68582,True,1.00000
+CGMacros-010,cardapio,busca aleatória,3,1.02090,True,0.00033
+CGMacros-010,cardapio,um_ponto,4,5.68582,True,1.00000
+CGMacros-010,cardapio,dois_pontos,4,5.68582,True,1.00000
+CGMacros-010,cardapio,dia,4,5.68582,True,1.00000
+CGMacros-010,cardapio,busca aleatória,4,0.00000,True,0.00017
+CGMacros-010,cardapio,um_ponto,5,5.69592,True,1.00000
+CGMacros-010,cardapio,dois_pontos,5,5.68582,True,1.00000
+CGMacros-010,cardapio,dia,5,5.68582,True,1.00000
+CGMacros-010,cardapio,busca aleatória,5,1.53409,True,0.00033
+CGMacros-010,cardapio,um_ponto,6,5.69186,True,1.00000
+CGMacros-010,cardapio,dois_pontos,6,5.68582,True,1.00000
+CGMacros-010,cardapio,dia,6,5.68582,True,1.00000
 CGMacros-010,cardapio,busca aleatória,6,0.00000,False,0.00000
-CGMacros-010,cardapio,um_ponto,7,0.00000,True,1.00000
-CGMacros-010,cardapio,dois_pontos,7,0.00000,True,1.00000
-CGMacros-010,cardapio,dia,7,0.00000,True,1.00000
-CGMacros-010,cardapio,busca aleatória,7,0.00000,True,0.00066
-CGMacros-010,cardapio,um_ponto,8,0.00000,True,1.00000
-CGMacros-010,cardapio,dois_pontos,8,0.00000,True,1.00000
-CGMacros-010,cardapio,dia,8,0.00000,True,1.00000
-CGMacros-010,cardapio,busca aleatória,8,0.00000,True,0.00017
-CGMacros-010,cardapio,um_ponto,9,0.00000,True,1.00000
-CGMacros-010,cardapio,dois_pontos,9,0.00000,True,1.00000
-CGMacros-010,cardapio,dia,9,0.00000,True,1.00000
-CGMacros-010,cardapio,busca aleatória,9,0.00000,True,0.00050
+CGMacros-010,cardapio,um_ponto,7,5.69592,True,1.00000
+CGMacros-010,cardapio,dois_pontos,7,5.69592,True,1.00000
+CGMacros-010,cardapio,dia,7,5.68582,True,1.00000
+CGMacros-010,cardapio,busca aleatória,7,1.42438,True,0.00017
+CGMacros-010,cardapio,um_ponto,8,5.68582,True,1.00000
+CGMacros-010,cardapio,dois_pontos,8,5.69186,True,1.00000
+CGMacros-010,cardapio,dia,8,5.69592,True,1.00000
+CGMacros-010,cardapio,busca aleatória,8,0.38507,True,0.00050
+CGMacros-010,cardapio,um_ponto,9,5.69592,True,1.00000
+CGMacros-010,cardapio,dois_pontos,9,5.68785,True,1.00000
+CGMacros-010,cardapio,dia,9,5.68582,True,1.00000
+CGMacros-010,cardapio,busca aleatória,9,0.00000,True,0.00033
 CGMacros-011,quantidades,aritmetico,0,3.27625,True,
 CGMacros-011,quantidades,blocos,0,3.29244,True,
 CGMacros-011,quantidades,aritmetico,1,3.27589,True,
@@ -559,46 +559,46 @@ CGMacros-011,quantidades,aritmetico,8,3.26704,True,
 CGMacros-011,quantidades,blocos,8,3.29505,True,
 CGMacros-011,quantidades,aritmetico,9,3.28143,True,
 CGMacros-011,quantidades,blocos,9,3.28908,True,
-CGMacros-011,cardapio,um_ponto,0,6.82370,True,1.00000
-CGMacros-011,cardapio,dois_pontos,0,6.80151,True,1.00000
-CGMacros-011,cardapio,dia,0,6.45532,True,1.00000
+CGMacros-011,cardapio,um_ponto,0,4.90650,True,1.00000
+CGMacros-011,cardapio,dois_pontos,0,2.78413,True,1.00000
+CGMacros-011,cardapio,dia,0,3.79858,True,1.00000
 CGMacros-011,cardapio,busca aleatória,0,0.00000,False,0.00000
-CGMacros-011,cardapio,um_ponto,1,6.76722,True,1.00000
-CGMacros-011,cardapio,dois_pontos,1,6.37479,True,1.00000
-CGMacros-011,cardapio,dia,1,6.80151,True,1.00000
+CGMacros-011,cardapio,um_ponto,1,7.08366,True,1.00000
+CGMacros-011,cardapio,dois_pontos,1,6.13301,True,1.00000
+CGMacros-011,cardapio,dia,1,5.45769,True,1.00000
 CGMacros-011,cardapio,busca aleatória,1,0.00000,False,0.00000
-CGMacros-011,cardapio,um_ponto,2,6.80140,True,1.00000
-CGMacros-011,cardapio,dois_pontos,2,6.69299,True,1.00000
-CGMacros-011,cardapio,dia,2,6.45056,True,1.00000
-CGMacros-011,cardapio,busca aleatória,2,0.00000,False,0.00000
-CGMacros-011,cardapio,um_ponto,3,6.74290,True,1.00000
-CGMacros-011,cardapio,dois_pontos,3,6.80145,True,1.00000
-CGMacros-011,cardapio,dia,3,6.74290,True,1.00000
-CGMacros-011,cardapio,busca aleatória,3,0.00000,True,0.00017
-CGMacros-011,cardapio,um_ponto,4,6.69299,True,1.00000
-CGMacros-011,cardapio,dois_pontos,4,5.76046,True,1.00000
-CGMacros-011,cardapio,dia,4,6.45056,True,1.00000
-CGMacros-011,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-011,cardapio,um_ponto,5,6.80151,True,1.00000
-CGMacros-011,cardapio,dois_pontos,5,6.80140,True,1.00000
-CGMacros-011,cardapio,dia,5,6.74290,True,1.00000
+CGMacros-011,cardapio,um_ponto,2,5.47140,True,1.00000
+CGMacros-011,cardapio,dois_pontos,2,6.13301,True,1.00000
+CGMacros-011,cardapio,dia,2,2.16147,True,1.00000
+CGMacros-011,cardapio,busca aleatória,2,0.36481,True,0.00033
+CGMacros-011,cardapio,um_ponto,3,6.08562,True,1.00000
+CGMacros-011,cardapio,dois_pontos,3,2.79101,True,1.00000
+CGMacros-011,cardapio,dia,3,6.23772,True,1.00000
+CGMacros-011,cardapio,busca aleatória,3,0.00000,False,0.00000
+CGMacros-011,cardapio,um_ponto,4,5.33838,True,1.00000
+CGMacros-011,cardapio,dois_pontos,4,2.78413,True,1.00000
+CGMacros-011,cardapio,dia,4,5.94682,True,1.00000
+CGMacros-011,cardapio,busca aleatória,4,0.38114,True,0.00017
+CGMacros-011,cardapio,um_ponto,5,3.40613,True,1.00000
+CGMacros-011,cardapio,dois_pontos,5,3.40613,True,1.00000
+CGMacros-011,cardapio,dia,5,2.79101,True,1.00000
 CGMacros-011,cardapio,busca aleatória,5,0.00000,False,0.00000
-CGMacros-011,cardapio,um_ponto,6,6.76722,True,1.00000
-CGMacros-011,cardapio,dois_pontos,6,6.69299,True,1.00000
-CGMacros-011,cardapio,dia,6,6.74290,True,1.00000
+CGMacros-011,cardapio,um_ponto,6,4.85034,True,1.00000
+CGMacros-011,cardapio,dois_pontos,6,2.00277,True,1.00000
+CGMacros-011,cardapio,dia,6,6.29912,True,1.00000
 CGMacros-011,cardapio,busca aleatória,6,0.00000,False,0.00000
-CGMacros-011,cardapio,um_ponto,7,6.69299,True,1.00000
-CGMacros-011,cardapio,dois_pontos,7,5.72827,True,1.00000
-CGMacros-011,cardapio,dia,7,6.63651,True,1.00000
-CGMacros-011,cardapio,busca aleatória,7,0.00000,False,0.00000
-CGMacros-011,cardapio,um_ponto,8,5.76046,True,1.00000
-CGMacros-011,cardapio,dois_pontos,8,6.63651,True,1.00000
-CGMacros-011,cardapio,dia,8,6.71903,True,1.00000
-CGMacros-011,cardapio,busca aleatória,8,0.00000,False,0.00000
-CGMacros-011,cardapio,um_ponto,9,6.80145,True,1.00000
-CGMacros-011,cardapio,dois_pontos,9,6.80151,True,1.00000
-CGMacros-011,cardapio,dia,9,6.45663,True,1.00000
-CGMacros-011,cardapio,busca aleatória,9,0.00000,True,0.00033
+CGMacros-011,cardapio,um_ponto,7,5.12319,True,1.00000
+CGMacros-011,cardapio,dois_pontos,7,1.05000,True,1.00000
+CGMacros-011,cardapio,dia,7,4.17402,True,1.00000
+CGMacros-011,cardapio,busca aleatória,7,1.66725,True,0.00017
+CGMacros-011,cardapio,um_ponto,8,5.33838,True,1.00000
+CGMacros-011,cardapio,dois_pontos,8,2.78413,True,1.00000
+CGMacros-011,cardapio,dia,8,1.99471,True,1.00000
+CGMacros-011,cardapio,busca aleatória,8,0.02437,True,0.00017
+CGMacros-011,cardapio,um_ponto,9,6.76998,True,1.00000
+CGMacros-011,cardapio,dois_pontos,9,1.05000,True,1.00000
+CGMacros-011,cardapio,dia,9,6.63420,True,1.00000
+CGMacros-011,cardapio,busca aleatória,9,1.07406,True,0.00017
 CGMacros-012,quantidades,aritmetico,0,3.23036,True,
 CGMacros-012,quantidades,blocos,0,3.28494,True,
 CGMacros-012,quantidades,aritmetico,1,3.25936,True,
@@ -619,46 +619,46 @@ CGMacros-012,quantidades,aritmetico,8,3.18139,True,
 CGMacros-012,quantidades,blocos,8,3.28243,True,
 CGMacros-012,quantidades,aritmetico,9,3.26732,True,
 CGMacros-012,quantidades,blocos,9,3.28445,True,
-CGMacros-012,cardapio,um_ponto,0,1.05000,True,1.00000
-CGMacros-012,cardapio,dois_pontos,0,1.05000,True,1.00000
-CGMacros-012,cardapio,dia,0,1.05000,True,1.00000
-CGMacros-012,cardapio,busca aleatória,0,0.00000,True,0.00017
-CGMacros-012,cardapio,um_ponto,1,1.05000,True,1.00000
-CGMacros-012,cardapio,dois_pontos,1,1.05000,True,1.00000
-CGMacros-012,cardapio,dia,1,1.05000,True,1.00000
-CGMacros-012,cardapio,busca aleatória,1,0.71000,True,0.00017
-CGMacros-012,cardapio,um_ponto,2,1.05000,True,1.00000
-CGMacros-012,cardapio,dois_pontos,2,1.05000,True,1.00000
-CGMacros-012,cardapio,dia,2,1.05000,True,1.00000
-CGMacros-012,cardapio,busca aleatória,2,0.00000,True,0.00017
-CGMacros-012,cardapio,um_ponto,3,1.05000,True,1.00000
-CGMacros-012,cardapio,dois_pontos,3,1.05000,True,1.00000
-CGMacros-012,cardapio,dia,3,1.05000,True,1.00000
-CGMacros-012,cardapio,busca aleatória,3,0.79000,True,0.00033
-CGMacros-012,cardapio,um_ponto,4,1.05000,True,1.00000
-CGMacros-012,cardapio,dois_pontos,4,1.05000,True,1.00000
-CGMacros-012,cardapio,dia,4,1.05000,True,1.00000
-CGMacros-012,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-012,cardapio,um_ponto,5,1.05000,True,1.00000
-CGMacros-012,cardapio,dois_pontos,5,1.05000,True,1.00000
-CGMacros-012,cardapio,dia,5,1.05000,True,1.00000
-CGMacros-012,cardapio,busca aleatória,5,0.00000,False,0.00000
-CGMacros-012,cardapio,um_ponto,6,1.05000,True,1.00000
-CGMacros-012,cardapio,dois_pontos,6,1.05000,True,1.00000
-CGMacros-012,cardapio,dia,6,1.05000,True,1.00000
-CGMacros-012,cardapio,busca aleatória,6,0.00000,False,0.00000
-CGMacros-012,cardapio,um_ponto,7,1.05000,True,1.00000
-CGMacros-012,cardapio,dois_pontos,7,1.05000,True,1.00000
-CGMacros-012,cardapio,dia,7,1.05000,True,1.00000
-CGMacros-012,cardapio,busca aleatória,7,0.00000,False,0.00000
-CGMacros-012,cardapio,um_ponto,8,1.05000,True,1.00000
-CGMacros-012,cardapio,dois_pontos,8,1.05000,True,1.00000
-CGMacros-012,cardapio,dia,8,1.05000,True,1.00000
+CGMacros-012,cardapio,um_ponto,0,5.92895,True,1.00000
+CGMacros-012,cardapio,dois_pontos,0,5.92895,True,1.00000
+CGMacros-012,cardapio,dia,0,2.95177,True,1.00000
+CGMacros-012,cardapio,busca aleatória,0,0.00000,False,0.00000
+CGMacros-012,cardapio,um_ponto,1,3.48270,True,1.00000
+CGMacros-012,cardapio,dois_pontos,1,3.47569,True,1.00000
+CGMacros-012,cardapio,dia,1,7.17547,True,1.00000
+CGMacros-012,cardapio,busca aleatória,1,0.01350,True,0.00017
+CGMacros-012,cardapio,um_ponto,2,3.76458,True,1.00000
+CGMacros-012,cardapio,dois_pontos,2,2.42597,True,1.00000
+CGMacros-012,cardapio,dia,2,2.93444,True,1.00000
+CGMacros-012,cardapio,busca aleatória,2,0.26964,True,0.00017
+CGMacros-012,cardapio,um_ponto,3,3.58760,True,1.00000
+CGMacros-012,cardapio,dois_pontos,3,5.72742,True,1.00000
+CGMacros-012,cardapio,dia,3,5.71008,True,1.00000
+CGMacros-012,cardapio,busca aleatória,3,0.82408,True,0.00017
+CGMacros-012,cardapio,um_ponto,4,3.76458,True,1.00000
+CGMacros-012,cardapio,dois_pontos,4,2.10386,True,1.00000
+CGMacros-012,cardapio,dia,4,5.72742,True,1.00000
+CGMacros-012,cardapio,busca aleatória,4,0.91899,True,0.00017
+CGMacros-012,cardapio,um_ponto,5,5.72742,True,1.00000
+CGMacros-012,cardapio,dois_pontos,5,6.04577,True,1.00000
+CGMacros-012,cardapio,dia,5,2.10386,True,1.00000
+CGMacros-012,cardapio,busca aleatória,5,0.13838,True,0.00017
+CGMacros-012,cardapio,um_ponto,6,6.04577,True,1.00000
+CGMacros-012,cardapio,dois_pontos,6,5.92895,True,1.00000
+CGMacros-012,cardapio,dia,6,5.71008,True,1.00000
+CGMacros-012,cardapio,busca aleatória,6,0.75328,True,0.00017
+CGMacros-012,cardapio,um_ponto,7,5.71008,True,1.00000
+CGMacros-012,cardapio,dois_pontos,7,2.10386,True,1.00000
+CGMacros-012,cardapio,dia,7,5.71008,True,1.00000
+CGMacros-012,cardapio,busca aleatória,7,0.09759,True,0.00017
+CGMacros-012,cardapio,um_ponto,8,6.04577,True,1.00000
+CGMacros-012,cardapio,dois_pontos,8,2.10386,True,1.00000
+CGMacros-012,cardapio,dia,8,6.04577,True,1.00000
 CGMacros-012,cardapio,busca aleatória,8,0.00000,False,0.00000
-CGMacros-012,cardapio,um_ponto,9,1.05000,True,1.00000
-CGMacros-012,cardapio,dois_pontos,9,1.05000,True,1.00000
-CGMacros-012,cardapio,dia,9,1.05000,True,1.00000
-CGMacros-012,cardapio,busca aleatória,9,0.00000,True,0.00017
+CGMacros-012,cardapio,um_ponto,9,6.04577,True,1.00000
+CGMacros-012,cardapio,dois_pontos,9,6.05610,True,1.00000
+CGMacros-012,cardapio,dia,9,2.93444,True,1.00000
+CGMacros-012,cardapio,busca aleatória,9,1.62154,True,0.00017
 CGMacros-013,quantidades,aritmetico,0,3.25414,True,
 CGMacros-013,quantidades,blocos,0,3.28902,True,
 CGMacros-013,quantidades,aritmetico,1,3.25198,True,
@@ -679,46 +679,46 @@ CGMacros-013,quantidades,aritmetico,8,3.25595,True,
 CGMacros-013,quantidades,blocos,8,3.28690,True,
 CGMacros-013,quantidades,aritmetico,9,3.26492,True,
 CGMacros-013,quantidades,blocos,9,3.28924,True,
-CGMacros-013,cardapio,um_ponto,0,7.27094,True,1.00000
-CGMacros-013,cardapio,dois_pontos,0,6.25232,True,1.00000
-CGMacros-013,cardapio,dia,0,7.02378,True,1.00000
-CGMacros-013,cardapio,busca aleatória,0,2.29685,True,0.00116
-CGMacros-013,cardapio,um_ponto,1,6.68303,True,1.00000
-CGMacros-013,cardapio,dois_pontos,1,6.63446,True,1.00000
-CGMacros-013,cardapio,dia,1,7.22412,True,1.00000
-CGMacros-013,cardapio,busca aleatória,1,2.29372,True,0.00281
-CGMacros-013,cardapio,um_ponto,2,7.09134,True,1.00000
-CGMacros-013,cardapio,dois_pontos,2,7.26892,True,1.00000
-CGMacros-013,cardapio,dia,2,6.57911,True,1.00000
-CGMacros-013,cardapio,busca aleatória,2,1.85548,True,0.00099
-CGMacros-013,cardapio,um_ponto,3,7.25171,True,1.00000
-CGMacros-013,cardapio,dois_pontos,3,6.30246,True,1.00000
-CGMacros-013,cardapio,dia,3,7.07300,True,1.00000
-CGMacros-013,cardapio,busca aleatória,3,1.55281,True,0.00083
-CGMacros-013,cardapio,um_ponto,4,6.62674,True,1.00000
-CGMacros-013,cardapio,dois_pontos,4,7.19940,True,1.00000
-CGMacros-013,cardapio,dia,4,7.21217,True,1.00000
-CGMacros-013,cardapio,busca aleatória,4,0.43674,True,0.00149
-CGMacros-013,cardapio,um_ponto,5,6.68073,True,1.00000
-CGMacros-013,cardapio,dois_pontos,5,7.29025,True,1.00000
-CGMacros-013,cardapio,dia,5,6.70209,True,1.00000
-CGMacros-013,cardapio,busca aleatória,5,2.17842,True,0.00083
-CGMacros-013,cardapio,um_ponto,6,7.09134,True,1.00000
-CGMacros-013,cardapio,dois_pontos,6,7.09159,True,1.00000
-CGMacros-013,cardapio,dia,6,7.19940,True,1.00000
-CGMacros-013,cardapio,busca aleatória,6,0.39800,True,0.00050
-CGMacros-013,cardapio,um_ponto,7,7.24998,True,1.00000
-CGMacros-013,cardapio,dois_pontos,7,6.62743,True,1.00000
-CGMacros-013,cardapio,dia,7,7.17808,True,1.00000
-CGMacros-013,cardapio,busca aleatória,7,1.40709,True,0.00132
-CGMacros-013,cardapio,um_ponto,8,7.02689,True,1.00000
-CGMacros-013,cardapio,dois_pontos,8,7.24101,True,1.00000
-CGMacros-013,cardapio,dia,8,6.84728,True,1.00000
-CGMacros-013,cardapio,busca aleatória,8,1.42906,True,0.00083
-CGMacros-013,cardapio,um_ponto,9,6.72607,True,1.00000
-CGMacros-013,cardapio,dois_pontos,9,7.11022,True,1.00000
-CGMacros-013,cardapio,dia,9,6.87769,True,1.00000
-CGMacros-013,cardapio,busca aleatória,9,2.45092,True,0.00066
+CGMacros-013,cardapio,um_ponto,0,7.38473,True,1.00000
+CGMacros-013,cardapio,dois_pontos,0,7.77702,True,1.00000
+CGMacros-013,cardapio,dia,0,6.55814,True,1.00000
+CGMacros-013,cardapio,busca aleatória,0,1.65435,True,0.00314
+CGMacros-013,cardapio,um_ponto,1,6.50765,True,1.00000
+CGMacros-013,cardapio,dois_pontos,1,6.85141,True,1.00000
+CGMacros-013,cardapio,dia,1,5.94511,True,1.00000
+CGMacros-013,cardapio,busca aleatória,1,1.56105,True,0.00231
+CGMacros-013,cardapio,um_ponto,2,4.42431,True,1.00000
+CGMacros-013,cardapio,dois_pontos,2,6.93000,True,1.00000
+CGMacros-013,cardapio,dia,2,5.83736,True,1.00000
+CGMacros-013,cardapio,busca aleatória,2,1.28149,True,0.00281
+CGMacros-013,cardapio,um_ponto,3,7.80745,True,1.00000
+CGMacros-013,cardapio,dois_pontos,3,7.59912,True,1.00000
+CGMacros-013,cardapio,dia,3,6.84944,True,1.00000
+CGMacros-013,cardapio,busca aleatória,3,1.42228,True,0.00281
+CGMacros-013,cardapio,um_ponto,4,5.45507,True,1.00000
+CGMacros-013,cardapio,dois_pontos,4,6.85118,True,1.00000
+CGMacros-013,cardapio,dia,4,6.02647,True,1.00000
+CGMacros-013,cardapio,busca aleatória,4,0.79119,True,0.00198
+CGMacros-013,cardapio,um_ponto,5,5.45507,True,1.00000
+CGMacros-013,cardapio,dois_pontos,5,7.54397,True,1.00000
+CGMacros-013,cardapio,dia,5,6.99609,True,1.00000
+CGMacros-013,cardapio,busca aleatória,5,1.14742,True,0.00231
+CGMacros-013,cardapio,um_ponto,6,7.38996,True,1.00000
+CGMacros-013,cardapio,dois_pontos,6,6.85130,True,1.00000
+CGMacros-013,cardapio,dia,6,5.45507,True,1.00000
+CGMacros-013,cardapio,busca aleatória,6,1.30720,True,0.00264
+CGMacros-013,cardapio,um_ponto,7,6.53832,True,1.00000
+CGMacros-013,cardapio,dois_pontos,7,6.83632,True,1.00000
+CGMacros-013,cardapio,dia,7,7.37718,True,1.00000
+CGMacros-013,cardapio,busca aleatória,7,0.44940,True,0.00149
+CGMacros-013,cardapio,um_ponto,8,7.41822,True,1.00000
+CGMacros-013,cardapio,dois_pontos,8,7.37746,True,1.00000
+CGMacros-013,cardapio,dia,8,6.85102,True,1.00000
+CGMacros-013,cardapio,busca aleatória,8,1.66009,True,0.00330
+CGMacros-013,cardapio,um_ponto,9,6.85102,True,1.00000
+CGMacros-013,cardapio,dois_pontos,9,6.69107,True,1.00000
+CGMacros-013,cardapio,dia,9,4.94821,True,1.00000
+CGMacros-013,cardapio,busca aleatória,9,1.45520,True,0.00165
 CGMacros-014,quantidades,aritmetico,0,3.24650,True,
 CGMacros-014,quantidades,blocos,0,3.29415,True,
 CGMacros-014,quantidades,aritmetico,1,3.26733,True,
@@ -739,46 +739,46 @@ CGMacros-014,quantidades,aritmetico,8,3.26464,True,
 CGMacros-014,quantidades,blocos,8,3.29356,True,
 CGMacros-014,quantidades,aritmetico,9,3.27064,True,
 CGMacros-014,quantidades,blocos,9,3.28636,True,
-CGMacros-014,cardapio,um_ponto,0,8.62109,True,1.00000
-CGMacros-014,cardapio,dois_pontos,0,8.33610,True,1.00000
-CGMacros-014,cardapio,dia,0,8.24147,True,1.00000
-CGMacros-014,cardapio,busca aleatória,0,3.66396,True,0.00066
-CGMacros-014,cardapio,um_ponto,1,8.24147,True,1.00000
-CGMacros-014,cardapio,dois_pontos,1,8.52653,True,1.00000
-CGMacros-014,cardapio,dia,1,8.24147,True,1.00000
-CGMacros-014,cardapio,busca aleatória,1,1.18185,True,0.00033
-CGMacros-014,cardapio,um_ponto,2,8.52774,True,1.00000
-CGMacros-014,cardapio,dois_pontos,2,8.24147,True,1.00000
-CGMacros-014,cardapio,dia,2,8.24147,True,1.00000
-CGMacros-014,cardapio,busca aleatória,2,1.19978,True,0.00033
-CGMacros-014,cardapio,um_ponto,3,8.24147,True,1.00000
-CGMacros-014,cardapio,dois_pontos,3,8.33628,True,1.00000
-CGMacros-014,cardapio,dia,3,8.24147,True,1.00000
-CGMacros-014,cardapio,busca aleatória,3,1.46682,True,0.00083
-CGMacros-014,cardapio,um_ponto,4,8.33610,True,1.00000
-CGMacros-014,cardapio,dois_pontos,4,8.24147,True,1.00000
-CGMacros-014,cardapio,dia,4,8.52759,True,1.00000
-CGMacros-014,cardapio,busca aleatória,4,2.53964,True,0.00099
-CGMacros-014,cardapio,um_ponto,5,8.52759,True,1.00000
-CGMacros-014,cardapio,dois_pontos,5,8.52759,True,1.00000
-CGMacros-014,cardapio,dia,5,8.33494,True,1.00000
-CGMacros-014,cardapio,busca aleatória,5,3.29722,True,0.00132
-CGMacros-014,cardapio,um_ponto,6,8.33610,True,1.00000
-CGMacros-014,cardapio,dois_pontos,6,8.24147,True,1.00000
-CGMacros-014,cardapio,dia,6,8.24147,True,1.00000
-CGMacros-014,cardapio,busca aleatória,6,1.59136,True,0.00033
-CGMacros-014,cardapio,um_ponto,7,8.24147,True,1.00000
-CGMacros-014,cardapio,dois_pontos,7,8.33610,True,1.00000
-CGMacros-014,cardapio,dia,7,8.24162,True,1.00000
-CGMacros-014,cardapio,busca aleatória,7,1.91982,True,0.00033
-CGMacros-014,cardapio,um_ponto,8,8.55184,True,1.00000
-CGMacros-014,cardapio,dois_pontos,8,8.33610,True,1.00000
-CGMacros-014,cardapio,dia,8,8.52759,True,1.00000
-CGMacros-014,cardapio,busca aleatória,8,2.37249,True,0.00033
-CGMacros-014,cardapio,um_ponto,9,8.52759,True,1.00000
-CGMacros-014,cardapio,dois_pontos,9,8.24147,True,1.00000
-CGMacros-014,cardapio,dia,9,8.52653,True,1.00000
-CGMacros-014,cardapio,busca aleatória,9,2.10197,True,0.00099
+CGMacros-014,cardapio,um_ponto,0,6.90585,True,1.00000
+CGMacros-014,cardapio,dois_pontos,0,6.90585,True,1.00000
+CGMacros-014,cardapio,dia,0,6.90585,True,1.00000
+CGMacros-014,cardapio,busca aleatória,0,0.36754,True,0.00116
+CGMacros-014,cardapio,um_ponto,1,6.90585,True,1.00000
+CGMacros-014,cardapio,dois_pontos,1,6.90585,True,1.00000
+CGMacros-014,cardapio,dia,1,6.90585,True,1.00000
+CGMacros-014,cardapio,busca aleatória,1,1.17630,True,0.00182
+CGMacros-014,cardapio,um_ponto,2,6.90585,True,1.00000
+CGMacros-014,cardapio,dois_pontos,2,6.90585,True,1.00000
+CGMacros-014,cardapio,dia,2,6.90585,True,1.00000
+CGMacros-014,cardapio,busca aleatória,2,1.45838,True,0.00198
+CGMacros-014,cardapio,um_ponto,3,6.90585,True,1.00000
+CGMacros-014,cardapio,dois_pontos,3,6.90585,True,1.00000
+CGMacros-014,cardapio,dia,3,6.90585,True,1.00000
+CGMacros-014,cardapio,busca aleatória,3,1.68178,True,0.00165
+CGMacros-014,cardapio,um_ponto,4,6.90585,True,1.00000
+CGMacros-014,cardapio,dois_pontos,4,6.90585,True,1.00000
+CGMacros-014,cardapio,dia,4,6.90585,True,1.00000
+CGMacros-014,cardapio,busca aleatória,4,1.18241,True,0.00198
+CGMacros-014,cardapio,um_ponto,5,6.90585,True,1.00000
+CGMacros-014,cardapio,dois_pontos,5,7.19678,True,1.00000
+CGMacros-014,cardapio,dia,5,6.90585,True,1.00000
+CGMacros-014,cardapio,busca aleatória,5,0.21874,True,0.00099
+CGMacros-014,cardapio,um_ponto,6,6.90585,True,1.00000
+CGMacros-014,cardapio,dois_pontos,6,6.90585,True,1.00000
+CGMacros-014,cardapio,dia,6,6.90585,True,1.00000
+CGMacros-014,cardapio,busca aleatória,6,1.39356,True,0.00149
+CGMacros-014,cardapio,um_ponto,7,6.90585,True,1.00000
+CGMacros-014,cardapio,dois_pontos,7,6.90585,True,1.00000
+CGMacros-014,cardapio,dia,7,6.90585,True,1.00000
+CGMacros-014,cardapio,busca aleatória,7,1.14516,True,0.00165
+CGMacros-014,cardapio,um_ponto,8,6.90585,True,1.00000
+CGMacros-014,cardapio,dois_pontos,8,6.90585,True,1.00000
+CGMacros-014,cardapio,dia,8,6.90585,True,1.00000
+CGMacros-014,cardapio,busca aleatória,8,2.31861,True,0.00215
+CGMacros-014,cardapio,um_ponto,9,7.62529,True,1.00000
+CGMacros-014,cardapio,dois_pontos,9,6.90585,True,1.00000
+CGMacros-014,cardapio,dia,9,7.54087,True,1.00000
+CGMacros-014,cardapio,busca aleatória,9,1.54712,True,0.00198
 CGMacros-015,quantidades,aritmetico,0,0.00000,True,
 CGMacros-015,quantidades,blocos,0,0.00000,True,
 CGMacros-015,quantidades,aritmetico,1,0.00000,True,
@@ -802,7 +802,7 @@ CGMacros-015,quantidades,blocos,9,0.00000,True,
 CGMacros-015,cardapio,um_ponto,0,0.00000,True,1.00000
 CGMacros-015,cardapio,dois_pontos,0,0.00000,True,1.00000
 CGMacros-015,cardapio,dia,0,0.00000,True,1.00000
-CGMacros-015,cardapio,busca aleatória,0,0.00000,False,0.00000
+CGMacros-015,cardapio,busca aleatória,0,0.00000,True,0.00017
 CGMacros-015,cardapio,um_ponto,1,0.00000,True,1.00000
 CGMacros-015,cardapio,dois_pontos,1,0.00000,True,1.00000
 CGMacros-015,cardapio,dia,1,0.00000,True,1.00000
@@ -810,15 +810,15 @@ CGMacros-015,cardapio,busca aleatória,1,0.00000,True,0.00017
 CGMacros-015,cardapio,um_ponto,2,0.00000,True,1.00000
 CGMacros-015,cardapio,dois_pontos,2,0.00000,True,1.00000
 CGMacros-015,cardapio,dia,2,0.00000,True,1.00000
-CGMacros-015,cardapio,busca aleatória,2,0.00000,False,0.00000
+CGMacros-015,cardapio,busca aleatória,2,0.00000,True,0.00050
 CGMacros-015,cardapio,um_ponto,3,0.00000,True,1.00000
 CGMacros-015,cardapio,dois_pontos,3,0.00000,True,1.00000
 CGMacros-015,cardapio,dia,3,0.00000,True,1.00000
-CGMacros-015,cardapio,busca aleatória,3,0.00000,False,0.00000
+CGMacros-015,cardapio,busca aleatória,3,0.00000,True,0.00066
 CGMacros-015,cardapio,um_ponto,4,0.00000,True,1.00000
 CGMacros-015,cardapio,dois_pontos,4,0.00000,True,1.00000
 CGMacros-015,cardapio,dia,4,0.00000,True,1.00000
-CGMacros-015,cardapio,busca aleatória,4,0.00000,False,0.00000
+CGMacros-015,cardapio,busca aleatória,4,0.00000,True,0.00050
 CGMacros-015,cardapio,um_ponto,5,0.00000,True,1.00000
 CGMacros-015,cardapio,dois_pontos,5,0.00000,True,1.00000
 CGMacros-015,cardapio,dia,5,0.00000,True,1.00000
@@ -826,11 +826,11 @@ CGMacros-015,cardapio,busca aleatória,5,0.00000,False,0.00000
 CGMacros-015,cardapio,um_ponto,6,0.00000,True,1.00000
 CGMacros-015,cardapio,dois_pontos,6,0.00000,True,1.00000
 CGMacros-015,cardapio,dia,6,0.00000,True,1.00000
-CGMacros-015,cardapio,busca aleatória,6,0.00000,False,0.00000
+CGMacros-015,cardapio,busca aleatória,6,0.00000,True,0.00050
 CGMacros-015,cardapio,um_ponto,7,0.00000,True,1.00000
 CGMacros-015,cardapio,dois_pontos,7,0.00000,True,1.00000
 CGMacros-015,cardapio,dia,7,0.00000,True,1.00000
-CGMacros-015,cardapio,busca aleatória,7,0.00000,False,0.00000
+CGMacros-015,cardapio,busca aleatória,7,0.00000,True,0.00033
 CGMacros-015,cardapio,um_ponto,8,0.00000,True,1.00000
 CGMacros-015,cardapio,dois_pontos,8,0.00000,True,1.00000
 CGMacros-015,cardapio,dia,8,0.00000,True,1.00000
@@ -838,7 +838,7 @@ CGMacros-015,cardapio,busca aleatória,8,0.00000,False,0.00000
 CGMacros-015,cardapio,um_ponto,9,0.00000,True,1.00000
 CGMacros-015,cardapio,dois_pontos,9,0.00000,True,1.00000
 CGMacros-015,cardapio,dia,9,0.00000,True,1.00000
-CGMacros-015,cardapio,busca aleatória,9,0.00000,False,0.00000
+CGMacros-015,cardapio,busca aleatória,9,0.00000,True,0.00083
 CGMacros-016,quantidades,aritmetico,0,0.00000,True,
 CGMacros-016,quantidades,blocos,0,0.00000,True,
 CGMacros-016,quantidades,aritmetico,1,0.00000,True,
@@ -862,19 +862,19 @@ CGMacros-016,quantidades,blocos,9,0.00000,True,
 CGMacros-016,cardapio,um_ponto,0,0.00000,True,1.00000
 CGMacros-016,cardapio,dois_pontos,0,0.00000,True,1.00000
 CGMacros-016,cardapio,dia,0,0.00000,True,1.00000
-CGMacros-016,cardapio,busca aleatória,0,0.00000,True,0.00050
+CGMacros-016,cardapio,busca aleatória,0,0.00000,True,0.00017
 CGMacros-016,cardapio,um_ponto,1,0.00000,True,1.00000
 CGMacros-016,cardapio,dois_pontos,1,0.00000,True,1.00000
 CGMacros-016,cardapio,dia,1,0.00000,True,1.00000
-CGMacros-016,cardapio,busca aleatória,1,0.00000,True,0.00050
+CGMacros-016,cardapio,busca aleatória,1,0.00000,False,0.00000
 CGMacros-016,cardapio,um_ponto,2,0.00000,True,1.00000
 CGMacros-016,cardapio,dois_pontos,2,0.00000,True,1.00000
 CGMacros-016,cardapio,dia,2,0.00000,True,1.00000
-CGMacros-016,cardapio,busca aleatória,2,0.00000,True,0.00050
+CGMacros-016,cardapio,busca aleatória,2,0.00000,True,0.00017
 CGMacros-016,cardapio,um_ponto,3,0.00000,True,1.00000
 CGMacros-016,cardapio,dois_pontos,3,0.00000,True,1.00000
 CGMacros-016,cardapio,dia,3,0.00000,True,1.00000
-CGMacros-016,cardapio,busca aleatória,3,0.00000,True,0.00033
+CGMacros-016,cardapio,busca aleatória,3,0.00000,False,0.00000
 CGMacros-016,cardapio,um_ponto,4,0.00000,True,1.00000
 CGMacros-016,cardapio,dois_pontos,4,0.00000,True,1.00000
 CGMacros-016,cardapio,dia,4,0.00000,True,1.00000
@@ -882,23 +882,23 @@ CGMacros-016,cardapio,busca aleatória,4,0.00000,True,0.00017
 CGMacros-016,cardapio,um_ponto,5,0.00000,True,1.00000
 CGMacros-016,cardapio,dois_pontos,5,0.00000,True,1.00000
 CGMacros-016,cardapio,dia,5,0.00000,True,1.00000
-CGMacros-016,cardapio,busca aleatória,5,0.00000,True,0.00066
+CGMacros-016,cardapio,busca aleatória,5,0.00000,False,0.00000
 CGMacros-016,cardapio,um_ponto,6,0.00000,True,1.00000
 CGMacros-016,cardapio,dois_pontos,6,0.00000,True,1.00000
 CGMacros-016,cardapio,dia,6,0.00000,True,1.00000
-CGMacros-016,cardapio,busca aleatória,6,0.00000,True,0.00017
+CGMacros-016,cardapio,busca aleatória,6,0.00000,False,0.00000
 CGMacros-016,cardapio,um_ponto,7,0.00000,True,1.00000
 CGMacros-016,cardapio,dois_pontos,7,0.00000,True,1.00000
 CGMacros-016,cardapio,dia,7,0.00000,True,1.00000
-CGMacros-016,cardapio,busca aleatória,7,0.00000,True,0.00017
+CGMacros-016,cardapio,busca aleatória,7,0.00000,False,0.00000
 CGMacros-016,cardapio,um_ponto,8,0.00000,True,1.00000
 CGMacros-016,cardapio,dois_pontos,8,0.00000,True,1.00000
 CGMacros-016,cardapio,dia,8,0.00000,True,1.00000
-CGMacros-016,cardapio,busca aleatória,8,0.00000,True,0.00017
+CGMacros-016,cardapio,busca aleatória,8,0.00000,False,0.00000
 CGMacros-016,cardapio,um_ponto,9,0.00000,True,1.00000
 CGMacros-016,cardapio,dois_pontos,9,0.00000,True,1.00000
 CGMacros-016,cardapio,dia,9,0.00000,True,1.00000
-CGMacros-016,cardapio,busca aleatória,9,0.00000,True,0.00033
+CGMacros-016,cardapio,busca aleatória,9,0.00000,False,0.00000
 CGMacros-017,quantidades,aritmetico,0,0.00000,True,
 CGMacros-017,quantidades,blocos,0,0.00000,True,
 CGMacros-017,quantidades,aritmetico,1,0.00000,True,
@@ -922,43 +922,43 @@ CGMacros-017,quantidades,blocos,9,0.00000,True,
 CGMacros-017,cardapio,um_ponto,0,0.00000,True,1.00000
 CGMacros-017,cardapio,dois_pontos,0,0.00000,True,1.00000
 CGMacros-017,cardapio,dia,0,0.00000,True,1.00000
-CGMacros-017,cardapio,busca aleatória,0,0.00000,False,0.00000
+CGMacros-017,cardapio,busca aleatória,0,0.00000,True,0.00066
 CGMacros-017,cardapio,um_ponto,1,0.00000,True,1.00000
 CGMacros-017,cardapio,dois_pontos,1,0.00000,True,1.00000
 CGMacros-017,cardapio,dia,1,0.00000,True,1.00000
-CGMacros-017,cardapio,busca aleatória,1,0.00000,True,0.00017
+CGMacros-017,cardapio,busca aleatória,1,0.00000,True,0.00116
 CGMacros-017,cardapio,um_ponto,2,0.00000,True,1.00000
 CGMacros-017,cardapio,dois_pontos,2,0.00000,True,1.00000
 CGMacros-017,cardapio,dia,2,0.00000,True,1.00000
-CGMacros-017,cardapio,busca aleatória,2,0.00000,False,0.00000
+CGMacros-017,cardapio,busca aleatória,2,0.00000,True,0.00050
 CGMacros-017,cardapio,um_ponto,3,0.00000,True,1.00000
 CGMacros-017,cardapio,dois_pontos,3,0.00000,True,1.00000
 CGMacros-017,cardapio,dia,3,0.00000,True,1.00000
-CGMacros-017,cardapio,busca aleatória,3,0.00000,False,0.00000
+CGMacros-017,cardapio,busca aleatória,3,0.00000,True,0.00116
 CGMacros-017,cardapio,um_ponto,4,0.00000,True,1.00000
 CGMacros-017,cardapio,dois_pontos,4,0.00000,True,1.00000
 CGMacros-017,cardapio,dia,4,0.00000,True,1.00000
-CGMacros-017,cardapio,busca aleatória,4,0.00000,True,0.00017
+CGMacros-017,cardapio,busca aleatória,4,0.00000,True,0.00033
 CGMacros-017,cardapio,um_ponto,5,0.00000,True,1.00000
 CGMacros-017,cardapio,dois_pontos,5,0.00000,True,1.00000
 CGMacros-017,cardapio,dia,5,0.00000,True,1.00000
-CGMacros-017,cardapio,busca aleatória,5,0.00000,False,0.00000
+CGMacros-017,cardapio,busca aleatória,5,0.00000,True,0.00033
 CGMacros-017,cardapio,um_ponto,6,0.00000,True,1.00000
 CGMacros-017,cardapio,dois_pontos,6,0.00000,True,1.00000
 CGMacros-017,cardapio,dia,6,0.00000,True,1.00000
-CGMacros-017,cardapio,busca aleatória,6,0.00000,True,0.00033
+CGMacros-017,cardapio,busca aleatória,6,0.00000,True,0.00182
 CGMacros-017,cardapio,um_ponto,7,0.00000,True,1.00000
 CGMacros-017,cardapio,dois_pontos,7,0.00000,True,1.00000
 CGMacros-017,cardapio,dia,7,0.00000,True,1.00000
-CGMacros-017,cardapio,busca aleatória,7,0.00000,False,0.00000
+CGMacros-017,cardapio,busca aleatória,7,0.00000,True,0.00033
 CGMacros-017,cardapio,um_ponto,8,0.00000,True,1.00000
 CGMacros-017,cardapio,dois_pontos,8,0.00000,True,1.00000
 CGMacros-017,cardapio,dia,8,0.00000,True,1.00000
-CGMacros-017,cardapio,busca aleatória,8,0.00000,False,0.00000
+CGMacros-017,cardapio,busca aleatória,8,0.00000,True,0.00116
 CGMacros-017,cardapio,um_ponto,9,0.00000,True,1.00000
 CGMacros-017,cardapio,dois_pontos,9,0.00000,True,1.00000
 CGMacros-017,cardapio,dia,9,0.00000,True,1.00000
-CGMacros-017,cardapio,busca aleatória,9,0.00000,True,0.00017
+CGMacros-017,cardapio,busca aleatória,9,0.00000,True,0.00099
 CGMacros-018,quantidades,aritmetico,0,3.27536,True,
 CGMacros-018,quantidades,blocos,0,3.30165,True,
 CGMacros-018,quantidades,aritmetico,1,3.28381,True,
@@ -979,46 +979,46 @@ CGMacros-018,quantidades,aritmetico,8,3.26873,True,
 CGMacros-018,quantidades,blocos,8,3.30263,True,
 CGMacros-018,quantidades,aritmetico,9,3.28768,True,
 CGMacros-018,quantidades,blocos,9,3.28911,True,
-CGMacros-018,cardapio,um_ponto,0,3.34835,True,1.00000
-CGMacros-018,cardapio,dois_pontos,0,5.33296,True,1.00000
-CGMacros-018,cardapio,dia,0,5.33296,True,1.00000
-CGMacros-018,cardapio,busca aleatória,0,0.19073,True,0.00033
-CGMacros-018,cardapio,um_ponto,1,3.34835,True,1.00000
-CGMacros-018,cardapio,dois_pontos,1,4.12296,True,1.00000
-CGMacros-018,cardapio,dia,1,4.54324,True,1.00000
-CGMacros-018,cardapio,busca aleatória,1,0.00000,True,0.00050
-CGMacros-018,cardapio,um_ponto,2,4.31048,True,1.00000
-CGMacros-018,cardapio,dois_pontos,2,3.34835,True,1.00000
-CGMacros-018,cardapio,dia,2,3.34835,True,1.00000
-CGMacros-018,cardapio,busca aleatória,2,0.36351,True,0.00033
-CGMacros-018,cardapio,um_ponto,3,3.34835,True,1.00000
-CGMacros-018,cardapio,dois_pontos,3,5.33034,True,1.00000
-CGMacros-018,cardapio,dia,3,3.34835,True,1.00000
-CGMacros-018,cardapio,busca aleatória,3,0.35177,True,0.00017
-CGMacros-018,cardapio,um_ponto,4,5.13003,True,1.00000
-CGMacros-018,cardapio,dois_pontos,4,5.33034,True,1.00000
-CGMacros-018,cardapio,dia,4,4.93495,True,1.00000
-CGMacros-018,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-018,cardapio,um_ponto,5,4.12296,True,1.00000
-CGMacros-018,cardapio,dois_pontos,5,5.33890,True,1.00000
-CGMacros-018,cardapio,dia,5,5.33890,True,1.00000
-CGMacros-018,cardapio,busca aleatória,5,0.44954,True,0.00017
-CGMacros-018,cardapio,um_ponto,6,3.26455,True,1.00000
-CGMacros-018,cardapio,dois_pontos,6,5.33289,True,1.00000
-CGMacros-018,cardapio,dia,6,5.33296,True,1.00000
-CGMacros-018,cardapio,busca aleatória,6,0.00000,True,0.00033
-CGMacros-018,cardapio,um_ponto,7,3.62389,True,1.00000
-CGMacros-018,cardapio,dois_pontos,7,5.19407,True,1.00000
-CGMacros-018,cardapio,dia,7,5.19407,True,1.00000
-CGMacros-018,cardapio,busca aleatória,7,0.56617,True,0.00033
-CGMacros-018,cardapio,um_ponto,8,3.56043,True,1.00000
-CGMacros-018,cardapio,dois_pontos,8,3.62389,True,1.00000
-CGMacros-018,cardapio,dia,8,5.13844,True,1.00000
-CGMacros-018,cardapio,busca aleatória,8,0.00000,False,0.00000
-CGMacros-018,cardapio,um_ponto,9,5.33296,True,1.00000
-CGMacros-018,cardapio,dois_pontos,9,3.34835,True,1.00000
-CGMacros-018,cardapio,dia,9,4.35318,True,1.00000
-CGMacros-018,cardapio,busca aleatória,9,0.91448,True,0.00017
+CGMacros-018,cardapio,um_ponto,0,6.99231,True,1.00000
+CGMacros-018,cardapio,dois_pontos,0,8.37325,True,1.00000
+CGMacros-018,cardapio,dia,0,8.37325,True,1.00000
+CGMacros-018,cardapio,busca aleatória,0,0.00000,True,0.00017
+CGMacros-018,cardapio,um_ponto,1,8.16683,True,1.00000
+CGMacros-018,cardapio,dois_pontos,1,8.84934,True,1.00000
+CGMacros-018,cardapio,dia,1,8.37175,True,1.00000
+CGMacros-018,cardapio,busca aleatória,1,0.35436,True,0.00050
+CGMacros-018,cardapio,um_ponto,2,8.37325,True,1.00000
+CGMacros-018,cardapio,dois_pontos,2,8.25984,True,1.00000
+CGMacros-018,cardapio,dia,2,8.37325,True,1.00000
+CGMacros-018,cardapio,busca aleatória,2,1.90717,True,0.00033
+CGMacros-018,cardapio,um_ponto,3,8.84934,True,1.00000
+CGMacros-018,cardapio,dois_pontos,3,8.17730,True,1.00000
+CGMacros-018,cardapio,dia,3,8.37325,True,1.00000
+CGMacros-018,cardapio,busca aleatória,3,0.83798,True,0.00066
+CGMacros-018,cardapio,um_ponto,4,8.37325,True,1.00000
+CGMacros-018,cardapio,dois_pontos,4,8.37325,True,1.00000
+CGMacros-018,cardapio,dia,4,8.44824,True,1.00000
+CGMacros-018,cardapio,busca aleatória,4,1.26240,True,0.00083
+CGMacros-018,cardapio,um_ponto,5,7.19215,True,1.00000
+CGMacros-018,cardapio,dois_pontos,5,8.44944,True,1.00000
+CGMacros-018,cardapio,dia,5,8.37204,True,1.00000
+CGMacros-018,cardapio,busca aleatória,5,0.76245,True,0.00083
+CGMacros-018,cardapio,um_ponto,6,8.25970,True,1.00000
+CGMacros-018,cardapio,dois_pontos,6,8.37325,True,1.00000
+CGMacros-018,cardapio,dia,6,8.37325,True,1.00000
+CGMacros-018,cardapio,busca aleatória,6,1.63575,True,0.00066
+CGMacros-018,cardapio,um_ponto,7,8.84814,True,1.00000
+CGMacros-018,cardapio,dois_pontos,7,8.37175,True,1.00000
+CGMacros-018,cardapio,dia,7,8.16408,True,1.00000
+CGMacros-018,cardapio,busca aleatória,7,0.36958,True,0.00066
+CGMacros-018,cardapio,um_ponto,8,8.37175,True,1.00000
+CGMacros-018,cardapio,dois_pontos,8,8.44944,True,1.00000
+CGMacros-018,cardapio,dia,8,8.37325,True,1.00000
+CGMacros-018,cardapio,busca aleatória,8,0.65650,True,0.00050
+CGMacros-018,cardapio,um_ponto,9,8.37325,True,1.00000
+CGMacros-018,cardapio,dois_pontos,9,8.84934,True,1.00000
+CGMacros-018,cardapio,dia,9,8.44944,True,1.00000
+CGMacros-018,cardapio,busca aleatória,9,0.91899,True,0.00083
 CGMacros-019,quantidades,aritmetico,0,0.00000,True,
 CGMacros-019,quantidades,blocos,0,0.00000,True,
 CGMacros-019,quantidades,aritmetico,1,0.00000,True,
@@ -1042,43 +1042,43 @@ CGMacros-019,quantidades,blocos,9,0.00000,True,
 CGMacros-019,cardapio,um_ponto,0,0.00000,True,1.00000
 CGMacros-019,cardapio,dois_pontos,0,0.00000,True,1.00000
 CGMacros-019,cardapio,dia,0,0.00000,True,1.00000
-CGMacros-019,cardapio,busca aleatória,0,0.00000,True,0.00017
+CGMacros-019,cardapio,busca aleatória,0,0.00000,True,0.00248
 CGMacros-019,cardapio,um_ponto,1,0.00000,True,1.00000
 CGMacros-019,cardapio,dois_pontos,1,0.00000,True,1.00000
 CGMacros-019,cardapio,dia,1,0.00000,True,1.00000
-CGMacros-019,cardapio,busca aleatória,1,0.00000,False,0.00000
+CGMacros-019,cardapio,busca aleatória,1,0.00000,True,0.00165
 CGMacros-019,cardapio,um_ponto,2,0.00000,True,1.00000
 CGMacros-019,cardapio,dois_pontos,2,0.00000,True,1.00000
 CGMacros-019,cardapio,dia,2,0.00000,True,1.00000
-CGMacros-019,cardapio,busca aleatória,2,0.00000,True,0.00017
+CGMacros-019,cardapio,busca aleatória,2,0.00000,True,0.00165
 CGMacros-019,cardapio,um_ponto,3,0.00000,True,1.00000
 CGMacros-019,cardapio,dois_pontos,3,0.00000,True,1.00000
 CGMacros-019,cardapio,dia,3,0.00000,True,1.00000
-CGMacros-019,cardapio,busca aleatória,3,0.00000,False,0.00000
+CGMacros-019,cardapio,busca aleatória,3,0.00000,True,0.00165
 CGMacros-019,cardapio,um_ponto,4,0.00000,True,1.00000
 CGMacros-019,cardapio,dois_pontos,4,0.00000,True,1.00000
 CGMacros-019,cardapio,dia,4,0.00000,True,1.00000
-CGMacros-019,cardapio,busca aleatória,4,0.00000,False,0.00000
+CGMacros-019,cardapio,busca aleatória,4,0.00000,True,0.00314
 CGMacros-019,cardapio,um_ponto,5,0.00000,True,1.00000
 CGMacros-019,cardapio,dois_pontos,5,0.00000,True,1.00000
 CGMacros-019,cardapio,dia,5,0.00000,True,1.00000
-CGMacros-019,cardapio,busca aleatória,5,0.00000,True,0.00017
+CGMacros-019,cardapio,busca aleatória,5,0.00000,True,0.00231
 CGMacros-019,cardapio,um_ponto,6,0.00000,True,1.00000
 CGMacros-019,cardapio,dois_pontos,6,0.00000,True,1.00000
 CGMacros-019,cardapio,dia,6,0.00000,True,1.00000
-CGMacros-019,cardapio,busca aleatória,6,0.00000,True,0.00017
+CGMacros-019,cardapio,busca aleatória,6,0.00000,True,0.00231
 CGMacros-019,cardapio,um_ponto,7,0.00000,True,1.00000
 CGMacros-019,cardapio,dois_pontos,7,0.00000,True,1.00000
 CGMacros-019,cardapio,dia,7,0.00000,True,1.00000
-CGMacros-019,cardapio,busca aleatória,7,0.00000,True,0.00033
+CGMacros-019,cardapio,busca aleatória,7,0.00000,True,0.00182
 CGMacros-019,cardapio,um_ponto,8,0.00000,True,1.00000
 CGMacros-019,cardapio,dois_pontos,8,0.00000,True,1.00000
 CGMacros-019,cardapio,dia,8,0.00000,True,1.00000
-CGMacros-019,cardapio,busca aleatória,8,0.00000,True,0.00017
+CGMacros-019,cardapio,busca aleatória,8,0.00000,True,0.00182
 CGMacros-019,cardapio,um_ponto,9,0.00000,True,1.00000
 CGMacros-019,cardapio,dois_pontos,9,0.00000,True,1.00000
 CGMacros-019,cardapio,dia,9,0.00000,True,1.00000
-CGMacros-019,cardapio,busca aleatória,9,0.00000,True,0.00017
+CGMacros-019,cardapio,busca aleatória,9,0.00000,True,0.00248
 CGMacros-020,quantidades,aritmetico,0,3.22443,True,
 CGMacros-020,quantidades,blocos,0,3.28884,True,
 CGMacros-020,quantidades,aritmetico,1,3.26866,True,
@@ -1099,46 +1099,46 @@ CGMacros-020,quantidades,aritmetico,8,3.26533,True,
 CGMacros-020,quantidades,blocos,8,3.29702,True,
 CGMacros-020,quantidades,aritmetico,9,3.27180,True,
 CGMacros-020,quantidades,blocos,9,3.28716,True,
-CGMacros-020,cardapio,um_ponto,0,8.45939,True,1.00000
-CGMacros-020,cardapio,dois_pontos,0,8.13053,True,1.00000
-CGMacros-020,cardapio,dia,0,8.67219,True,1.00000
-CGMacros-020,cardapio,busca aleatória,0,1.17241,True,0.00083
-CGMacros-020,cardapio,um_ponto,1,8.65036,True,1.00000
-CGMacros-020,cardapio,dois_pontos,1,8.22870,True,1.00000
-CGMacros-020,cardapio,dia,1,8.01585,True,1.00000
-CGMacros-020,cardapio,busca aleatória,1,0.86095,True,0.00050
-CGMacros-020,cardapio,um_ponto,2,8.45939,True,1.00000
-CGMacros-020,cardapio,dois_pontos,2,8.45939,True,1.00000
-CGMacros-020,cardapio,dia,2,8.53768,True,1.00000
-CGMacros-020,cardapio,busca aleatória,2,0.67920,True,0.00050
-CGMacros-020,cardapio,um_ponto,3,8.43055,True,1.00000
-CGMacros-020,cardapio,dois_pontos,3,8.45969,True,1.00000
-CGMacros-020,cardapio,dia,3,8.43034,True,1.00000
-CGMacros-020,cardapio,busca aleatória,3,1.15524,True,0.00116
-CGMacros-020,cardapio,um_ponto,4,8.45939,True,1.00000
-CGMacros-020,cardapio,dois_pontos,4,8.01585,True,1.00000
-CGMacros-020,cardapio,dia,4,8.35850,True,1.00000
-CGMacros-020,cardapio,busca aleatória,4,1.25418,True,0.00066
-CGMacros-020,cardapio,um_ponto,5,8.45939,True,1.00000
-CGMacros-020,cardapio,dois_pontos,5,8.15461,True,1.00000
-CGMacros-020,cardapio,dia,5,8.45939,True,1.00000
-CGMacros-020,cardapio,busca aleatória,5,1.68511,True,0.00066
-CGMacros-020,cardapio,um_ponto,6,8.66046,True,1.00000
-CGMacros-020,cardapio,dois_pontos,6,8.42146,True,1.00000
-CGMacros-020,cardapio,dia,6,8.02744,True,1.00000
-CGMacros-020,cardapio,busca aleatória,6,0.78317,True,0.00066
-CGMacros-020,cardapio,um_ponto,7,8.67219,True,1.00000
-CGMacros-020,cardapio,dois_pontos,7,8.35091,True,1.00000
-CGMacros-020,cardapio,dia,7,8.13041,True,1.00000
-CGMacros-020,cardapio,busca aleatória,7,1.95685,True,0.00132
-CGMacros-020,cardapio,um_ponto,8,8.66306,True,1.00000
-CGMacros-020,cardapio,dois_pontos,8,8.45964,True,1.00000
-CGMacros-020,cardapio,dia,8,8.45939,True,1.00000
-CGMacros-020,cardapio,busca aleatória,8,0.00000,True,0.00033
-CGMacros-020,cardapio,um_ponto,9,8.45939,True,1.00000
-CGMacros-020,cardapio,dois_pontos,9,8.00789,True,1.00000
-CGMacros-020,cardapio,dia,9,8.45939,True,1.00000
-CGMacros-020,cardapio,busca aleatória,9,0.46203,True,0.00017
+CGMacros-020,cardapio,um_ponto,0,7.31211,True,1.00000
+CGMacros-020,cardapio,dois_pontos,0,7.19795,True,1.00000
+CGMacros-020,cardapio,dia,0,8.19504,True,1.00000
+CGMacros-020,cardapio,busca aleatória,0,1.48248,True,0.00165
+CGMacros-020,cardapio,um_ponto,1,7.82376,True,1.00000
+CGMacros-020,cardapio,dois_pontos,1,5.75662,True,1.00000
+CGMacros-020,cardapio,dia,1,6.96986,True,1.00000
+CGMacros-020,cardapio,busca aleatória,1,0.37169,True,0.00033
+CGMacros-020,cardapio,um_ponto,2,4.81347,True,1.00000
+CGMacros-020,cardapio,dois_pontos,2,7.90793,True,1.00000
+CGMacros-020,cardapio,dia,2,8.17698,True,1.00000
+CGMacros-020,cardapio,busca aleatória,2,1.45472,True,0.00165
+CGMacros-020,cardapio,um_ponto,3,7.61874,True,1.00000
+CGMacros-020,cardapio,dois_pontos,3,8.39151,True,1.00000
+CGMacros-020,cardapio,dia,3,7.69542,True,1.00000
+CGMacros-020,cardapio,busca aleatória,3,1.76252,True,0.00182
+CGMacros-020,cardapio,um_ponto,4,5.51095,True,1.00000
+CGMacros-020,cardapio,dois_pontos,4,5.51091,True,1.00000
+CGMacros-020,cardapio,dia,4,6.90786,True,1.00000
+CGMacros-020,cardapio,busca aleatória,4,2.02842,True,0.00149
+CGMacros-020,cardapio,um_ponto,5,8.42864,True,1.00000
+CGMacros-020,cardapio,dois_pontos,5,7.46139,True,1.00000
+CGMacros-020,cardapio,dia,5,7.46012,True,1.00000
+CGMacros-020,cardapio,busca aleatória,5,1.02281,True,0.00116
+CGMacros-020,cardapio,um_ponto,6,4.81347,True,1.00000
+CGMacros-020,cardapio,dois_pontos,6,6.21732,True,1.00000
+CGMacros-020,cardapio,dia,6,7.28926,True,1.00000
+CGMacros-020,cardapio,busca aleatória,6,1.28240,True,0.00198
+CGMacros-020,cardapio,um_ponto,7,5.51095,True,1.00000
+CGMacros-020,cardapio,dois_pontos,7,6.59485,True,1.00000
+CGMacros-020,cardapio,dia,7,7.82376,True,1.00000
+CGMacros-020,cardapio,busca aleatória,7,0.69724,True,0.00066
+CGMacros-020,cardapio,um_ponto,8,6.89122,True,1.00000
+CGMacros-020,cardapio,dois_pontos,8,5.98802,True,1.00000
+CGMacros-020,cardapio,dia,8,7.27115,True,1.00000
+CGMacros-020,cardapio,busca aleatória,8,2.13321,True,0.00099
+CGMacros-020,cardapio,um_ponto,9,8.18386,True,1.00000
+CGMacros-020,cardapio,dois_pontos,9,6.59485,True,1.00000
+CGMacros-020,cardapio,dia,9,6.90786,True,1.00000
+CGMacros-020,cardapio,busca aleatória,9,1.19691,True,0.00083
 CGMacros-021,quantidades,aritmetico,0,3.09024,True,
 CGMacros-021,quantidades,blocos,0,3.18719,True,
 CGMacros-021,quantidades,aritmetico,1,3.13405,True,
@@ -1159,45 +1159,45 @@ CGMacros-021,quantidades,aritmetico,8,3.07898,True,
 CGMacros-021,quantidades,blocos,8,3.19383,True,
 CGMacros-021,quantidades,aritmetico,9,3.10197,True,
 CGMacros-021,quantidades,blocos,9,3.18939,True,
-CGMacros-021,cardapio,um_ponto,0,4.61428,True,1.00000
-CGMacros-021,cardapio,dois_pontos,0,4.61428,True,1.00000
-CGMacros-021,cardapio,dia,0,4.61428,True,1.00000
+CGMacros-021,cardapio,um_ponto,0,7.31987,True,1.00000
+CGMacros-021,cardapio,dois_pontos,0,7.62585,True,1.00000
+CGMacros-021,cardapio,dia,0,7.62585,True,1.00000
 CGMacros-021,cardapio,busca aleatória,0,0.00000,False,0.00000
-CGMacros-021,cardapio,um_ponto,1,4.61428,True,1.00000
-CGMacros-021,cardapio,dois_pontos,1,4.61428,True,1.00000
-CGMacros-021,cardapio,dia,1,6.26044,True,1.00000
-CGMacros-021,cardapio,busca aleatória,1,1.98829,True,0.00017
-CGMacros-021,cardapio,um_ponto,2,4.61428,True,1.00000
-CGMacros-021,cardapio,dois_pontos,2,4.61428,True,1.00000
-CGMacros-021,cardapio,dia,2,6.26044,True,1.00000
+CGMacros-021,cardapio,um_ponto,1,7.31987,True,1.00000
+CGMacros-021,cardapio,dois_pontos,1,7.31987,True,1.00000
+CGMacros-021,cardapio,dia,1,7.31987,True,1.00000
+CGMacros-021,cardapio,busca aleatória,1,0.00000,False,0.00000
+CGMacros-021,cardapio,um_ponto,2,7.31987,True,1.00000
+CGMacros-021,cardapio,dois_pontos,2,7.31987,True,1.00000
+CGMacros-021,cardapio,dia,2,7.31987,True,1.00000
 CGMacros-021,cardapio,busca aleatória,2,0.00000,False,0.00000
-CGMacros-021,cardapio,um_ponto,3,4.61428,True,1.00000
-CGMacros-021,cardapio,dois_pontos,3,6.71115,True,1.00000
-CGMacros-021,cardapio,dia,3,4.61428,True,1.00000
+CGMacros-021,cardapio,um_ponto,3,7.62585,True,1.00000
+CGMacros-021,cardapio,dois_pontos,3,7.31987,True,1.00000
+CGMacros-021,cardapio,dia,3,7.31987,True,1.00000
 CGMacros-021,cardapio,busca aleatória,3,0.00000,False,0.00000
-CGMacros-021,cardapio,um_ponto,4,4.61428,True,1.00000
-CGMacros-021,cardapio,dois_pontos,4,4.61428,True,1.00000
-CGMacros-021,cardapio,dia,4,6.26044,True,1.00000
+CGMacros-021,cardapio,um_ponto,4,7.31987,True,1.00000
+CGMacros-021,cardapio,dois_pontos,4,7.62585,True,1.00000
+CGMacros-021,cardapio,dia,4,7.31987,True,1.00000
 CGMacros-021,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-021,cardapio,um_ponto,5,4.61428,True,1.00000
-CGMacros-021,cardapio,dois_pontos,5,4.61428,True,1.00000
-CGMacros-021,cardapio,dia,5,4.61428,True,1.00000
+CGMacros-021,cardapio,um_ponto,5,7.31987,True,1.00000
+CGMacros-021,cardapio,dois_pontos,5,7.31987,True,1.00000
+CGMacros-021,cardapio,dia,5,7.31987,True,1.00000
 CGMacros-021,cardapio,busca aleatória,5,0.00000,False,0.00000
-CGMacros-021,cardapio,um_ponto,6,6.26044,True,1.00000
-CGMacros-021,cardapio,dois_pontos,6,6.26044,True,1.00000
-CGMacros-021,cardapio,dia,6,6.26044,True,1.00000
-CGMacros-021,cardapio,busca aleatória,6,1.72407,True,0.00017
-CGMacros-021,cardapio,um_ponto,7,4.61428,True,1.00000
-CGMacros-021,cardapio,dois_pontos,7,6.26044,True,1.00000
-CGMacros-021,cardapio,dia,7,4.61428,True,1.00000
+CGMacros-021,cardapio,um_ponto,6,7.31987,True,1.00000
+CGMacros-021,cardapio,dois_pontos,6,7.31987,True,1.00000
+CGMacros-021,cardapio,dia,6,7.31987,True,1.00000
+CGMacros-021,cardapio,busca aleatória,6,0.00000,False,0.00000
+CGMacros-021,cardapio,um_ponto,7,7.31987,True,1.00000
+CGMacros-021,cardapio,dois_pontos,7,7.31987,True,1.00000
+CGMacros-021,cardapio,dia,7,7.31987,True,1.00000
 CGMacros-021,cardapio,busca aleatória,7,0.00000,False,0.00000
-CGMacros-021,cardapio,um_ponto,8,4.61428,True,1.00000
-CGMacros-021,cardapio,dois_pontos,8,4.61428,True,1.00000
-CGMacros-021,cardapio,dia,8,4.61428,True,1.00000
+CGMacros-021,cardapio,um_ponto,8,7.31987,True,1.00000
+CGMacros-021,cardapio,dois_pontos,8,7.31987,True,1.00000
+CGMacros-021,cardapio,dia,8,7.71760,True,1.00000
 CGMacros-021,cardapio,busca aleatória,8,0.00000,False,0.00000
-CGMacros-021,cardapio,um_ponto,9,4.61428,True,1.00000
-CGMacros-021,cardapio,dois_pontos,9,6.26044,True,1.00000
-CGMacros-021,cardapio,dia,9,4.61428,True,1.00000
+CGMacros-021,cardapio,um_ponto,9,7.31987,True,1.00000
+CGMacros-021,cardapio,dois_pontos,9,7.31987,True,1.00000
+CGMacros-021,cardapio,dia,9,7.31987,True,1.00000
 CGMacros-021,cardapio,busca aleatória,9,0.00000,False,0.00000
 CGMacros-022,quantidades,aritmetico,0,3.18557,True,
 CGMacros-022,quantidades,blocos,0,3.28665,True,
@@ -1219,46 +1219,46 @@ CGMacros-022,quantidades,aritmetico,8,3.25794,True,
 CGMacros-022,quantidades,blocos,8,3.28212,True,
 CGMacros-022,quantidades,aritmetico,9,3.26478,True,
 CGMacros-022,quantidades,blocos,9,3.28621,True,
-CGMacros-022,cardapio,um_ponto,0,6.53500,True,1.00000
-CGMacros-022,cardapio,dois_pontos,0,6.37910,True,1.00000
-CGMacros-022,cardapio,dia,0,6.71507,True,1.00000
-CGMacros-022,cardapio,busca aleatória,0,0.00000,False,0.00000
-CGMacros-022,cardapio,um_ponto,1,6.38952,True,1.00000
-CGMacros-022,cardapio,dois_pontos,1,7.35770,True,1.00000
-CGMacros-022,cardapio,dia,1,6.38956,True,1.00000
-CGMacros-022,cardapio,busca aleatória,1,0.59126,True,0.00033
-CGMacros-022,cardapio,um_ponto,2,7.34956,True,1.00000
-CGMacros-022,cardapio,dois_pontos,2,6.81111,True,1.00000
-CGMacros-022,cardapio,dia,2,6.38171,True,1.00000
-CGMacros-022,cardapio,busca aleatória,2,0.00000,False,0.00000
-CGMacros-022,cardapio,um_ponto,3,6.38435,True,1.00000
-CGMacros-022,cardapio,dois_pontos,3,7.27156,True,1.00000
-CGMacros-022,cardapio,dia,3,6.38145,True,1.00000
-CGMacros-022,cardapio,busca aleatória,3,1.46591,True,0.00050
-CGMacros-022,cardapio,um_ponto,4,6.91119,True,1.00000
-CGMacros-022,cardapio,dois_pontos,4,7.49551,True,1.00000
-CGMacros-022,cardapio,dia,4,6.44058,True,1.00000
-CGMacros-022,cardapio,busca aleatória,4,0.04410,True,0.00033
-CGMacros-022,cardapio,um_ponto,5,6.36738,True,1.00000
-CGMacros-022,cardapio,dois_pontos,5,6.38408,True,1.00000
-CGMacros-022,cardapio,dia,5,6.38408,True,1.00000
-CGMacros-022,cardapio,busca aleatória,5,0.00000,True,0.00017
-CGMacros-022,cardapio,um_ponto,6,6.37910,True,1.00000
-CGMacros-022,cardapio,dois_pontos,6,6.38754,True,1.00000
-CGMacros-022,cardapio,dia,6,6.37895,True,1.00000
-CGMacros-022,cardapio,busca aleatória,6,0.43519,True,0.00033
-CGMacros-022,cardapio,um_ponto,7,7.05189,True,1.00000
-CGMacros-022,cardapio,dois_pontos,7,6.38169,True,1.00000
-CGMacros-022,cardapio,dia,7,6.44047,True,1.00000
+CGMacros-022,cardapio,um_ponto,0,7.57529,True,1.00000
+CGMacros-022,cardapio,dois_pontos,0,7.20278,True,1.00000
+CGMacros-022,cardapio,dia,0,7.20278,True,1.00000
+CGMacros-022,cardapio,busca aleatória,0,0.17669,True,0.00050
+CGMacros-022,cardapio,um_ponto,1,7.20278,True,1.00000
+CGMacros-022,cardapio,dois_pontos,1,7.20278,True,1.00000
+CGMacros-022,cardapio,dia,1,7.20278,True,1.00000
+CGMacros-022,cardapio,busca aleatória,1,1.90952,True,0.00083
+CGMacros-022,cardapio,um_ponto,2,7.34413,True,1.00000
+CGMacros-022,cardapio,dois_pontos,2,7.20278,True,1.00000
+CGMacros-022,cardapio,dia,2,7.33188,True,1.00000
+CGMacros-022,cardapio,busca aleatória,2,1.60168,True,0.00017
+CGMacros-022,cardapio,um_ponto,3,7.20278,True,1.00000
+CGMacros-022,cardapio,dois_pontos,3,7.20278,True,1.00000
+CGMacros-022,cardapio,dia,3,7.20278,True,1.00000
+CGMacros-022,cardapio,busca aleatória,3,0.00000,True,0.00017
+CGMacros-022,cardapio,um_ponto,4,7.20278,True,1.00000
+CGMacros-022,cardapio,dois_pontos,4,7.20278,True,1.00000
+CGMacros-022,cardapio,dia,4,7.20278,True,1.00000
+CGMacros-022,cardapio,busca aleatória,4,1.00251,True,0.00099
+CGMacros-022,cardapio,um_ponto,5,7.20278,True,1.00000
+CGMacros-022,cardapio,dois_pontos,5,7.34413,True,1.00000
+CGMacros-022,cardapio,dia,5,7.20278,True,1.00000
+CGMacros-022,cardapio,busca aleatória,5,1.77913,True,0.00099
+CGMacros-022,cardapio,um_ponto,6,7.20278,True,1.00000
+CGMacros-022,cardapio,dois_pontos,6,7.20278,True,1.00000
+CGMacros-022,cardapio,dia,6,7.20278,True,1.00000
+CGMacros-022,cardapio,busca aleatória,6,0.00000,False,0.00000
+CGMacros-022,cardapio,um_ponto,7,7.20278,True,1.00000
+CGMacros-022,cardapio,dois_pontos,7,7.20278,True,1.00000
+CGMacros-022,cardapio,dia,7,7.20278,True,1.00000
 CGMacros-022,cardapio,busca aleatória,7,0.00000,True,0.00017
-CGMacros-022,cardapio,um_ponto,8,6.33916,True,1.00000
-CGMacros-022,cardapio,dois_pontos,8,6.38145,True,1.00000
-CGMacros-022,cardapio,dia,8,6.37820,True,1.00000
-CGMacros-022,cardapio,busca aleatória,8,0.01827,True,0.00050
-CGMacros-022,cardapio,um_ponto,9,6.38952,True,1.00000
-CGMacros-022,cardapio,dois_pontos,9,6.41674,True,1.00000
-CGMacros-022,cardapio,dia,9,6.28673,True,1.00000
-CGMacros-022,cardapio,busca aleatória,9,0.00000,True,0.00033
+CGMacros-022,cardapio,um_ponto,8,7.20278,True,1.00000
+CGMacros-022,cardapio,dois_pontos,8,7.20278,True,1.00000
+CGMacros-022,cardapio,dia,8,7.53820,True,1.00000
+CGMacros-022,cardapio,busca aleatória,8,0.00000,True,0.00033
+CGMacros-022,cardapio,um_ponto,9,7.20278,True,1.00000
+CGMacros-022,cardapio,dois_pontos,9,7.32995,True,1.00000
+CGMacros-022,cardapio,dia,9,7.20278,True,1.00000
+CGMacros-022,cardapio,busca aleatória,9,0.59162,True,0.00050
 CGMacros-023,quantidades,aritmetico,0,3.27905,True,
 CGMacros-023,quantidades,blocos,0,3.29887,True,
 CGMacros-023,quantidades,aritmetico,1,3.27762,True,
@@ -1279,46 +1279,46 @@ CGMacros-023,quantidades,aritmetico,8,3.26789,True,
 CGMacros-023,quantidades,blocos,8,3.30492,True,
 CGMacros-023,quantidades,aritmetico,9,3.28826,True,
 CGMacros-023,quantidades,blocos,9,3.29562,True,
-CGMacros-023,cardapio,um_ponto,0,8.30647,True,1.00000
-CGMacros-023,cardapio,dois_pontos,0,8.15643,True,1.00000
-CGMacros-023,cardapio,dia,0,6.75258,True,1.00000
-CGMacros-023,cardapio,busca aleatória,0,1.94102,True,0.00099
-CGMacros-023,cardapio,um_ponto,1,8.16190,True,1.00000
-CGMacros-023,cardapio,dois_pontos,1,8.07852,True,1.00000
-CGMacros-023,cardapio,dia,1,8.48436,True,1.00000
-CGMacros-023,cardapio,busca aleatória,1,0.73612,True,0.00149
-CGMacros-023,cardapio,um_ponto,2,8.15643,True,1.00000
-CGMacros-023,cardapio,dois_pontos,2,8.07777,True,1.00000
-CGMacros-023,cardapio,dia,2,8.07811,True,1.00000
-CGMacros-023,cardapio,busca aleatória,2,0.38541,True,0.00099
-CGMacros-023,cardapio,um_ponto,3,8.15643,True,1.00000
-CGMacros-023,cardapio,dois_pontos,3,7.68506,True,1.00000
-CGMacros-023,cardapio,dia,3,8.15643,True,1.00000
-CGMacros-023,cardapio,busca aleatória,3,0.55966,True,0.00066
-CGMacros-023,cardapio,um_ponto,4,7.76014,True,1.00000
-CGMacros-023,cardapio,dois_pontos,4,8.16190,True,1.00000
-CGMacros-023,cardapio,dia,4,7.52521,True,1.00000
-CGMacros-023,cardapio,busca aleatória,4,2.34710,True,0.00083
-CGMacros-023,cardapio,um_ponto,5,8.15643,True,1.00000
-CGMacros-023,cardapio,dois_pontos,5,8.16190,True,1.00000
-CGMacros-023,cardapio,dia,5,8.07811,True,1.00000
-CGMacros-023,cardapio,busca aleatória,5,0.25852,True,0.00066
-CGMacros-023,cardapio,um_ponto,6,8.16190,True,1.00000
-CGMacros-023,cardapio,dois_pontos,6,8.07811,True,1.00000
-CGMacros-023,cardapio,dia,6,7.75341,True,1.00000
-CGMacros-023,cardapio,busca aleatória,6,0.78430,True,0.00066
-CGMacros-023,cardapio,um_ponto,7,8.08359,True,1.00000
-CGMacros-023,cardapio,dois_pontos,7,8.26680,True,1.00000
-CGMacros-023,cardapio,dia,7,8.15643,True,1.00000
-CGMacros-023,cardapio,busca aleatória,7,0.47376,True,0.00083
-CGMacros-023,cardapio,um_ponto,8,8.15643,True,1.00000
-CGMacros-023,cardapio,dois_pontos,8,7.44016,True,1.00000
-CGMacros-023,cardapio,dia,8,8.07852,True,1.00000
-CGMacros-023,cardapio,busca aleatória,8,2.09130,True,0.00116
-CGMacros-023,cardapio,um_ponto,9,7.76312,True,1.00000
-CGMacros-023,cardapio,dois_pontos,9,7.76596,True,1.00000
-CGMacros-023,cardapio,dia,9,8.04715,True,1.00000
-CGMacros-023,cardapio,busca aleatória,9,0.58597,True,0.00182
+CGMacros-023,cardapio,um_ponto,0,6.81615,True,1.00000
+CGMacros-023,cardapio,dois_pontos,0,6.83935,True,1.00000
+CGMacros-023,cardapio,dia,0,7.53859,True,1.00000
+CGMacros-023,cardapio,busca aleatória,0,0.23208,True,0.00083
+CGMacros-023,cardapio,um_ponto,1,6.42302,True,1.00000
+CGMacros-023,cardapio,dois_pontos,1,6.54579,True,1.00000
+CGMacros-023,cardapio,dia,1,6.96571,True,1.00000
+CGMacros-023,cardapio,busca aleatória,1,0.09362,True,0.00050
+CGMacros-023,cardapio,um_ponto,2,7.91846,True,1.00000
+CGMacros-023,cardapio,dois_pontos,2,7.18691,True,1.00000
+CGMacros-023,cardapio,dia,2,7.47494,True,1.00000
+CGMacros-023,cardapio,busca aleatória,2,0.36365,True,0.00050
+CGMacros-023,cardapio,um_ponto,3,8.04130,True,1.00000
+CGMacros-023,cardapio,dois_pontos,3,6.83956,True,1.00000
+CGMacros-023,cardapio,dia,3,7.18690,True,1.00000
+CGMacros-023,cardapio,busca aleatória,3,0.00000,True,0.00017
+CGMacros-023,cardapio,um_ponto,4,6.54566,True,1.00000
+CGMacros-023,cardapio,dois_pontos,4,7.72029,True,1.00000
+CGMacros-023,cardapio,dia,4,6.54566,True,1.00000
+CGMacros-023,cardapio,busca aleatória,4,0.43547,True,0.00050
+CGMacros-023,cardapio,um_ponto,5,6.73707,True,1.00000
+CGMacros-023,cardapio,dois_pontos,5,6.91010,True,1.00000
+CGMacros-023,cardapio,dia,5,7.87216,True,1.00000
+CGMacros-023,cardapio,busca aleatória,5,1.24305,True,0.00149
+CGMacros-023,cardapio,um_ponto,6,7.72080,True,1.00000
+CGMacros-023,cardapio,dois_pontos,6,6.54566,True,1.00000
+CGMacros-023,cardapio,dia,6,7.76149,True,1.00000
+CGMacros-023,cardapio,busca aleatória,6,0.21754,True,0.00050
+CGMacros-023,cardapio,um_ponto,7,8.68631,True,1.00000
+CGMacros-023,cardapio,dois_pontos,7,7.18690,True,1.00000
+CGMacros-023,cardapio,dia,7,6.54556,True,1.00000
+CGMacros-023,cardapio,busca aleatória,7,0.17429,True,0.00033
+CGMacros-023,cardapio,um_ponto,8,6.84736,True,1.00000
+CGMacros-023,cardapio,dois_pontos,8,7.18743,True,1.00000
+CGMacros-023,cardapio,dia,8,7.93961,True,1.00000
+CGMacros-023,cardapio,busca aleatória,8,1.20012,True,0.00132
+CGMacros-023,cardapio,um_ponto,9,5.87524,True,1.00000
+CGMacros-023,cardapio,dois_pontos,9,8.41750,True,1.00000
+CGMacros-023,cardapio,dia,9,5.51559,True,1.00000
+CGMacros-023,cardapio,busca aleatória,9,2.24373,True,0.00066
 CGMacros-026,quantidades,aritmetico,0,1.75866,True,
 CGMacros-026,quantidades,blocos,0,1.76051,True,
 CGMacros-026,quantidades,aritmetico,1,1.75944,True,
@@ -1339,45 +1339,45 @@ CGMacros-026,quantidades,aritmetico,8,1.75942,True,
 CGMacros-026,quantidades,blocos,8,1.76045,True,
 CGMacros-026,quantidades,aritmetico,9,1.76090,True,
 CGMacros-026,quantidades,blocos,9,1.75913,True,
-CGMacros-026,cardapio,um_ponto,0,0.00000,True,1.00000
-CGMacros-026,cardapio,dois_pontos,0,0.00000,True,1.00000
-CGMacros-026,cardapio,dia,0,0.00000,True,1.00000
+CGMacros-026,cardapio,um_ponto,0,5.87682,True,1.00000
+CGMacros-026,cardapio,dois_pontos,0,5.87682,True,1.00000
+CGMacros-026,cardapio,dia,0,5.87682,True,1.00000
 CGMacros-026,cardapio,busca aleatória,0,0.00000,False,0.00000
-CGMacros-026,cardapio,um_ponto,1,0.00000,True,1.00000
-CGMacros-026,cardapio,dois_pontos,1,0.00000,True,1.00000
-CGMacros-026,cardapio,dia,1,0.00000,True,1.00000
-CGMacros-026,cardapio,busca aleatória,1,0.00000,True,0.00017
-CGMacros-026,cardapio,um_ponto,2,0.00000,True,1.00000
-CGMacros-026,cardapio,dois_pontos,2,0.00000,True,1.00000
-CGMacros-026,cardapio,dia,2,0.00000,True,1.00000
+CGMacros-026,cardapio,um_ponto,1,5.87682,True,1.00000
+CGMacros-026,cardapio,dois_pontos,1,5.87682,True,1.00000
+CGMacros-026,cardapio,dia,1,5.87682,True,1.00000
+CGMacros-026,cardapio,busca aleatória,1,0.00000,False,0.00000
+CGMacros-026,cardapio,um_ponto,2,5.87682,True,1.00000
+CGMacros-026,cardapio,dois_pontos,2,5.87682,True,1.00000
+CGMacros-026,cardapio,dia,2,5.87682,True,1.00000
 CGMacros-026,cardapio,busca aleatória,2,0.00000,False,0.00000
-CGMacros-026,cardapio,um_ponto,3,0.00000,True,1.00000
-CGMacros-026,cardapio,dois_pontos,3,0.00000,True,1.00000
-CGMacros-026,cardapio,dia,3,0.00000,True,1.00000
+CGMacros-026,cardapio,um_ponto,3,5.87682,True,1.00000
+CGMacros-026,cardapio,dois_pontos,3,5.87682,True,1.00000
+CGMacros-026,cardapio,dia,3,5.87682,True,1.00000
 CGMacros-026,cardapio,busca aleatória,3,0.00000,False,0.00000
-CGMacros-026,cardapio,um_ponto,4,0.00000,True,1.00000
-CGMacros-026,cardapio,dois_pontos,4,0.00000,True,1.00000
-CGMacros-026,cardapio,dia,4,0.00000,True,1.00000
+CGMacros-026,cardapio,um_ponto,4,5.87682,True,1.00000
+CGMacros-026,cardapio,dois_pontos,4,5.87682,True,1.00000
+CGMacros-026,cardapio,dia,4,5.87682,True,1.00000
 CGMacros-026,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-026,cardapio,um_ponto,5,0.00000,True,1.00000
-CGMacros-026,cardapio,dois_pontos,5,0.00000,True,1.00000
-CGMacros-026,cardapio,dia,5,0.00000,True,1.00000
+CGMacros-026,cardapio,um_ponto,5,5.87682,True,1.00000
+CGMacros-026,cardapio,dois_pontos,5,5.87682,True,1.00000
+CGMacros-026,cardapio,dia,5,5.87682,True,1.00000
 CGMacros-026,cardapio,busca aleatória,5,0.00000,False,0.00000
-CGMacros-026,cardapio,um_ponto,6,0.00000,True,1.00000
-CGMacros-026,cardapio,dois_pontos,6,0.00000,True,1.00000
-CGMacros-026,cardapio,dia,6,0.00000,True,1.00000
+CGMacros-026,cardapio,um_ponto,6,5.87682,True,1.00000
+CGMacros-026,cardapio,dois_pontos,6,5.87682,True,1.00000
+CGMacros-026,cardapio,dia,6,5.87682,True,1.00000
 CGMacros-026,cardapio,busca aleatória,6,0.00000,False,0.00000
-CGMacros-026,cardapio,um_ponto,7,0.00000,True,1.00000
-CGMacros-026,cardapio,dois_pontos,7,0.00000,True,1.00000
-CGMacros-026,cardapio,dia,7,0.00000,True,1.00000
+CGMacros-026,cardapio,um_ponto,7,5.87682,True,1.00000
+CGMacros-026,cardapio,dois_pontos,7,5.87682,True,1.00000
+CGMacros-026,cardapio,dia,7,5.87682,True,1.00000
 CGMacros-026,cardapio,busca aleatória,7,0.00000,False,0.00000
-CGMacros-026,cardapio,um_ponto,8,0.00000,True,1.00000
-CGMacros-026,cardapio,dois_pontos,8,0.00000,True,1.00000
-CGMacros-026,cardapio,dia,8,0.00000,True,1.00000
-CGMacros-026,cardapio,busca aleatória,8,0.00000,False,0.00000
-CGMacros-026,cardapio,um_ponto,9,0.00000,True,1.00000
-CGMacros-026,cardapio,dois_pontos,9,0.00000,True,1.00000
-CGMacros-026,cardapio,dia,9,0.00000,True,1.00000
+CGMacros-026,cardapio,um_ponto,8,5.87682,True,1.00000
+CGMacros-026,cardapio,dois_pontos,8,5.87682,True,1.00000
+CGMacros-026,cardapio,dia,8,5.87682,True,1.00000
+CGMacros-026,cardapio,busca aleatória,8,1.16070,True,0.00017
+CGMacros-026,cardapio,um_ponto,9,5.87682,True,1.00000
+CGMacros-026,cardapio,dois_pontos,9,5.87682,True,1.00000
+CGMacros-026,cardapio,dia,9,5.87682,True,1.00000
 CGMacros-026,cardapio,busca aleatória,9,0.00000,False,0.00000
 CGMacros-027,quantidades,aritmetico,0,0.00000,True,
 CGMacros-027,quantidades,blocos,0,0.00000,True,
@@ -1402,19 +1402,19 @@ CGMacros-027,quantidades,blocos,9,0.00000,True,
 CGMacros-027,cardapio,um_ponto,0,0.00000,True,1.00000
 CGMacros-027,cardapio,dois_pontos,0,0.00000,True,1.00000
 CGMacros-027,cardapio,dia,0,0.00000,True,1.00000
-CGMacros-027,cardapio,busca aleatória,0,0.00000,False,0.00000
+CGMacros-027,cardapio,busca aleatória,0,0.00000,True,0.00033
 CGMacros-027,cardapio,um_ponto,1,0.00000,True,1.00000
 CGMacros-027,cardapio,dois_pontos,1,0.00000,True,1.00000
 CGMacros-027,cardapio,dia,1,0.00000,True,1.00000
-CGMacros-027,cardapio,busca aleatória,1,0.00000,True,0.00033
+CGMacros-027,cardapio,busca aleatória,1,0.00000,True,0.00017
 CGMacros-027,cardapio,um_ponto,2,0.00000,True,1.00000
 CGMacros-027,cardapio,dois_pontos,2,0.00000,True,1.00000
 CGMacros-027,cardapio,dia,2,0.00000,True,1.00000
-CGMacros-027,cardapio,busca aleatória,2,0.00000,False,0.00000
+CGMacros-027,cardapio,busca aleatória,2,0.00000,True,0.00017
 CGMacros-027,cardapio,um_ponto,3,0.00000,True,1.00000
 CGMacros-027,cardapio,dois_pontos,3,0.00000,True,1.00000
 CGMacros-027,cardapio,dia,3,0.00000,True,1.00000
-CGMacros-027,cardapio,busca aleatória,3,0.00000,True,0.00017
+CGMacros-027,cardapio,busca aleatória,3,0.00000,True,0.00050
 CGMacros-027,cardapio,um_ponto,4,0.00000,True,1.00000
 CGMacros-027,cardapio,dois_pontos,4,0.00000,True,1.00000
 CGMacros-027,cardapio,dia,4,0.00000,True,1.00000
@@ -1422,23 +1422,23 @@ CGMacros-027,cardapio,busca aleatória,4,0.00000,True,0.00033
 CGMacros-027,cardapio,um_ponto,5,0.00000,True,1.00000
 CGMacros-027,cardapio,dois_pontos,5,0.00000,True,1.00000
 CGMacros-027,cardapio,dia,5,0.00000,True,1.00000
-CGMacros-027,cardapio,busca aleatória,5,0.00000,False,0.00000
+CGMacros-027,cardapio,busca aleatória,5,0.00000,True,0.00050
 CGMacros-027,cardapio,um_ponto,6,0.00000,True,1.00000
 CGMacros-027,cardapio,dois_pontos,6,0.00000,True,1.00000
 CGMacros-027,cardapio,dia,6,0.00000,True,1.00000
-CGMacros-027,cardapio,busca aleatória,6,0.00000,False,0.00000
+CGMacros-027,cardapio,busca aleatória,6,0.00000,True,0.00083
 CGMacros-027,cardapio,um_ponto,7,0.00000,True,1.00000
 CGMacros-027,cardapio,dois_pontos,7,0.00000,True,1.00000
 CGMacros-027,cardapio,dia,7,0.00000,True,1.00000
-CGMacros-027,cardapio,busca aleatória,7,0.00000,True,0.00017
+CGMacros-027,cardapio,busca aleatória,7,0.00000,True,0.00033
 CGMacros-027,cardapio,um_ponto,8,0.00000,True,1.00000
 CGMacros-027,cardapio,dois_pontos,8,0.00000,True,1.00000
 CGMacros-027,cardapio,dia,8,0.00000,True,1.00000
-CGMacros-027,cardapio,busca aleatória,8,0.00000,True,0.00017
+CGMacros-027,cardapio,busca aleatória,8,0.00000,True,0.00083
 CGMacros-027,cardapio,um_ponto,9,0.00000,True,1.00000
 CGMacros-027,cardapio,dois_pontos,9,0.00000,True,1.00000
 CGMacros-027,cardapio,dia,9,0.00000,True,1.00000
-CGMacros-027,cardapio,busca aleatória,9,0.00000,True,0.00033
+CGMacros-027,cardapio,busca aleatória,9,0.00000,True,0.00083
 CGMacros-028,quantidades,aritmetico,0,3.25403,True,
 CGMacros-028,quantidades,blocos,0,3.28705,True,
 CGMacros-028,quantidades,aritmetico,1,3.23727,True,
@@ -1465,40 +1465,40 @@ CGMacros-028,cardapio,dia,0,6.24304,True,1.00000
 CGMacros-028,cardapio,busca aleatória,0,0.00000,True,0.00017
 CGMacros-028,cardapio,um_ponto,1,6.24304,True,1.00000
 CGMacros-028,cardapio,dois_pontos,1,6.24304,True,1.00000
-CGMacros-028,cardapio,dia,1,7.16673,True,1.00000
-CGMacros-028,cardapio,busca aleatória,1,2.12094,True,0.00033
+CGMacros-028,cardapio,dia,1,6.24304,True,1.00000
+CGMacros-028,cardapio,busca aleatória,1,0.00000,False,0.00000
 CGMacros-028,cardapio,um_ponto,2,6.24304,True,1.00000
-CGMacros-028,cardapio,dois_pontos,2,7.16673,True,1.00000
+CGMacros-028,cardapio,dois_pontos,2,6.24304,True,1.00000
 CGMacros-028,cardapio,dia,2,6.24304,True,1.00000
-CGMacros-028,cardapio,busca aleatória,2,1.99046,True,0.00033
+CGMacros-028,cardapio,busca aleatória,2,0.29260,True,0.00017
 CGMacros-028,cardapio,um_ponto,3,6.24304,True,1.00000
-CGMacros-028,cardapio,dois_pontos,3,6.61656,True,1.00000
-CGMacros-028,cardapio,dia,3,6.61656,True,1.00000
-CGMacros-028,cardapio,busca aleatória,3,0.00000,False,0.00000
+CGMacros-028,cardapio,dois_pontos,3,6.24304,True,1.00000
+CGMacros-028,cardapio,dia,3,6.24304,True,1.00000
+CGMacros-028,cardapio,busca aleatória,3,0.00000,True,0.00017
 CGMacros-028,cardapio,um_ponto,4,6.24304,True,1.00000
 CGMacros-028,cardapio,dois_pontos,4,6.24304,True,1.00000
-CGMacros-028,cardapio,dia,4,6.61656,True,1.00000
-CGMacros-028,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-028,cardapio,um_ponto,5,6.61656,True,1.00000
+CGMacros-028,cardapio,dia,4,6.24304,True,1.00000
+CGMacros-028,cardapio,busca aleatória,4,0.67368,True,0.00017
+CGMacros-028,cardapio,um_ponto,5,6.24304,True,1.00000
 CGMacros-028,cardapio,dois_pontos,5,6.24304,True,1.00000
 CGMacros-028,cardapio,dia,5,6.24304,True,1.00000
-CGMacros-028,cardapio,busca aleatória,5,3.64986,True,0.00050
-CGMacros-028,cardapio,um_ponto,6,7.16673,True,1.00000
-CGMacros-028,cardapio,dois_pontos,6,7.16673,True,1.00000
+CGMacros-028,cardapio,busca aleatória,5,0.00000,True,0.00033
+CGMacros-028,cardapio,um_ponto,6,6.24304,True,1.00000
+CGMacros-028,cardapio,dois_pontos,6,6.24304,True,1.00000
 CGMacros-028,cardapio,dia,6,6.24304,True,1.00000
-CGMacros-028,cardapio,busca aleatória,6,0.00000,True,0.00017
+CGMacros-028,cardapio,busca aleatória,6,0.00000,False,0.00000
 CGMacros-028,cardapio,um_ponto,7,6.24304,True,1.00000
 CGMacros-028,cardapio,dois_pontos,7,6.24304,True,1.00000
 CGMacros-028,cardapio,dia,7,6.24304,True,1.00000
-CGMacros-028,cardapio,busca aleatória,7,0.04855,True,0.00017
-CGMacros-028,cardapio,um_ponto,8,6.61656,True,1.00000
-CGMacros-028,cardapio,dois_pontos,8,7.16673,True,1.00000
-CGMacros-028,cardapio,dia,8,6.61656,True,1.00000
-CGMacros-028,cardapio,busca aleatória,8,0.00000,True,0.00017
+CGMacros-028,cardapio,busca aleatória,7,1.54236,True,0.00017
+CGMacros-028,cardapio,um_ponto,8,6.24304,True,1.00000
+CGMacros-028,cardapio,dois_pontos,8,6.24304,True,1.00000
+CGMacros-028,cardapio,dia,8,6.24304,True,1.00000
+CGMacros-028,cardapio,busca aleatória,8,1.21581,True,0.00033
 CGMacros-028,cardapio,um_ponto,9,6.24304,True,1.00000
 CGMacros-028,cardapio,dois_pontos,9,6.24304,True,1.00000
 CGMacros-028,cardapio,dia,9,6.24304,True,1.00000
-CGMacros-028,cardapio,busca aleatória,9,0.00000,False,0.00000
+CGMacros-028,cardapio,busca aleatória,9,1.69035,True,0.00017
 CGMacros-029,quantidades,aritmetico,0,3.23897,True,
 CGMacros-029,quantidades,blocos,0,3.28640,True,
 CGMacros-029,quantidades,aritmetico,1,3.22437,True,
@@ -1519,46 +1519,46 @@ CGMacros-029,quantidades,aritmetico,8,3.26869,True,
 CGMacros-029,quantidades,blocos,8,3.28624,True,
 CGMacros-029,quantidades,aritmetico,9,3.26260,True,
 CGMacros-029,quantidades,blocos,9,3.28461,True,
-CGMacros-029,cardapio,um_ponto,0,4.57150,True,1.00000
-CGMacros-029,cardapio,dois_pontos,0,5.65454,True,1.00000
-CGMacros-029,cardapio,dia,0,5.65454,True,1.00000
-CGMacros-029,cardapio,busca aleatória,0,0.27879,True,0.00066
-CGMacros-029,cardapio,um_ponto,1,5.59002,True,1.00000
-CGMacros-029,cardapio,dois_pontos,1,4.57125,True,1.00000
-CGMacros-029,cardapio,dia,1,5.65454,True,1.00000
-CGMacros-029,cardapio,busca aleatória,1,0.00000,False,0.00000
-CGMacros-029,cardapio,um_ponto,2,4.57150,True,1.00000
-CGMacros-029,cardapio,dois_pontos,2,5.59002,True,1.00000
-CGMacros-029,cardapio,dia,2,5.59002,True,1.00000
-CGMacros-029,cardapio,busca aleatória,2,0.04018,True,0.00017
-CGMacros-029,cardapio,um_ponto,3,4.57150,True,1.00000
-CGMacros-029,cardapio,dois_pontos,3,2.47402,True,1.00000
-CGMacros-029,cardapio,dia,3,5.65454,True,1.00000
-CGMacros-029,cardapio,busca aleatória,3,0.66844,True,0.00033
-CGMacros-029,cardapio,um_ponto,4,5.65454,True,1.00000
-CGMacros-029,cardapio,dois_pontos,4,2.97096,True,1.00000
-CGMacros-029,cardapio,dia,4,5.65454,True,1.00000
-CGMacros-029,cardapio,busca aleatória,4,0.05163,True,0.00033
-CGMacros-029,cardapio,um_ponto,5,4.57150,True,1.00000
-CGMacros-029,cardapio,dois_pontos,5,4.57150,True,1.00000
-CGMacros-029,cardapio,dia,5,5.40240,True,1.00000
-CGMacros-029,cardapio,busca aleatória,5,0.00000,True,0.00050
-CGMacros-029,cardapio,um_ponto,6,2.47402,True,1.00000
-CGMacros-029,cardapio,dois_pontos,6,5.65454,True,1.00000
-CGMacros-029,cardapio,dia,6,5.65454,True,1.00000
-CGMacros-029,cardapio,busca aleatória,6,0.00000,True,0.00017
-CGMacros-029,cardapio,um_ponto,7,4.57150,True,1.00000
-CGMacros-029,cardapio,dois_pontos,7,4.57150,True,1.00000
-CGMacros-029,cardapio,dia,7,5.65454,True,1.00000
-CGMacros-029,cardapio,busca aleatória,7,0.00000,True,0.00033
-CGMacros-029,cardapio,um_ponto,8,4.57150,True,1.00000
-CGMacros-029,cardapio,dois_pontos,8,2.47402,True,1.00000
-CGMacros-029,cardapio,dia,8,5.65454,True,1.00000
-CGMacros-029,cardapio,busca aleatória,8,0.00000,True,0.00017
-CGMacros-029,cardapio,um_ponto,9,4.57150,True,1.00000
-CGMacros-029,cardapio,dois_pontos,9,4.57150,True,1.00000
-CGMacros-029,cardapio,dia,9,4.57150,True,1.00000
-CGMacros-029,cardapio,busca aleatória,9,0.25695,True,0.00033
+CGMacros-029,cardapio,um_ponto,0,2.52412,True,1.00000
+CGMacros-029,cardapio,dois_pontos,0,1.95805,True,1.00000
+CGMacros-029,cardapio,dia,0,6.45178,True,1.00000
+CGMacros-029,cardapio,busca aleatória,0,0.22306,True,0.00099
+CGMacros-029,cardapio,um_ponto,1,3.58408,True,1.00000
+CGMacros-029,cardapio,dois_pontos,1,3.72846,True,1.00000
+CGMacros-029,cardapio,dia,1,4.19067,True,1.00000
+CGMacros-029,cardapio,busca aleatória,1,1.21184,True,0.00149
+CGMacros-029,cardapio,um_ponto,2,6.03414,True,1.00000
+CGMacros-029,cardapio,dois_pontos,2,6.03118,True,1.00000
+CGMacros-029,cardapio,dia,2,2.75933,True,1.00000
+CGMacros-029,cardapio,busca aleatória,2,0.37683,True,0.00149
+CGMacros-029,cardapio,um_ponto,3,6.28307,True,1.00000
+CGMacros-029,cardapio,dois_pontos,3,6.28011,True,1.00000
+CGMacros-029,cardapio,dia,3,2.91369,True,1.00000
+CGMacros-029,cardapio,busca aleatória,3,1.05720,True,0.00132
+CGMacros-029,cardapio,um_ponto,4,2.75933,True,1.00000
+CGMacros-029,cardapio,dois_pontos,4,4.23730,True,1.00000
+CGMacros-029,cardapio,dia,4,5.95161,True,1.00000
+CGMacros-029,cardapio,busca aleatória,4,1.60266,True,0.00083
+CGMacros-029,cardapio,um_ponto,5,4.43219,True,1.00000
+CGMacros-029,cardapio,dois_pontos,5,6.03414,True,1.00000
+CGMacros-029,cardapio,dia,5,6.03118,True,1.00000
+CGMacros-029,cardapio,busca aleatória,5,0.52439,True,0.00149
+CGMacros-029,cardapio,um_ponto,6,6.23272,True,1.00000
+CGMacros-029,cardapio,dois_pontos,6,3.06428,True,1.00000
+CGMacros-029,cardapio,dia,6,3.57736,True,1.00000
+CGMacros-029,cardapio,busca aleatória,6,0.28389,True,0.00083
+CGMacros-029,cardapio,um_ponto,7,6.23272,True,1.00000
+CGMacros-029,cardapio,dois_pontos,7,2.85296,True,1.00000
+CGMacros-029,cardapio,dia,7,5.95457,True,1.00000
+CGMacros-029,cardapio,busca aleatória,7,1.29601,True,0.00083
+CGMacros-029,cardapio,um_ponto,8,2.85296,True,1.00000
+CGMacros-029,cardapio,dois_pontos,8,1.74308,True,1.00000
+CGMacros-029,cardapio,dia,8,2.23773,True,1.00000
+CGMacros-029,cardapio,busca aleatória,8,1.00958,True,0.00182
+CGMacros-029,cardapio,um_ponto,9,6.03414,True,1.00000
+CGMacros-029,cardapio,dois_pontos,9,4.18364,True,1.00000
+CGMacros-029,cardapio,dia,9,6.28011,True,1.00000
+CGMacros-029,cardapio,busca aleatória,9,0.22265,True,0.00050
 CGMacros-030,quantidades,aritmetico,0,3.00629,True,
 CGMacros-030,quantidades,blocos,0,3.03394,True,
 CGMacros-030,quantidades,aritmetico,1,3.01598,True,
@@ -1579,46 +1579,46 @@ CGMacros-030,quantidades,aritmetico,8,3.01520,True,
 CGMacros-030,quantidades,blocos,8,3.03735,True,
 CGMacros-030,quantidades,aritmetico,9,3.01447,True,
 CGMacros-030,quantidades,blocos,9,3.03388,True,
-CGMacros-030,cardapio,um_ponto,0,5.09178,True,1.00000
-CGMacros-030,cardapio,dois_pontos,0,5.09178,True,1.00000
+CGMacros-030,cardapio,um_ponto,0,2.89233,True,1.00000
+CGMacros-030,cardapio,dois_pontos,0,4.11477,True,1.00000
 CGMacros-030,cardapio,dia,0,3.48134,True,1.00000
-CGMacros-030,cardapio,busca aleatória,0,2.49238,True,0.00033
-CGMacros-030,cardapio,um_ponto,1,5.09528,True,1.00000
-CGMacros-030,cardapio,dois_pontos,1,5.09178,True,1.00000
+CGMacros-030,cardapio,busca aleatória,0,0.00000,False,0.00000
+CGMacros-030,cardapio,um_ponto,1,4.11824,True,1.00000
+CGMacros-030,cardapio,dois_pontos,1,4.11477,True,1.00000
 CGMacros-030,cardapio,dia,1,4.11824,True,1.00000
-CGMacros-030,cardapio,busca aleatória,1,0.00000,False,0.00000
-CGMacros-030,cardapio,um_ponto,2,5.09665,True,1.00000
-CGMacros-030,cardapio,dois_pontos,2,4.70585,True,1.00000
-CGMacros-030,cardapio,dia,2,3.87308,True,1.00000
+CGMacros-030,cardapio,busca aleatória,1,2.75034,True,0.00017
+CGMacros-030,cardapio,um_ponto,2,3.87168,True,1.00000
+CGMacros-030,cardapio,dois_pontos,2,5.09528,True,1.00000
+CGMacros-030,cardapio,dia,2,5.09459,True,1.00000
 CGMacros-030,cardapio,busca aleatória,2,0.00000,False,0.00000
-CGMacros-030,cardapio,um_ponto,3,3.48134,True,1.00000
+CGMacros-030,cardapio,um_ponto,3,2.89233,True,1.00000
 CGMacros-030,cardapio,dois_pontos,3,3.48134,True,1.00000
-CGMacros-030,cardapio,dia,3,4.70378,True,1.00000
+CGMacros-030,cardapio,dia,3,2.89233,True,1.00000
 CGMacros-030,cardapio,busca aleatória,3,0.00000,False,0.00000
-CGMacros-030,cardapio,um_ponto,4,5.09525,True,1.00000
-CGMacros-030,cardapio,dois_pontos,4,4.70585,True,1.00000
-CGMacros-030,cardapio,dia,4,5.09665,True,1.00000
+CGMacros-030,cardapio,um_ponto,4,5.09665,True,1.00000
+CGMacros-030,cardapio,dois_pontos,4,5.09528,True,1.00000
+CGMacros-030,cardapio,dia,4,5.09528,True,1.00000
 CGMacros-030,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-030,cardapio,um_ponto,5,4.70585,True,1.00000
-CGMacros-030,cardapio,dois_pontos,5,5.09459,True,1.00000
-CGMacros-030,cardapio,dia,5,5.09528,True,1.00000
+CGMacros-030,cardapio,um_ponto,5,4.11824,True,1.00000
+CGMacros-030,cardapio,dois_pontos,5,5.09178,True,1.00000
+CGMacros-030,cardapio,dia,5,4.11477,True,1.00000
 CGMacros-030,cardapio,busca aleatória,5,0.00000,False,0.00000
-CGMacros-030,cardapio,um_ponto,6,4.70585,True,1.00000
-CGMacros-030,cardapio,dois_pontos,6,4.11477,True,1.00000
+CGMacros-030,cardapio,um_ponto,6,3.48134,True,1.00000
+CGMacros-030,cardapio,dois_pontos,6,5.09178,True,1.00000
 CGMacros-030,cardapio,dia,6,4.11824,True,1.00000
 CGMacros-030,cardapio,busca aleatória,6,0.00000,False,0.00000
 CGMacros-030,cardapio,um_ponto,7,4.70585,True,1.00000
-CGMacros-030,cardapio,dois_pontos,7,4.70378,True,1.00000
-CGMacros-030,cardapio,dia,7,1.72063,True,1.00000
-CGMacros-030,cardapio,busca aleatória,7,0.00000,False,0.00000
-CGMacros-030,cardapio,um_ponto,8,5.09178,True,1.00000
-CGMacros-030,cardapio,dois_pontos,8,4.70378,True,1.00000
+CGMacros-030,cardapio,dois_pontos,7,4.11477,True,1.00000
+CGMacros-030,cardapio,dia,7,5.09178,True,1.00000
+CGMacros-030,cardapio,busca aleatória,7,1.49326,True,0.00017
+CGMacros-030,cardapio,um_ponto,8,4.11477,True,1.00000
+CGMacros-030,cardapio,dois_pontos,8,5.09459,True,1.00000
 CGMacros-030,cardapio,dia,8,4.70378,True,1.00000
 CGMacros-030,cardapio,busca aleatória,8,0.00000,False,0.00000
-CGMacros-030,cardapio,um_ponto,9,2.29073,True,1.00000
-CGMacros-030,cardapio,dois_pontos,9,4.70378,True,1.00000
-CGMacros-030,cardapio,dia,9,4.70378,True,1.00000
-CGMacros-030,cardapio,busca aleatória,9,0.00000,False,0.00000
+CGMacros-030,cardapio,um_ponto,9,5.09459,True,1.00000
+CGMacros-030,cardapio,dois_pontos,9,2.29073,True,1.00000
+CGMacros-030,cardapio,dia,9,5.09459,True,1.00000
+CGMacros-030,cardapio,busca aleatória,9,1.82231,True,0.00017
 CGMacros-031,quantidades,aritmetico,0,0.00000,True,
 CGMacros-031,quantidades,blocos,0,0.00000,True,
 CGMacros-031,quantidades,aritmetico,1,0.00000,True,
@@ -1642,19 +1642,19 @@ CGMacros-031,quantidades,blocos,9,0.00000,True,
 CGMacros-031,cardapio,um_ponto,0,0.00000,True,1.00000
 CGMacros-031,cardapio,dois_pontos,0,0.00000,True,1.00000
 CGMacros-031,cardapio,dia,0,0.00000,True,1.00000
-CGMacros-031,cardapio,busca aleatória,0,0.00000,False,0.00000
+CGMacros-031,cardapio,busca aleatória,0,0.00000,True,0.00033
 CGMacros-031,cardapio,um_ponto,1,0.00000,True,1.00000
 CGMacros-031,cardapio,dois_pontos,1,0.00000,True,1.00000
 CGMacros-031,cardapio,dia,1,0.00000,True,1.00000
-CGMacros-031,cardapio,busca aleatória,1,0.00000,True,0.00017
+CGMacros-031,cardapio,busca aleatória,1,0.00000,False,0.00000
 CGMacros-031,cardapio,um_ponto,2,0.00000,True,1.00000
 CGMacros-031,cardapio,dois_pontos,2,0.00000,True,1.00000
 CGMacros-031,cardapio,dia,2,0.00000,True,1.00000
-CGMacros-031,cardapio,busca aleatória,2,0.00000,False,0.00000
+CGMacros-031,cardapio,busca aleatória,2,0.00000,True,0.00017
 CGMacros-031,cardapio,um_ponto,3,0.00000,True,1.00000
 CGMacros-031,cardapio,dois_pontos,3,0.00000,True,1.00000
 CGMacros-031,cardapio,dia,3,0.00000,True,1.00000
-CGMacros-031,cardapio,busca aleatória,3,0.00000,False,0.00000
+CGMacros-031,cardapio,busca aleatória,3,0.00000,True,0.00050
 CGMacros-031,cardapio,um_ponto,4,0.00000,True,1.00000
 CGMacros-031,cardapio,dois_pontos,4,0.00000,True,1.00000
 CGMacros-031,cardapio,dia,4,0.00000,True,1.00000
@@ -1662,23 +1662,23 @@ CGMacros-031,cardapio,busca aleatória,4,0.00000,False,0.00000
 CGMacros-031,cardapio,um_ponto,5,0.00000,True,1.00000
 CGMacros-031,cardapio,dois_pontos,5,0.00000,True,1.00000
 CGMacros-031,cardapio,dia,5,0.00000,True,1.00000
-CGMacros-031,cardapio,busca aleatória,5,0.00000,False,0.00000
+CGMacros-031,cardapio,busca aleatória,5,0.00000,True,0.00017
 CGMacros-031,cardapio,um_ponto,6,0.00000,True,1.00000
 CGMacros-031,cardapio,dois_pontos,6,0.00000,True,1.00000
 CGMacros-031,cardapio,dia,6,0.00000,True,1.00000
-CGMacros-031,cardapio,busca aleatória,6,0.00000,False,0.00000
+CGMacros-031,cardapio,busca aleatória,6,0.00000,True,0.00017
 CGMacros-031,cardapio,um_ponto,7,0.00000,True,1.00000
 CGMacros-031,cardapio,dois_pontos,7,0.00000,True,1.00000
 CGMacros-031,cardapio,dia,7,0.00000,True,1.00000
-CGMacros-031,cardapio,busca aleatória,7,0.00000,False,0.00000
+CGMacros-031,cardapio,busca aleatória,7,0.00000,True,0.00033
 CGMacros-031,cardapio,um_ponto,8,0.00000,True,1.00000
 CGMacros-031,cardapio,dois_pontos,8,0.00000,True,1.00000
 CGMacros-031,cardapio,dia,8,0.00000,True,1.00000
-CGMacros-031,cardapio,busca aleatória,8,0.00000,False,0.00000
+CGMacros-031,cardapio,busca aleatória,8,0.00000,True,0.00050
 CGMacros-031,cardapio,um_ponto,9,0.00000,True,1.00000
 CGMacros-031,cardapio,dois_pontos,9,0.00000,True,1.00000
 CGMacros-031,cardapio,dia,9,0.00000,True,1.00000
-CGMacros-031,cardapio,busca aleatória,9,0.00000,False,0.00000
+CGMacros-031,cardapio,busca aleatória,9,0.00000,True,0.00017
 CGMacros-032,quantidades,aritmetico,0,0.00000,True,
 CGMacros-032,quantidades,blocos,0,0.00000,True,
 CGMacros-032,quantidades,aritmetico,1,0.00000,True,
@@ -1702,11 +1702,11 @@ CGMacros-032,quantidades,blocos,9,0.00000,True,
 CGMacros-032,cardapio,um_ponto,0,0.00000,True,1.00000
 CGMacros-032,cardapio,dois_pontos,0,0.00000,True,1.00000
 CGMacros-032,cardapio,dia,0,0.00000,True,1.00000
-CGMacros-032,cardapio,busca aleatória,0,0.00000,True,0.00083
+CGMacros-032,cardapio,busca aleatória,0,0.00000,False,0.00000
 CGMacros-032,cardapio,um_ponto,1,0.00000,True,1.00000
 CGMacros-032,cardapio,dois_pontos,1,0.00000,True,1.00000
 CGMacros-032,cardapio,dia,1,0.00000,True,1.00000
-CGMacros-032,cardapio,busca aleatória,1,0.00000,True,0.00050
+CGMacros-032,cardapio,busca aleatória,1,0.00000,False,0.00000
 CGMacros-032,cardapio,um_ponto,2,0.00000,True,1.00000
 CGMacros-032,cardapio,dois_pontos,2,0.00000,True,1.00000
 CGMacros-032,cardapio,dia,2,0.00000,True,1.00000
@@ -1714,11 +1714,11 @@ CGMacros-032,cardapio,busca aleatória,2,0.00000,True,0.00017
 CGMacros-032,cardapio,um_ponto,3,0.00000,True,1.00000
 CGMacros-032,cardapio,dois_pontos,3,0.00000,True,1.00000
 CGMacros-032,cardapio,dia,3,0.00000,True,1.00000
-CGMacros-032,cardapio,busca aleatória,3,0.00000,True,0.00083
+CGMacros-032,cardapio,busca aleatória,3,0.00000,True,0.00033
 CGMacros-032,cardapio,um_ponto,4,0.00000,True,1.00000
 CGMacros-032,cardapio,dois_pontos,4,0.00000,True,1.00000
 CGMacros-032,cardapio,dia,4,0.00000,True,1.00000
-CGMacros-032,cardapio,busca aleatória,4,0.00000,True,0.00033
+CGMacros-032,cardapio,busca aleatória,4,0.00000,True,0.00017
 CGMacros-032,cardapio,um_ponto,5,0.00000,True,1.00000
 CGMacros-032,cardapio,dois_pontos,5,0.00000,True,1.00000
 CGMacros-032,cardapio,dia,5,0.00000,True,1.00000
@@ -1726,7 +1726,7 @@ CGMacros-032,cardapio,busca aleatória,5,0.00000,True,0.00033
 CGMacros-032,cardapio,um_ponto,6,0.00000,True,1.00000
 CGMacros-032,cardapio,dois_pontos,6,0.00000,True,1.00000
 CGMacros-032,cardapio,dia,6,0.00000,True,1.00000
-CGMacros-032,cardapio,busca aleatória,6,0.00000,True,0.00033
+CGMacros-032,cardapio,busca aleatória,6,0.00000,True,0.00017
 CGMacros-032,cardapio,um_ponto,7,0.00000,True,1.00000
 CGMacros-032,cardapio,dois_pontos,7,0.00000,True,1.00000
 CGMacros-032,cardapio,dia,7,0.00000,True,1.00000
@@ -1734,11 +1734,11 @@ CGMacros-032,cardapio,busca aleatória,7,0.00000,True,0.00033
 CGMacros-032,cardapio,um_ponto,8,0.00000,True,1.00000
 CGMacros-032,cardapio,dois_pontos,8,0.00000,True,1.00000
 CGMacros-032,cardapio,dia,8,0.00000,True,1.00000
-CGMacros-032,cardapio,busca aleatória,8,0.00000,False,0.00000
+CGMacros-032,cardapio,busca aleatória,8,0.00000,True,0.00033
 CGMacros-032,cardapio,um_ponto,9,0.00000,True,1.00000
 CGMacros-032,cardapio,dois_pontos,9,0.00000,True,1.00000
 CGMacros-032,cardapio,dia,9,0.00000,True,1.00000
-CGMacros-032,cardapio,busca aleatória,9,0.00000,True,0.00083
+CGMacros-032,cardapio,busca aleatória,9,0.00000,True,0.00033
 CGMacros-033,quantidades,aritmetico,0,3.23201,True,
 CGMacros-033,quantidades,blocos,0,3.25850,True,
 CGMacros-033,quantidades,aritmetico,1,3.23631,True,
@@ -1759,45 +1759,45 @@ CGMacros-033,quantidades,aritmetico,8,3.23812,True,
 CGMacros-033,quantidades,blocos,8,3.25734,True,
 CGMacros-033,quantidades,aritmetico,9,3.21843,True,
 CGMacros-033,quantidades,blocos,9,3.25965,True,
-CGMacros-033,cardapio,um_ponto,0,2.13412,True,1.00000
-CGMacros-033,cardapio,dois_pontos,0,1.87382,True,1.00000
-CGMacros-033,cardapio,dia,0,2.13412,True,1.00000
-CGMacros-033,cardapio,busca aleatória,0,0.65111,True,0.00017
-CGMacros-033,cardapio,um_ponto,1,2.13412,True,1.00000
-CGMacros-033,cardapio,dois_pontos,1,2.13412,True,1.00000
-CGMacros-033,cardapio,dia,1,2.13412,True,1.00000
+CGMacros-033,cardapio,um_ponto,0,1.05000,True,1.00000
+CGMacros-033,cardapio,dois_pontos,0,1.05000,True,1.00000
+CGMacros-033,cardapio,dia,0,1.39613,True,1.00000
+CGMacros-033,cardapio,busca aleatória,0,0.00000,False,0.00000
+CGMacros-033,cardapio,um_ponto,1,1.39613,True,1.00000
+CGMacros-033,cardapio,dois_pontos,1,1.05000,True,1.00000
+CGMacros-033,cardapio,dia,1,1.05000,True,1.00000
 CGMacros-033,cardapio,busca aleatória,1,0.00000,False,0.00000
-CGMacros-033,cardapio,um_ponto,2,1.87382,True,1.00000
-CGMacros-033,cardapio,dois_pontos,2,1.87382,True,1.00000
-CGMacros-033,cardapio,dia,2,2.13412,True,1.00000
+CGMacros-033,cardapio,um_ponto,2,1.90595,True,1.00000
+CGMacros-033,cardapio,dois_pontos,2,1.05000,True,1.00000
+CGMacros-033,cardapio,dia,2,1.05000,True,1.00000
 CGMacros-033,cardapio,busca aleatória,2,0.00000,False,0.00000
-CGMacros-033,cardapio,um_ponto,3,2.13412,True,1.00000
-CGMacros-033,cardapio,dois_pontos,3,2.13412,True,1.00000
-CGMacros-033,cardapio,dia,3,1.87382,True,1.00000
-CGMacros-033,cardapio,busca aleatória,3,0.00000,False,0.00000
-CGMacros-033,cardapio,um_ponto,4,2.13412,True,1.00000
-CGMacros-033,cardapio,dois_pontos,4,2.13412,True,1.00000
-CGMacros-033,cardapio,dia,4,2.13412,True,1.00000
+CGMacros-033,cardapio,um_ponto,3,1.90595,True,1.00000
+CGMacros-033,cardapio,dois_pontos,3,1.05000,True,1.00000
+CGMacros-033,cardapio,dia,3,1.05000,True,1.00000
+CGMacros-033,cardapio,busca aleatória,3,0.00000,True,0.00017
+CGMacros-033,cardapio,um_ponto,4,1.05000,True,1.00000
+CGMacros-033,cardapio,dois_pontos,4,1.05000,True,1.00000
+CGMacros-033,cardapio,dia,4,1.05000,True,1.00000
 CGMacros-033,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-033,cardapio,um_ponto,5,1.87382,True,1.00000
-CGMacros-033,cardapio,dois_pontos,5,1.87382,True,1.00000
-CGMacros-033,cardapio,dia,5,1.87382,True,1.00000
-CGMacros-033,cardapio,busca aleatória,5,0.00000,False,0.00000
-CGMacros-033,cardapio,um_ponto,6,2.13412,True,1.00000
-CGMacros-033,cardapio,dois_pontos,6,2.13412,True,1.00000
-CGMacros-033,cardapio,dia,6,1.38314,True,1.00000
+CGMacros-033,cardapio,um_ponto,5,1.05000,True,1.00000
+CGMacros-033,cardapio,dois_pontos,5,1.05000,True,1.00000
+CGMacros-033,cardapio,dia,5,1.05000,True,1.00000
+CGMacros-033,cardapio,busca aleatória,5,0.14074,True,0.00017
+CGMacros-033,cardapio,um_ponto,6,1.05000,True,1.00000
+CGMacros-033,cardapio,dois_pontos,6,1.05000,True,1.00000
+CGMacros-033,cardapio,dia,6,1.05000,True,1.00000
 CGMacros-033,cardapio,busca aleatória,6,0.00000,False,0.00000
-CGMacros-033,cardapio,um_ponto,7,1.87382,True,1.00000
-CGMacros-033,cardapio,dois_pontos,7,1.87382,True,1.00000
-CGMacros-033,cardapio,dia,7,1.05000,True,1.00000
-CGMacros-033,cardapio,busca aleatória,7,0.00000,False,0.00000
-CGMacros-033,cardapio,um_ponto,8,2.13412,True,1.00000
-CGMacros-033,cardapio,dois_pontos,8,2.13412,True,1.00000
-CGMacros-033,cardapio,dia,8,2.13412,True,1.00000
-CGMacros-033,cardapio,busca aleatória,8,0.00000,True,0.00017
-CGMacros-033,cardapio,um_ponto,9,1.87382,True,1.00000
-CGMacros-033,cardapio,dois_pontos,9,2.13412,True,1.00000
-CGMacros-033,cardapio,dia,9,1.87382,True,1.00000
+CGMacros-033,cardapio,um_ponto,7,1.05000,True,1.00000
+CGMacros-033,cardapio,dois_pontos,7,1.05000,True,1.00000
+CGMacros-033,cardapio,dia,7,1.39613,True,1.00000
+CGMacros-033,cardapio,busca aleatória,7,0.01716,True,0.00017
+CGMacros-033,cardapio,um_ponto,8,1.90595,True,1.00000
+CGMacros-033,cardapio,dois_pontos,8,1.05000,True,1.00000
+CGMacros-033,cardapio,dia,8,1.05000,True,1.00000
+CGMacros-033,cardapio,busca aleatória,8,0.00000,False,0.00000
+CGMacros-033,cardapio,um_ponto,9,1.05000,True,1.00000
+CGMacros-033,cardapio,dois_pontos,9,1.05000,True,1.00000
+CGMacros-033,cardapio,dia,9,1.05000,True,1.00000
 CGMacros-033,cardapio,busca aleatória,9,0.00000,False,0.00000
 CGMacros-034,quantidades,aritmetico,0,0.00000,True,
 CGMacros-034,quantidades,blocos,0,0.00000,True,
@@ -1822,31 +1822,31 @@ CGMacros-034,quantidades,blocos,9,0.00000,True,
 CGMacros-034,cardapio,um_ponto,0,0.00000,True,1.00000
 CGMacros-034,cardapio,dois_pontos,0,0.00000,True,1.00000
 CGMacros-034,cardapio,dia,0,0.00000,True,1.00000
-CGMacros-034,cardapio,busca aleatória,0,0.00000,True,0.00017
+CGMacros-034,cardapio,busca aleatória,0,0.00000,True,0.00033
 CGMacros-034,cardapio,um_ponto,1,0.00000,True,1.00000
 CGMacros-034,cardapio,dois_pontos,1,0.00000,True,1.00000
 CGMacros-034,cardapio,dia,1,0.00000,True,1.00000
-CGMacros-034,cardapio,busca aleatória,1,0.00000,True,0.00017
+CGMacros-034,cardapio,busca aleatória,1,0.00000,True,0.00066
 CGMacros-034,cardapio,um_ponto,2,0.00000,True,1.00000
 CGMacros-034,cardapio,dois_pontos,2,0.00000,True,1.00000
 CGMacros-034,cardapio,dia,2,0.00000,True,1.00000
-CGMacros-034,cardapio,busca aleatória,2,0.00000,True,0.00017
+CGMacros-034,cardapio,busca aleatória,2,0.00000,True,0.00182
 CGMacros-034,cardapio,um_ponto,3,0.00000,True,1.00000
 CGMacros-034,cardapio,dois_pontos,3,0.00000,True,1.00000
 CGMacros-034,cardapio,dia,3,0.00000,True,1.00000
-CGMacros-034,cardapio,busca aleatória,3,0.00000,True,0.00017
+CGMacros-034,cardapio,busca aleatória,3,0.00000,True,0.00149
 CGMacros-034,cardapio,um_ponto,4,0.00000,True,1.00000
 CGMacros-034,cardapio,dois_pontos,4,0.00000,True,1.00000
 CGMacros-034,cardapio,dia,4,0.00000,True,1.00000
-CGMacros-034,cardapio,busca aleatória,4,0.00000,True,0.00017
+CGMacros-034,cardapio,busca aleatória,4,0.00000,True,0.00132
 CGMacros-034,cardapio,um_ponto,5,0.00000,True,1.00000
 CGMacros-034,cardapio,dois_pontos,5,0.00000,True,1.00000
 CGMacros-034,cardapio,dia,5,0.00000,True,1.00000
-CGMacros-034,cardapio,busca aleatória,5,0.00000,True,0.00033
+CGMacros-034,cardapio,busca aleatória,5,0.00000,True,0.00182
 CGMacros-034,cardapio,um_ponto,6,0.00000,True,1.00000
 CGMacros-034,cardapio,dois_pontos,6,0.00000,True,1.00000
 CGMacros-034,cardapio,dia,6,0.00000,True,1.00000
-CGMacros-034,cardapio,busca aleatória,6,0.00000,True,0.00033
+CGMacros-034,cardapio,busca aleatória,6,0.00000,True,0.00083
 CGMacros-034,cardapio,um_ponto,7,0.00000,True,1.00000
 CGMacros-034,cardapio,dois_pontos,7,0.00000,True,1.00000
 CGMacros-034,cardapio,dia,7,0.00000,True,1.00000
@@ -1854,11 +1854,11 @@ CGMacros-034,cardapio,busca aleatória,7,0.00000,True,0.00017
 CGMacros-034,cardapio,um_ponto,8,0.00000,True,1.00000
 CGMacros-034,cardapio,dois_pontos,8,0.00000,True,1.00000
 CGMacros-034,cardapio,dia,8,0.00000,True,1.00000
-CGMacros-034,cardapio,busca aleatória,8,0.00000,True,0.00017
+CGMacros-034,cardapio,busca aleatória,8,0.00000,True,0.00165
 CGMacros-034,cardapio,um_ponto,9,0.00000,True,1.00000
 CGMacros-034,cardapio,dois_pontos,9,0.00000,True,1.00000
 CGMacros-034,cardapio,dia,9,0.00000,True,1.00000
-CGMacros-034,cardapio,busca aleatória,9,0.00000,False,0.00000
+CGMacros-034,cardapio,busca aleatória,9,0.00000,True,0.00182
 CGMacros-035,quantidades,aritmetico,0,1.94771,True,
 CGMacros-035,quantidades,blocos,0,1.95338,True,
 CGMacros-035,quantidades,aritmetico,1,1.94381,True,
@@ -1879,45 +1879,45 @@ CGMacros-035,quantidades,aritmetico,8,1.94340,True,
 CGMacros-035,quantidades,blocos,8,1.94978,True,
 CGMacros-035,quantidades,aritmetico,9,1.94497,True,
 CGMacros-035,quantidades,blocos,9,1.94881,True,
-CGMacros-035,cardapio,um_ponto,0,1.05000,True,1.00000
-CGMacros-035,cardapio,dois_pontos,0,1.05000,True,1.00000
+CGMacros-035,cardapio,um_ponto,0,4.51798,True,1.00000
+CGMacros-035,cardapio,dois_pontos,0,4.51798,True,1.00000
 CGMacros-035,cardapio,dia,0,1.05000,True,1.00000
-CGMacros-035,cardapio,busca aleatória,0,0.00000,True,0.00017
+CGMacros-035,cardapio,busca aleatória,0,0.00000,False,0.00000
 CGMacros-035,cardapio,um_ponto,1,1.05000,True,1.00000
-CGMacros-035,cardapio,dois_pontos,1,1.05000,True,1.00000
-CGMacros-035,cardapio,dia,1,1.05000,True,1.00000
+CGMacros-035,cardapio,dois_pontos,1,2.45238,True,1.00000
+CGMacros-035,cardapio,dia,1,2.45238,True,1.00000
 CGMacros-035,cardapio,busca aleatória,1,0.00000,False,0.00000
 CGMacros-035,cardapio,um_ponto,2,1.05000,True,1.00000
 CGMacros-035,cardapio,dois_pontos,2,1.05000,True,1.00000
-CGMacros-035,cardapio,dia,2,1.05000,True,1.00000
-CGMacros-035,cardapio,busca aleatória,2,0.62667,True,0.00017
-CGMacros-035,cardapio,um_ponto,3,1.05000,True,1.00000
+CGMacros-035,cardapio,dia,2,5.45049,True,1.00000
+CGMacros-035,cardapio,busca aleatória,2,0.00000,False,0.00000
+CGMacros-035,cardapio,um_ponto,3,2.45238,True,1.00000
 CGMacros-035,cardapio,dois_pontos,3,1.05000,True,1.00000
-CGMacros-035,cardapio,dia,3,1.05000,True,1.00000
+CGMacros-035,cardapio,dia,3,2.45238,True,1.00000
 CGMacros-035,cardapio,busca aleatória,3,0.00000,False,0.00000
 CGMacros-035,cardapio,um_ponto,4,1.05000,True,1.00000
 CGMacros-035,cardapio,dois_pontos,4,1.05000,True,1.00000
-CGMacros-035,cardapio,dia,4,1.05000,True,1.00000
+CGMacros-035,cardapio,dia,4,4.51798,True,1.00000
 CGMacros-035,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-035,cardapio,um_ponto,5,1.05000,True,1.00000
+CGMacros-035,cardapio,um_ponto,5,4.51798,True,1.00000
 CGMacros-035,cardapio,dois_pontos,5,1.05000,True,1.00000
-CGMacros-035,cardapio,dia,5,1.05000,True,1.00000
+CGMacros-035,cardapio,dia,5,4.51798,True,1.00000
 CGMacros-035,cardapio,busca aleatória,5,0.00000,False,0.00000
-CGMacros-035,cardapio,um_ponto,6,1.05000,True,1.00000
-CGMacros-035,cardapio,dois_pontos,6,1.05000,True,1.00000
+CGMacros-035,cardapio,um_ponto,6,4.51798,True,1.00000
+CGMacros-035,cardapio,dois_pontos,6,4.51798,True,1.00000
 CGMacros-035,cardapio,dia,6,1.05000,True,1.00000
 CGMacros-035,cardapio,busca aleatória,6,0.00000,False,0.00000
-CGMacros-035,cardapio,um_ponto,7,1.05000,True,1.00000
+CGMacros-035,cardapio,um_ponto,7,4.51798,True,1.00000
 CGMacros-035,cardapio,dois_pontos,7,1.05000,True,1.00000
-CGMacros-035,cardapio,dia,7,1.05000,True,1.00000
-CGMacros-035,cardapio,busca aleatória,7,0.54333,True,0.00017
-CGMacros-035,cardapio,um_ponto,8,1.05000,True,1.00000
-CGMacros-035,cardapio,dois_pontos,8,1.05000,True,1.00000
-CGMacros-035,cardapio,dia,8,1.05000,True,1.00000
+CGMacros-035,cardapio,dia,7,4.51798,True,1.00000
+CGMacros-035,cardapio,busca aleatória,7,1.89144,True,0.00017
+CGMacros-035,cardapio,um_ponto,8,4.51798,True,1.00000
+CGMacros-035,cardapio,dois_pontos,8,2.45238,True,1.00000
+CGMacros-035,cardapio,dia,8,2.45238,True,1.00000
 CGMacros-035,cardapio,busca aleatória,8,0.00000,False,0.00000
-CGMacros-035,cardapio,um_ponto,9,1.05000,True,1.00000
+CGMacros-035,cardapio,um_ponto,9,5.45049,True,1.00000
 CGMacros-035,cardapio,dois_pontos,9,1.05000,True,1.00000
-CGMacros-035,cardapio,dia,9,1.05000,True,1.00000
+CGMacros-035,cardapio,dia,9,2.45238,True,1.00000
 CGMacros-035,cardapio,busca aleatória,9,0.00000,False,0.00000
 CGMacros-036,quantidades,aritmetico,0,3.07227,True,
 CGMacros-036,quantidades,blocos,0,3.23431,True,
@@ -1939,46 +1939,46 @@ CGMacros-036,quantidades,aritmetico,8,3.08674,True,
 CGMacros-036,quantidades,blocos,8,3.23875,True,
 CGMacros-036,quantidades,aritmetico,9,3.20531,True,
 CGMacros-036,quantidades,blocos,9,3.23401,True,
-CGMacros-036,cardapio,um_ponto,0,4.65230,True,1.00000
-CGMacros-036,cardapio,dois_pontos,0,4.65230,True,1.00000
-CGMacros-036,cardapio,dia,0,4.65230,True,1.00000
-CGMacros-036,cardapio,busca aleatória,0,0.12565,True,0.00050
-CGMacros-036,cardapio,um_ponto,1,4.65230,True,1.00000
-CGMacros-036,cardapio,dois_pontos,1,4.65230,True,1.00000
-CGMacros-036,cardapio,dia,1,4.65230,True,1.00000
-CGMacros-036,cardapio,busca aleatória,1,1.43579,True,0.00116
-CGMacros-036,cardapio,um_ponto,2,4.65230,True,1.00000
-CGMacros-036,cardapio,dois_pontos,2,4.65230,True,1.00000
-CGMacros-036,cardapio,dia,2,4.65230,True,1.00000
-CGMacros-036,cardapio,busca aleatória,2,0.98110,True,0.00083
-CGMacros-036,cardapio,um_ponto,3,4.65230,True,1.00000
-CGMacros-036,cardapio,dois_pontos,3,4.65230,True,1.00000
-CGMacros-036,cardapio,dia,3,4.65230,True,1.00000
-CGMacros-036,cardapio,busca aleatória,3,0.00000,True,0.00050
-CGMacros-036,cardapio,um_ponto,4,4.65230,True,1.00000
-CGMacros-036,cardapio,dois_pontos,4,4.65230,True,1.00000
-CGMacros-036,cardapio,dia,4,4.65230,True,1.00000
-CGMacros-036,cardapio,busca aleatória,4,0.77179,True,0.00116
-CGMacros-036,cardapio,um_ponto,5,4.65230,True,1.00000
-CGMacros-036,cardapio,dois_pontos,5,4.65230,True,1.00000
-CGMacros-036,cardapio,dia,5,4.65230,True,1.00000
-CGMacros-036,cardapio,busca aleatória,5,0.41410,True,0.00066
-CGMacros-036,cardapio,um_ponto,6,4.65230,True,1.00000
-CGMacros-036,cardapio,dois_pontos,6,4.65230,True,1.00000
-CGMacros-036,cardapio,dia,6,4.65230,True,1.00000
-CGMacros-036,cardapio,busca aleatória,6,0.42625,True,0.00083
-CGMacros-036,cardapio,um_ponto,7,4.65230,True,1.00000
-CGMacros-036,cardapio,dois_pontos,7,4.65230,True,1.00000
-CGMacros-036,cardapio,dia,7,4.65230,True,1.00000
-CGMacros-036,cardapio,busca aleatória,7,1.17808,True,0.00149
-CGMacros-036,cardapio,um_ponto,8,4.65230,True,1.00000
-CGMacros-036,cardapio,dois_pontos,8,4.65230,True,1.00000
-CGMacros-036,cardapio,dia,8,4.65230,True,1.00000
-CGMacros-036,cardapio,busca aleatória,8,0.60397,True,0.00033
-CGMacros-036,cardapio,um_ponto,9,4.65230,True,1.00000
-CGMacros-036,cardapio,dois_pontos,9,4.65230,True,1.00000
-CGMacros-036,cardapio,dia,9,4.65230,True,1.00000
-CGMacros-036,cardapio,busca aleatória,9,0.74039,True,0.00083
+CGMacros-036,cardapio,um_ponto,0,6.21675,True,1.00000
+CGMacros-036,cardapio,dois_pontos,0,6.70799,True,1.00000
+CGMacros-036,cardapio,dia,0,6.21675,True,1.00000
+CGMacros-036,cardapio,busca aleatória,0,0.00000,False,0.00000
+CGMacros-036,cardapio,um_ponto,1,6.73985,True,1.00000
+CGMacros-036,cardapio,dois_pontos,1,6.70799,True,1.00000
+CGMacros-036,cardapio,dia,1,6.91497,True,1.00000
+CGMacros-036,cardapio,busca aleatória,1,0.00000,False,0.00000
+CGMacros-036,cardapio,um_ponto,2,6.88135,True,1.00000
+CGMacros-036,cardapio,dois_pontos,2,6.21675,True,1.00000
+CGMacros-036,cardapio,dia,2,6.73985,True,1.00000
+CGMacros-036,cardapio,busca aleatória,2,0.00000,False,0.00000
+CGMacros-036,cardapio,um_ponto,3,6.41189,True,1.00000
+CGMacros-036,cardapio,dois_pontos,3,6.73985,True,1.00000
+CGMacros-036,cardapio,dia,3,6.21675,True,1.00000
+CGMacros-036,cardapio,busca aleatória,3,1.40930,True,0.00017
+CGMacros-036,cardapio,um_ponto,4,6.41189,True,1.00000
+CGMacros-036,cardapio,dois_pontos,4,6.89291,True,1.00000
+CGMacros-036,cardapio,dia,4,6.21675,True,1.00000
+CGMacros-036,cardapio,busca aleatória,4,0.00000,False,0.00000
+CGMacros-036,cardapio,um_ponto,5,6.70799,True,1.00000
+CGMacros-036,cardapio,dois_pontos,5,6.70799,True,1.00000
+CGMacros-036,cardapio,dia,5,6.89291,True,1.00000
+CGMacros-036,cardapio,busca aleatória,5,0.00000,False,0.00000
+CGMacros-036,cardapio,um_ponto,6,6.42828,True,1.00000
+CGMacros-036,cardapio,dois_pontos,6,6.88135,True,1.00000
+CGMacros-036,cardapio,dia,6,6.89780,True,1.00000
+CGMacros-036,cardapio,busca aleatória,6,0.00000,False,0.00000
+CGMacros-036,cardapio,um_ponto,7,6.21675,True,1.00000
+CGMacros-036,cardapio,dois_pontos,7,6.21675,True,1.00000
+CGMacros-036,cardapio,dia,7,6.21675,True,1.00000
+CGMacros-036,cardapio,busca aleatória,7,2.07957,True,0.00017
+CGMacros-036,cardapio,um_ponto,8,6.70799,True,1.00000
+CGMacros-036,cardapio,dois_pontos,8,6.42828,True,1.00000
+CGMacros-036,cardapio,dia,8,6.73985,True,1.00000
+CGMacros-036,cardapio,busca aleatória,8,0.00000,False,0.00000
+CGMacros-036,cardapio,um_ponto,9,6.21675,True,1.00000
+CGMacros-036,cardapio,dois_pontos,9,6.70799,True,1.00000
+CGMacros-036,cardapio,dia,9,6.70799,True,1.00000
+CGMacros-036,cardapio,busca aleatória,9,0.00000,False,0.00000
 CGMacros-038,quantidades,aritmetico,0,3.20966,True,
 CGMacros-038,quantidades,blocos,0,3.27663,True,
 CGMacros-038,quantidades,aritmetico,1,3.22414,True,
@@ -1999,45 +1999,45 @@ CGMacros-038,quantidades,aritmetico,8,3.21377,True,
 CGMacros-038,quantidades,blocos,8,3.27501,True,
 CGMacros-038,quantidades,aritmetico,9,3.24710,True,
 CGMacros-038,quantidades,blocos,9,3.27200,True,
-CGMacros-038,cardapio,um_ponto,0,2.70660,True,1.00000
-CGMacros-038,cardapio,dois_pontos,0,1.77285,True,1.00000
-CGMacros-038,cardapio,dia,0,1.05000,True,1.00000
-CGMacros-038,cardapio,busca aleatória,0,0.00000,True,0.00017
-CGMacros-038,cardapio,um_ponto,1,1.05000,True,1.00000
-CGMacros-038,cardapio,dois_pontos,1,3.44921,True,1.00000
-CGMacros-038,cardapio,dia,1,1.77285,True,1.00000
+CGMacros-038,cardapio,um_ponto,0,1.84266,True,1.00000
+CGMacros-038,cardapio,dois_pontos,0,1.05000,True,1.00000
+CGMacros-038,cardapio,dia,0,5.42667,True,1.00000
+CGMacros-038,cardapio,busca aleatória,0,1.09980,True,0.00017
+CGMacros-038,cardapio,um_ponto,1,3.01018,True,1.00000
+CGMacros-038,cardapio,dois_pontos,1,5.90109,True,1.00000
+CGMacros-038,cardapio,dia,1,3.01018,True,1.00000
 CGMacros-038,cardapio,busca aleatória,1,0.00000,False,0.00000
-CGMacros-038,cardapio,um_ponto,2,2.83755,True,1.00000
-CGMacros-038,cardapio,dois_pontos,2,2.83755,True,1.00000
-CGMacros-038,cardapio,dia,2,2.83755,True,1.00000
+CGMacros-038,cardapio,um_ponto,2,1.05000,True,1.00000
+CGMacros-038,cardapio,dois_pontos,2,5.27623,True,1.00000
+CGMacros-038,cardapio,dia,2,6.01490,True,1.00000
 CGMacros-038,cardapio,busca aleatória,2,0.00000,False,0.00000
-CGMacros-038,cardapio,um_ponto,3,2.83755,True,1.00000
-CGMacros-038,cardapio,dois_pontos,3,1.77285,True,1.00000
-CGMacros-038,cardapio,dia,3,1.35073,True,1.00000
+CGMacros-038,cardapio,um_ponto,3,5.42667,True,1.00000
+CGMacros-038,cardapio,dois_pontos,3,1.05000,True,1.00000
+CGMacros-038,cardapio,dia,3,6.05586,True,1.00000
 CGMacros-038,cardapio,busca aleatória,3,0.00000,False,0.00000
-CGMacros-038,cardapio,um_ponto,4,2.01859,True,1.00000
-CGMacros-038,cardapio,dois_pontos,4,1.05000,True,1.00000
-CGMacros-038,cardapio,dia,4,2.83755,True,1.00000
+CGMacros-038,cardapio,um_ponto,4,3.32508,True,1.00000
+CGMacros-038,cardapio,dois_pontos,4,5.09294,True,1.00000
+CGMacros-038,cardapio,dia,4,1.05000,True,1.00000
 CGMacros-038,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-038,cardapio,um_ponto,5,1.77285,True,1.00000
-CGMacros-038,cardapio,dois_pontos,5,2.83755,True,1.00000
-CGMacros-038,cardapio,dia,5,1.05000,True,1.00000
+CGMacros-038,cardapio,um_ponto,5,1.05000,True,1.00000
+CGMacros-038,cardapio,dois_pontos,5,1.05000,True,1.00000
+CGMacros-038,cardapio,dia,5,1.84266,True,1.00000
 CGMacros-038,cardapio,busca aleatória,5,0.00000,False,0.00000
-CGMacros-038,cardapio,um_ponto,6,2.83755,True,1.00000
-CGMacros-038,cardapio,dois_pontos,6,2.83755,True,1.00000
-CGMacros-038,cardapio,dia,6,1.17161,True,1.00000
+CGMacros-038,cardapio,um_ponto,6,5.42667,True,1.00000
+CGMacros-038,cardapio,dois_pontos,6,1.05000,True,1.00000
+CGMacros-038,cardapio,dia,6,5.08090,True,1.00000
 CGMacros-038,cardapio,busca aleatória,6,0.00000,False,0.00000
-CGMacros-038,cardapio,um_ponto,7,1.05000,True,1.00000
-CGMacros-038,cardapio,dois_pontos,7,1.05000,True,1.00000
+CGMacros-038,cardapio,um_ponto,7,3.01018,True,1.00000
+CGMacros-038,cardapio,dois_pontos,7,5.42667,True,1.00000
 CGMacros-038,cardapio,dia,7,1.05000,True,1.00000
 CGMacros-038,cardapio,busca aleatória,7,0.00000,False,0.00000
-CGMacros-038,cardapio,um_ponto,8,1.77285,True,1.00000
-CGMacros-038,cardapio,dois_pontos,8,1.77285,True,1.00000
-CGMacros-038,cardapio,dia,8,2.83755,True,1.00000
+CGMacros-038,cardapio,um_ponto,8,5.25837,True,1.00000
+CGMacros-038,cardapio,dois_pontos,8,1.05000,True,1.00000
+CGMacros-038,cardapio,dia,8,5.09294,True,1.00000
 CGMacros-038,cardapio,busca aleatória,8,0.00000,False,0.00000
-CGMacros-038,cardapio,um_ponto,9,2.83755,True,1.00000
-CGMacros-038,cardapio,dois_pontos,9,1.77285,True,1.00000
-CGMacros-038,cardapio,dia,9,2.83755,True,1.00000
+CGMacros-038,cardapio,um_ponto,9,1.05000,True,1.00000
+CGMacros-038,cardapio,dois_pontos,9,2.75178,True,1.00000
+CGMacros-038,cardapio,dia,9,1.05000,True,1.00000
 CGMacros-038,cardapio,busca aleatória,9,0.00000,False,0.00000
 CGMacros-039,quantidades,aritmetico,0,3.24727,True,
 CGMacros-039,quantidades,blocos,0,3.26745,True,
@@ -2059,45 +2059,45 @@ CGMacros-039,quantidades,aritmetico,8,3.21572,True,
 CGMacros-039,quantidades,blocos,8,3.26963,True,
 CGMacros-039,quantidades,aritmetico,9,3.24741,True,
 CGMacros-039,quantidades,blocos,9,3.27496,True,
-CGMacros-039,cardapio,um_ponto,0,4.30261,True,1.00000
-CGMacros-039,cardapio,dois_pontos,0,7.65201,True,1.00000
-CGMacros-039,cardapio,dia,0,7.65201,True,1.00000
-CGMacros-039,cardapio,busca aleatória,0,0.00000,False,0.00000
-CGMacros-039,cardapio,um_ponto,1,5.56259,True,1.00000
-CGMacros-039,cardapio,dois_pontos,1,4.30261,True,1.00000
-CGMacros-039,cardapio,dia,1,7.65201,True,1.00000
-CGMacros-039,cardapio,busca aleatória,1,0.00000,True,0.00033
-CGMacros-039,cardapio,um_ponto,2,7.65201,True,1.00000
-CGMacros-039,cardapio,dois_pontos,2,7.65201,True,1.00000
-CGMacros-039,cardapio,dia,2,5.56259,True,1.00000
+CGMacros-039,cardapio,um_ponto,0,4.50560,True,1.00000
+CGMacros-039,cardapio,dois_pontos,0,1.52341,True,1.00000
+CGMacros-039,cardapio,dia,0,2.69775,True,1.00000
+CGMacros-039,cardapio,busca aleatória,0,1.67256,True,0.00033
+CGMacros-039,cardapio,um_ponto,1,4.48300,True,1.00000
+CGMacros-039,cardapio,dois_pontos,1,1.52341,True,1.00000
+CGMacros-039,cardapio,dia,1,1.52341,True,1.00000
+CGMacros-039,cardapio,busca aleatória,1,0.00000,False,0.00000
+CGMacros-039,cardapio,um_ponto,2,1.52341,True,1.00000
+CGMacros-039,cardapio,dois_pontos,2,1.52341,True,1.00000
+CGMacros-039,cardapio,dia,2,2.63981,True,1.00000
 CGMacros-039,cardapio,busca aleatória,2,0.00000,False,0.00000
-CGMacros-039,cardapio,um_ponto,3,4.30261,True,1.00000
-CGMacros-039,cardapio,dois_pontos,3,5.56259,True,1.00000
-CGMacros-039,cardapio,dia,3,4.30261,True,1.00000
-CGMacros-039,cardapio,busca aleatória,3,2.32041,True,0.00017
-CGMacros-039,cardapio,um_ponto,4,7.65201,True,1.00000
-CGMacros-039,cardapio,dois_pontos,4,7.65201,True,1.00000
-CGMacros-039,cardapio,dia,4,7.65201,True,1.00000
+CGMacros-039,cardapio,um_ponto,3,4.33675,True,1.00000
+CGMacros-039,cardapio,dois_pontos,3,4.46883,True,1.00000
+CGMacros-039,cardapio,dia,3,4.31319,True,1.00000
+CGMacros-039,cardapio,busca aleatória,3,0.35427,True,0.00033
+CGMacros-039,cardapio,um_ponto,4,5.43702,True,1.00000
+CGMacros-039,cardapio,dois_pontos,4,1.52341,True,1.00000
+CGMacros-039,cardapio,dia,4,1.52341,True,1.00000
 CGMacros-039,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-039,cardapio,um_ponto,5,5.56259,True,1.00000
-CGMacros-039,cardapio,dois_pontos,5,4.30261,True,1.00000
-CGMacros-039,cardapio,dia,5,7.65201,True,1.00000
+CGMacros-039,cardapio,um_ponto,5,4.73652,True,1.00000
+CGMacros-039,cardapio,dois_pontos,5,5.43814,True,1.00000
+CGMacros-039,cardapio,dia,5,1.52341,True,1.00000
 CGMacros-039,cardapio,busca aleatória,5,0.00000,False,0.00000
-CGMacros-039,cardapio,um_ponto,6,4.30261,True,1.00000
-CGMacros-039,cardapio,dois_pontos,6,7.65201,True,1.00000
-CGMacros-039,cardapio,dia,6,7.65201,True,1.00000
-CGMacros-039,cardapio,busca aleatória,6,0.00000,False,0.00000
-CGMacros-039,cardapio,um_ponto,7,4.30261,True,1.00000
-CGMacros-039,cardapio,dois_pontos,7,4.30261,True,1.00000
-CGMacros-039,cardapio,dia,7,5.56259,True,1.00000
+CGMacros-039,cardapio,um_ponto,6,5.35211,True,1.00000
+CGMacros-039,cardapio,dois_pontos,6,5.74291,True,1.00000
+CGMacros-039,cardapio,dia,6,3.00972,True,1.00000
+CGMacros-039,cardapio,busca aleatória,6,0.06118,True,0.00017
+CGMacros-039,cardapio,um_ponto,7,1.52341,True,1.00000
+CGMacros-039,cardapio,dois_pontos,7,2.45036,True,1.00000
+CGMacros-039,cardapio,dia,7,3.94408,True,1.00000
 CGMacros-039,cardapio,busca aleatória,7,0.00000,False,0.00000
-CGMacros-039,cardapio,um_ponto,8,4.30261,True,1.00000
-CGMacros-039,cardapio,dois_pontos,8,4.30261,True,1.00000
-CGMacros-039,cardapio,dia,8,5.56259,True,1.00000
-CGMacros-039,cardapio,busca aleatória,8,0.00000,False,0.00000
-CGMacros-039,cardapio,um_ponto,9,8.78955,True,1.00000
-CGMacros-039,cardapio,dois_pontos,9,7.65201,True,1.00000
-CGMacros-039,cardapio,dia,9,7.31378,True,1.00000
+CGMacros-039,cardapio,um_ponto,8,6.51911,True,1.00000
+CGMacros-039,cardapio,dois_pontos,8,3.68529,True,1.00000
+CGMacros-039,cardapio,dia,8,3.55833,True,1.00000
+CGMacros-039,cardapio,busca aleatória,8,0.11251,True,0.00017
+CGMacros-039,cardapio,um_ponto,9,3.85537,True,1.00000
+CGMacros-039,cardapio,dois_pontos,9,2.63186,True,1.00000
+CGMacros-039,cardapio,dia,9,3.85537,True,1.00000
 CGMacros-039,cardapio,busca aleatória,9,0.00000,False,0.00000
 CGMacros-041,quantidades,aritmetico,0,3.26982,True,
 CGMacros-041,quantidades,blocos,0,3.29348,True,
@@ -2119,46 +2119,46 @@ CGMacros-041,quantidades,aritmetico,8,3.27382,True,
 CGMacros-041,quantidades,blocos,8,3.29623,True,
 CGMacros-041,quantidades,aritmetico,9,3.27525,True,
 CGMacros-041,quantidades,blocos,9,3.29203,True,
-CGMacros-041,cardapio,um_ponto,0,8.16206,True,1.00000
-CGMacros-041,cardapio,dois_pontos,0,7.74481,True,1.00000
-CGMacros-041,cardapio,dia,0,8.06998,True,1.00000
-CGMacros-041,cardapio,busca aleatória,0,0.97791,True,0.00033
-CGMacros-041,cardapio,um_ponto,1,8.49921,True,1.00000
-CGMacros-041,cardapio,dois_pontos,1,8.64109,True,1.00000
-CGMacros-041,cardapio,dia,1,8.71233,True,1.00000
-CGMacros-041,cardapio,busca aleatória,1,0.00000,False,0.00000
-CGMacros-041,cardapio,um_ponto,2,8.41749,True,1.00000
-CGMacros-041,cardapio,dois_pontos,2,8.94816,True,1.00000
-CGMacros-041,cardapio,dia,2,8.77811,True,1.00000
-CGMacros-041,cardapio,busca aleatória,2,0.90483,True,0.00017
-CGMacros-041,cardapio,um_ponto,3,8.33989,True,1.00000
-CGMacros-041,cardapio,dois_pontos,3,8.49561,True,1.00000
-CGMacros-041,cardapio,dia,3,8.49554,True,1.00000
-CGMacros-041,cardapio,busca aleatória,3,0.77416,True,0.00050
-CGMacros-041,cardapio,um_ponto,4,7.54369,True,1.00000
-CGMacros-041,cardapio,dois_pontos,4,7.88180,True,1.00000
-CGMacros-041,cardapio,dia,4,8.40710,True,1.00000
-CGMacros-041,cardapio,busca aleatória,4,0.00000,True,0.00017
-CGMacros-041,cardapio,um_ponto,5,8.23147,True,1.00000
-CGMacros-041,cardapio,dois_pontos,5,7.57833,True,1.00000
-CGMacros-041,cardapio,dia,5,8.34059,True,1.00000
-CGMacros-041,cardapio,busca aleatória,5,0.86913,True,0.00033
-CGMacros-041,cardapio,um_ponto,6,8.53993,True,1.00000
-CGMacros-041,cardapio,dois_pontos,6,8.48236,True,1.00000
-CGMacros-041,cardapio,dia,6,8.46349,True,1.00000
-CGMacros-041,cardapio,busca aleatória,6,1.51478,True,0.00033
-CGMacros-041,cardapio,um_ponto,7,7.79755,True,1.00000
-CGMacros-041,cardapio,dois_pontos,7,8.16206,True,1.00000
-CGMacros-041,cardapio,dia,7,8.07184,True,1.00000
-CGMacros-041,cardapio,busca aleatória,7,0.82443,True,0.00033
-CGMacros-041,cardapio,um_ponto,8,8.82170,True,1.00000
-CGMacros-041,cardapio,dois_pontos,8,8.26879,True,1.00000
-CGMacros-041,cardapio,dia,8,8.33802,True,1.00000
-CGMacros-041,cardapio,busca aleatória,8,2.16724,True,0.00116
-CGMacros-041,cardapio,um_ponto,9,8.40900,True,1.00000
-CGMacros-041,cardapio,dois_pontos,9,8.49190,True,1.00000
-CGMacros-041,cardapio,dia,9,8.62199,True,1.00000
-CGMacros-041,cardapio,busca aleatória,9,0.29622,True,0.00066
+CGMacros-041,cardapio,um_ponto,0,8.35061,True,1.00000
+CGMacros-041,cardapio,dois_pontos,0,7.45139,True,1.00000
+CGMacros-041,cardapio,dia,0,6.22482,True,1.00000
+CGMacros-041,cardapio,busca aleatória,0,2.21449,True,0.00116
+CGMacros-041,cardapio,um_ponto,1,7.53705,True,1.00000
+CGMacros-041,cardapio,dois_pontos,1,6.07840,True,1.00000
+CGMacros-041,cardapio,dia,1,7.70540,True,1.00000
+CGMacros-041,cardapio,busca aleatória,1,1.62911,True,0.00083
+CGMacros-041,cardapio,um_ponto,2,7.98677,True,1.00000
+CGMacros-041,cardapio,dois_pontos,2,8.25968,True,1.00000
+CGMacros-041,cardapio,dia,2,7.86733,True,1.00000
+CGMacros-041,cardapio,busca aleatória,2,1.18640,True,0.00116
+CGMacros-041,cardapio,um_ponto,3,7.99492,True,1.00000
+CGMacros-041,cardapio,dois_pontos,3,8.00994,True,1.00000
+CGMacros-041,cardapio,dia,3,7.34248,True,1.00000
+CGMacros-041,cardapio,busca aleatória,3,1.56616,True,0.00149
+CGMacros-041,cardapio,um_ponto,4,6.77020,True,1.00000
+CGMacros-041,cardapio,dois_pontos,4,8.67717,True,1.00000
+CGMacros-041,cardapio,dia,4,6.94539,True,1.00000
+CGMacros-041,cardapio,busca aleatória,4,0.94945,True,0.00099
+CGMacros-041,cardapio,um_ponto,5,8.15264,True,1.00000
+CGMacros-041,cardapio,dois_pontos,5,7.69030,True,1.00000
+CGMacros-041,cardapio,dia,5,6.60278,True,1.00000
+CGMacros-041,cardapio,busca aleatória,5,1.20970,True,0.00083
+CGMacros-041,cardapio,um_ponto,6,8.52482,True,1.00000
+CGMacros-041,cardapio,dois_pontos,6,7.71442,True,1.00000
+CGMacros-041,cardapio,dia,6,7.59367,True,1.00000
+CGMacros-041,cardapio,busca aleatória,6,1.28616,True,0.00099
+CGMacros-041,cardapio,um_ponto,7,5.96026,True,1.00000
+CGMacros-041,cardapio,dois_pontos,7,8.28403,True,1.00000
+CGMacros-041,cardapio,dia,7,6.66774,True,1.00000
+CGMacros-041,cardapio,busca aleatória,7,1.24243,True,0.00116
+CGMacros-041,cardapio,um_ponto,8,5.35892,True,1.00000
+CGMacros-041,cardapio,dois_pontos,8,6.99226,True,1.00000
+CGMacros-041,cardapio,dia,8,7.64474,True,1.00000
+CGMacros-041,cardapio,busca aleatória,8,0.99667,True,0.00132
+CGMacros-041,cardapio,um_ponto,9,6.28262,True,1.00000
+CGMacros-041,cardapio,dois_pontos,9,8.59015,True,1.00000
+CGMacros-041,cardapio,dia,9,8.39668,True,1.00000
+CGMacros-041,cardapio,busca aleatória,9,2.15867,True,0.00182
 CGMacros-042,quantidades,aritmetico,0,1.44876,True,
 CGMacros-042,quantidades,blocos,0,1.45027,True,
 CGMacros-042,quantidades,aritmetico,1,1.44900,True,
@@ -2182,7 +2182,7 @@ CGMacros-042,quantidades,blocos,9,1.44993,True,
 CGMacros-042,cardapio,um_ponto,0,1.05000,True,1.00000
 CGMacros-042,cardapio,dois_pontos,0,1.05000,True,1.00000
 CGMacros-042,cardapio,dia,0,1.05000,True,1.00000
-CGMacros-042,cardapio,busca aleatória,0,0.70667,True,0.00033
+CGMacros-042,cardapio,busca aleatória,0,0.00000,False,0.00000
 CGMacros-042,cardapio,um_ponto,1,1.05000,True,1.00000
 CGMacros-042,cardapio,dois_pontos,1,1.05000,True,1.00000
 CGMacros-042,cardapio,dia,1,1.05000,True,1.00000
@@ -2194,31 +2194,31 @@ CGMacros-042,cardapio,busca aleatória,2,0.00000,False,0.00000
 CGMacros-042,cardapio,um_ponto,3,1.05000,True,1.00000
 CGMacros-042,cardapio,dois_pontos,3,1.05000,True,1.00000
 CGMacros-042,cardapio,dia,3,1.05000,True,1.00000
-CGMacros-042,cardapio,busca aleatória,3,0.71333,True,0.00050
+CGMacros-042,cardapio,busca aleatória,3,0.00000,False,0.00000
 CGMacros-042,cardapio,um_ponto,4,1.05000,True,1.00000
 CGMacros-042,cardapio,dois_pontos,4,1.05000,True,1.00000
 CGMacros-042,cardapio,dia,4,1.05000,True,1.00000
-CGMacros-042,cardapio,busca aleatória,4,0.48444,True,0.00017
+CGMacros-042,cardapio,busca aleatória,4,0.82111,True,0.00017
 CGMacros-042,cardapio,um_ponto,5,1.05000,True,1.00000
 CGMacros-042,cardapio,dois_pontos,5,1.05000,True,1.00000
 CGMacros-042,cardapio,dia,5,1.05000,True,1.00000
-CGMacros-042,cardapio,busca aleatória,5,0.71333,True,0.00017
+CGMacros-042,cardapio,busca aleatória,5,0.00000,False,0.00000
 CGMacros-042,cardapio,um_ponto,6,1.05000,True,1.00000
 CGMacros-042,cardapio,dois_pontos,6,1.05000,True,1.00000
 CGMacros-042,cardapio,dia,6,1.05000,True,1.00000
-CGMacros-042,cardapio,busca aleatória,6,0.82444,True,0.00017
+CGMacros-042,cardapio,busca aleatória,6,0.82111,True,0.00017
 CGMacros-042,cardapio,um_ponto,7,1.05000,True,1.00000
 CGMacros-042,cardapio,dois_pontos,7,1.05000,True,1.00000
 CGMacros-042,cardapio,dia,7,1.05000,True,1.00000
-CGMacros-042,cardapio,busca aleatória,7,0.93556,True,0.00033
+CGMacros-042,cardapio,busca aleatória,7,0.00000,False,0.00000
 CGMacros-042,cardapio,um_ponto,8,1.05000,True,1.00000
 CGMacros-042,cardapio,dois_pontos,8,1.05000,True,1.00000
 CGMacros-042,cardapio,dia,8,1.05000,True,1.00000
-CGMacros-042,cardapio,busca aleatória,8,0.93556,True,0.00050
+CGMacros-042,cardapio,busca aleatória,8,0.00000,False,0.00000
 CGMacros-042,cardapio,um_ponto,9,1.05000,True,1.00000
 CGMacros-042,cardapio,dois_pontos,9,1.05000,True,1.00000
 CGMacros-042,cardapio,dia,9,1.05000,True,1.00000
-CGMacros-042,cardapio,busca aleatória,9,0.71000,True,0.00017
+CGMacros-042,cardapio,busca aleatória,9,0.00000,False,0.00000
 CGMacros-043,quantidades,aritmetico,0,0.00000,True,
 CGMacros-043,quantidades,blocos,0,0.00000,True,
 CGMacros-043,quantidades,aritmetico,1,0.00000,True,
@@ -2239,46 +2239,46 @@ CGMacros-043,quantidades,aritmetico,8,0.00000,True,
 CGMacros-043,quantidades,blocos,8,0.00000,True,
 CGMacros-043,quantidades,aritmetico,9,0.00000,True,
 CGMacros-043,quantidades,blocos,9,0.00000,True,
-CGMacros-043,cardapio,um_ponto,0,0.00000,True,1.00000
-CGMacros-043,cardapio,dois_pontos,0,0.00000,True,1.00000
-CGMacros-043,cardapio,dia,0,0.00000,True,1.00000
-CGMacros-043,cardapio,busca aleatória,0,0.00000,True,0.00033
-CGMacros-043,cardapio,um_ponto,1,0.00000,True,1.00000
-CGMacros-043,cardapio,dois_pontos,1,0.00000,True,1.00000
-CGMacros-043,cardapio,dia,1,0.00000,True,1.00000
-CGMacros-043,cardapio,busca aleatória,1,0.00000,False,0.00000
-CGMacros-043,cardapio,um_ponto,2,0.00000,True,1.00000
-CGMacros-043,cardapio,dois_pontos,2,0.00000,True,1.00000
-CGMacros-043,cardapio,dia,2,0.00000,True,1.00000
-CGMacros-043,cardapio,busca aleatória,2,0.00000,False,0.00000
-CGMacros-043,cardapio,um_ponto,3,0.00000,True,1.00000
-CGMacros-043,cardapio,dois_pontos,3,0.00000,True,1.00000
-CGMacros-043,cardapio,dia,3,0.00000,True,1.00000
-CGMacros-043,cardapio,busca aleatória,3,0.00000,True,0.00017
-CGMacros-043,cardapio,um_ponto,4,0.00000,True,1.00000
-CGMacros-043,cardapio,dois_pontos,4,0.00000,True,1.00000
-CGMacros-043,cardapio,dia,4,0.00000,True,1.00000
-CGMacros-043,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-043,cardapio,um_ponto,5,0.00000,True,1.00000
-CGMacros-043,cardapio,dois_pontos,5,0.00000,True,1.00000
-CGMacros-043,cardapio,dia,5,0.00000,True,1.00000
-CGMacros-043,cardapio,busca aleatória,5,0.00000,True,0.00033
-CGMacros-043,cardapio,um_ponto,6,0.00000,True,1.00000
-CGMacros-043,cardapio,dois_pontos,6,0.00000,True,1.00000
-CGMacros-043,cardapio,dia,6,0.00000,True,1.00000
-CGMacros-043,cardapio,busca aleatória,6,0.00000,True,0.00033
-CGMacros-043,cardapio,um_ponto,7,0.00000,True,1.00000
-CGMacros-043,cardapio,dois_pontos,7,0.00000,True,1.00000
-CGMacros-043,cardapio,dia,7,0.00000,True,1.00000
-CGMacros-043,cardapio,busca aleatória,7,0.00000,True,0.00033
-CGMacros-043,cardapio,um_ponto,8,0.00000,True,1.00000
-CGMacros-043,cardapio,dois_pontos,8,0.00000,True,1.00000
-CGMacros-043,cardapio,dia,8,0.00000,True,1.00000
-CGMacros-043,cardapio,busca aleatória,8,0.00000,True,0.00033
-CGMacros-043,cardapio,um_ponto,9,0.00000,True,1.00000
-CGMacros-043,cardapio,dois_pontos,9,0.00000,True,1.00000
-CGMacros-043,cardapio,dia,9,0.00000,True,1.00000
-CGMacros-043,cardapio,busca aleatória,9,0.00000,True,0.00033
+CGMacros-043,cardapio,um_ponto,0,0.38544,True,1.00000
+CGMacros-043,cardapio,dois_pontos,0,0.38544,True,1.00000
+CGMacros-043,cardapio,dia,0,0.38544,True,1.00000
+CGMacros-043,cardapio,busca aleatória,0,0.10570,True,0.00099
+CGMacros-043,cardapio,um_ponto,1,0.38544,True,1.00000
+CGMacros-043,cardapio,dois_pontos,1,0.38544,True,1.00000
+CGMacros-043,cardapio,dia,1,0.38544,True,1.00000
+CGMacros-043,cardapio,busca aleatória,1,0.07086,True,0.00017
+CGMacros-043,cardapio,um_ponto,2,0.38544,True,1.00000
+CGMacros-043,cardapio,dois_pontos,2,0.38544,True,1.00000
+CGMacros-043,cardapio,dia,2,0.38544,True,1.00000
+CGMacros-043,cardapio,busca aleatória,2,0.08914,True,0.00050
+CGMacros-043,cardapio,um_ponto,3,0.38544,True,1.00000
+CGMacros-043,cardapio,dois_pontos,3,0.38544,True,1.00000
+CGMacros-043,cardapio,dia,3,0.38544,True,1.00000
+CGMacros-043,cardapio,busca aleatória,3,0.10295,True,0.00083
+CGMacros-043,cardapio,um_ponto,4,0.38544,True,1.00000
+CGMacros-043,cardapio,dois_pontos,4,0.38544,True,1.00000
+CGMacros-043,cardapio,dia,4,0.38544,True,1.00000
+CGMacros-043,cardapio,busca aleatória,4,0.01528,True,0.00033
+CGMacros-043,cardapio,um_ponto,5,0.38544,True,1.00000
+CGMacros-043,cardapio,dois_pontos,5,0.38544,True,1.00000
+CGMacros-043,cardapio,dia,5,0.38544,True,1.00000
+CGMacros-043,cardapio,busca aleatória,5,0.08674,True,0.00083
+CGMacros-043,cardapio,um_ponto,6,0.38544,True,1.00000
+CGMacros-043,cardapio,dois_pontos,6,0.38544,True,1.00000
+CGMacros-043,cardapio,dia,6,0.38544,True,1.00000
+CGMacros-043,cardapio,busca aleatória,6,0.07344,True,0.00050
+CGMacros-043,cardapio,um_ponto,7,0.38544,True,1.00000
+CGMacros-043,cardapio,dois_pontos,7,0.38544,True,1.00000
+CGMacros-043,cardapio,dia,7,0.38544,True,1.00000
+CGMacros-043,cardapio,busca aleatória,7,0.08582,True,0.00050
+CGMacros-043,cardapio,um_ponto,8,0.38544,True,1.00000
+CGMacros-043,cardapio,dois_pontos,8,0.38544,True,1.00000
+CGMacros-043,cardapio,dia,8,0.38544,True,1.00000
+CGMacros-043,cardapio,busca aleatória,8,0.10167,True,0.00099
+CGMacros-043,cardapio,um_ponto,9,0.38544,True,1.00000
+CGMacros-043,cardapio,dois_pontos,9,0.38544,True,1.00000
+CGMacros-043,cardapio,dia,9,0.38544,True,1.00000
+CGMacros-043,cardapio,busca aleatória,9,0.06578,True,0.00066
 CGMacros-044,quantidades,aritmetico,0,3.26860,True,
 CGMacros-044,quantidades,blocos,0,3.29069,True,
 CGMacros-044,quantidades,aritmetico,1,3.23879,True,
@@ -2299,46 +2299,46 @@ CGMacros-044,quantidades,aritmetico,8,3.24522,True,
 CGMacros-044,quantidades,blocos,8,3.28733,True,
 CGMacros-044,quantidades,aritmetico,9,3.26817,True,
 CGMacros-044,quantidades,blocos,9,3.27982,True,
-CGMacros-044,cardapio,um_ponto,0,7.45548,True,1.00000
-CGMacros-044,cardapio,dois_pontos,0,7.74275,True,1.00000
-CGMacros-044,cardapio,dia,0,7.45841,True,1.00000
+CGMacros-044,cardapio,um_ponto,0,7.86687,True,1.00000
+CGMacros-044,cardapio,dois_pontos,0,7.80236,True,1.00000
+CGMacros-044,cardapio,dia,0,6.44115,True,1.00000
 CGMacros-044,cardapio,busca aleatória,0,0.00000,False,0.00000
-CGMacros-044,cardapio,um_ponto,1,7.07814,True,1.00000
-CGMacros-044,cardapio,dois_pontos,1,7.35845,True,1.00000
-CGMacros-044,cardapio,dia,1,7.00660,True,1.00000
+CGMacros-044,cardapio,um_ponto,1,6.50589,True,1.00000
+CGMacros-044,cardapio,dois_pontos,1,6.57686,True,1.00000
+CGMacros-044,cardapio,dia,1,6.44101,True,1.00000
 CGMacros-044,cardapio,busca aleatória,1,0.00000,False,0.00000
-CGMacros-044,cardapio,um_ponto,2,8.07535,True,1.00000
-CGMacros-044,cardapio,dois_pontos,2,6.51928,True,1.00000
-CGMacros-044,cardapio,dia,2,6.10666,True,1.00000
-CGMacros-044,cardapio,busca aleatória,2,0.00000,False,0.00000
-CGMacros-044,cardapio,um_ponto,3,8.53251,True,1.00000
-CGMacros-044,cardapio,dois_pontos,3,7.81359,True,1.00000
-CGMacros-044,cardapio,dia,3,8.16461,True,1.00000
-CGMacros-044,cardapio,busca aleatória,3,0.00000,False,0.00000
-CGMacros-044,cardapio,um_ponto,4,6.59555,True,1.00000
-CGMacros-044,cardapio,dois_pontos,4,6.10657,True,1.00000
-CGMacros-044,cardapio,dia,4,6.10657,True,1.00000
+CGMacros-044,cardapio,um_ponto,2,7.77287,True,1.00000
+CGMacros-044,cardapio,dois_pontos,2,6.44202,True,1.00000
+CGMacros-044,cardapio,dia,2,6.33975,True,1.00000
+CGMacros-044,cardapio,busca aleatória,2,0.00000,True,0.00017
+CGMacros-044,cardapio,um_ponto,3,6.50392,True,1.00000
+CGMacros-044,cardapio,dois_pontos,3,6.60762,True,1.00000
+CGMacros-044,cardapio,dia,3,7.76540,True,1.00000
+CGMacros-044,cardapio,busca aleatória,3,0.00000,True,0.00050
+CGMacros-044,cardapio,um_ponto,4,6.49919,True,1.00000
+CGMacros-044,cardapio,dois_pontos,4,6.44123,True,1.00000
+CGMacros-044,cardapio,dia,4,6.33975,True,1.00000
 CGMacros-044,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-044,cardapio,um_ponto,5,5.11907,True,1.00000
-CGMacros-044,cardapio,dois_pontos,5,7.33289,True,1.00000
-CGMacros-044,cardapio,dia,5,7.33672,True,1.00000
-CGMacros-044,cardapio,busca aleatória,5,1.71254,True,0.00017
-CGMacros-044,cardapio,um_ponto,6,4.37665,True,1.00000
-CGMacros-044,cardapio,dois_pontos,6,8.22251,True,1.00000
-CGMacros-044,cardapio,dia,6,7.42335,True,1.00000
-CGMacros-044,cardapio,busca aleatória,6,1.30028,True,0.00033
-CGMacros-044,cardapio,um_ponto,7,7.80935,True,1.00000
-CGMacros-044,cardapio,dois_pontos,7,7.10441,True,1.00000
-CGMacros-044,cardapio,dia,7,8.29773,True,1.00000
-CGMacros-044,cardapio,busca aleatória,7,0.00000,False,0.00000
-CGMacros-044,cardapio,um_ponto,8,6.70665,True,1.00000
-CGMacros-044,cardapio,dois_pontos,8,7.12811,True,1.00000
-CGMacros-044,cardapio,dia,8,8.16962,True,1.00000
+CGMacros-044,cardapio,um_ponto,5,6.44115,True,1.00000
+CGMacros-044,cardapio,dois_pontos,5,6.44123,True,1.00000
+CGMacros-044,cardapio,dia,5,6.44049,True,1.00000
+CGMacros-044,cardapio,busca aleatória,5,0.07403,True,0.00050
+CGMacros-044,cardapio,um_ponto,6,6.60762,True,1.00000
+CGMacros-044,cardapio,dois_pontos,6,7.89829,True,1.00000
+CGMacros-044,cardapio,dia,6,6.44115,True,1.00000
+CGMacros-044,cardapio,busca aleatória,6,0.40730,True,0.00033
+CGMacros-044,cardapio,um_ponto,7,7.75323,True,1.00000
+CGMacros-044,cardapio,dois_pontos,7,6.90468,True,1.00000
+CGMacros-044,cardapio,dia,7,6.44537,True,1.00000
+CGMacros-044,cardapio,busca aleatória,7,0.14958,True,0.00050
+CGMacros-044,cardapio,um_ponto,8,6.98002,True,1.00000
+CGMacros-044,cardapio,dois_pontos,8,6.44069,True,1.00000
+CGMacros-044,cardapio,dia,8,7.80258,True,1.00000
 CGMacros-044,cardapio,busca aleatória,8,0.00000,False,0.00000
-CGMacros-044,cardapio,um_ponto,9,7.47479,True,1.00000
-CGMacros-044,cardapio,dois_pontos,9,7.27992,True,1.00000
-CGMacros-044,cardapio,dia,9,4.30335,True,1.00000
-CGMacros-044,cardapio,busca aleatória,9,0.00000,False,0.00000
+CGMacros-044,cardapio,um_ponto,9,6.43752,True,1.00000
+CGMacros-044,cardapio,dois_pontos,9,6.44123,True,1.00000
+CGMacros-044,cardapio,dia,9,7.89656,True,1.00000
+CGMacros-044,cardapio,busca aleatória,9,0.10701,True,0.00033
 CGMacros-045,quantidades,aritmetico,0,3.25052,True,
 CGMacros-045,quantidades,blocos,0,3.29243,True,
 CGMacros-045,quantidades,aritmetico,1,3.26435,True,
@@ -2359,46 +2359,46 @@ CGMacros-045,quantidades,aritmetico,8,3.24825,True,
 CGMacros-045,quantidades,blocos,8,3.29359,True,
 CGMacros-045,quantidades,aritmetico,9,3.28159,True,
 CGMacros-045,quantidades,blocos,9,3.29016,True,
-CGMacros-045,cardapio,um_ponto,0,1.05000,True,1.00000
-CGMacros-045,cardapio,dois_pontos,0,1.05000,True,1.00000
-CGMacros-045,cardapio,dia,0,1.05000,True,1.00000
-CGMacros-045,cardapio,busca aleatória,0,0.00000,False,0.00000
-CGMacros-045,cardapio,um_ponto,1,1.05000,True,1.00000
-CGMacros-045,cardapio,dois_pontos,1,1.05000,True,1.00000
-CGMacros-045,cardapio,dia,1,1.05000,True,1.00000
-CGMacros-045,cardapio,busca aleatória,1,0.00000,False,0.00000
-CGMacros-045,cardapio,um_ponto,2,1.05000,True,1.00000
-CGMacros-045,cardapio,dois_pontos,2,1.05000,True,1.00000
-CGMacros-045,cardapio,dia,2,1.05000,True,1.00000
-CGMacros-045,cardapio,busca aleatória,2,0.00000,False,0.00000
-CGMacros-045,cardapio,um_ponto,3,1.05000,True,1.00000
-CGMacros-045,cardapio,dois_pontos,3,1.05000,True,1.00000
-CGMacros-045,cardapio,dia,3,1.05000,True,1.00000
+CGMacros-045,cardapio,um_ponto,0,2.08480,True,1.00000
+CGMacros-045,cardapio,dois_pontos,0,4.63766,True,1.00000
+CGMacros-045,cardapio,dia,0,2.08480,True,1.00000
+CGMacros-045,cardapio,busca aleatória,0,0.00000,True,0.00017
+CGMacros-045,cardapio,um_ponto,1,2.08480,True,1.00000
+CGMacros-045,cardapio,dois_pontos,1,2.08480,True,1.00000
+CGMacros-045,cardapio,dia,1,3.81240,True,1.00000
+CGMacros-045,cardapio,busca aleatória,1,0.17043,True,0.00033
+CGMacros-045,cardapio,um_ponto,2,2.08480,True,1.00000
+CGMacros-045,cardapio,dois_pontos,2,2.08480,True,1.00000
+CGMacros-045,cardapio,dia,2,2.08480,True,1.00000
+CGMacros-045,cardapio,busca aleatória,2,0.00000,True,0.00033
+CGMacros-045,cardapio,um_ponto,3,2.08480,True,1.00000
+CGMacros-045,cardapio,dois_pontos,3,5.12662,True,1.00000
+CGMacros-045,cardapio,dia,3,2.08480,True,1.00000
 CGMacros-045,cardapio,busca aleatória,3,0.00000,False,0.00000
-CGMacros-045,cardapio,um_ponto,4,1.05000,True,1.00000
-CGMacros-045,cardapio,dois_pontos,4,1.05000,True,1.00000
-CGMacros-045,cardapio,dia,4,1.05000,True,1.00000
+CGMacros-045,cardapio,um_ponto,4,2.08480,True,1.00000
+CGMacros-045,cardapio,dois_pontos,4,2.08480,True,1.00000
+CGMacros-045,cardapio,dia,4,2.08480,True,1.00000
 CGMacros-045,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-045,cardapio,um_ponto,5,1.05000,True,1.00000
-CGMacros-045,cardapio,dois_pontos,5,1.05000,True,1.00000
-CGMacros-045,cardapio,dia,5,1.05000,True,1.00000
-CGMacros-045,cardapio,busca aleatória,5,0.00000,False,0.00000
-CGMacros-045,cardapio,um_ponto,6,1.05000,True,1.00000
-CGMacros-045,cardapio,dois_pontos,6,1.05000,True,1.00000
-CGMacros-045,cardapio,dia,6,1.05000,True,1.00000
-CGMacros-045,cardapio,busca aleatória,6,0.00000,False,0.00000
-CGMacros-045,cardapio,um_ponto,7,1.05000,True,1.00000
-CGMacros-045,cardapio,dois_pontos,7,1.05000,True,1.00000
-CGMacros-045,cardapio,dia,7,1.05000,True,1.00000
+CGMacros-045,cardapio,um_ponto,5,2.08480,True,1.00000
+CGMacros-045,cardapio,dois_pontos,5,2.08480,True,1.00000
+CGMacros-045,cardapio,dia,5,2.08480,True,1.00000
+CGMacros-045,cardapio,busca aleatória,5,0.00000,True,0.00017
+CGMacros-045,cardapio,um_ponto,6,5.12662,True,1.00000
+CGMacros-045,cardapio,dois_pontos,6,2.72337,True,1.00000
+CGMacros-045,cardapio,dia,6,3.25481,True,1.00000
+CGMacros-045,cardapio,busca aleatória,6,0.89118,True,0.00017
+CGMacros-045,cardapio,um_ponto,7,2.08480,True,1.00000
+CGMacros-045,cardapio,dois_pontos,7,2.72337,True,1.00000
+CGMacros-045,cardapio,dia,7,2.08480,True,1.00000
 CGMacros-045,cardapio,busca aleatória,7,0.00000,False,0.00000
-CGMacros-045,cardapio,um_ponto,8,1.05000,True,1.00000
-CGMacros-045,cardapio,dois_pontos,8,1.05000,True,1.00000
-CGMacros-045,cardapio,dia,8,1.05000,True,1.00000
-CGMacros-045,cardapio,busca aleatória,8,0.00000,False,0.00000
-CGMacros-045,cardapio,um_ponto,9,1.05000,True,1.00000
-CGMacros-045,cardapio,dois_pontos,9,1.05000,True,1.00000
-CGMacros-045,cardapio,dia,9,1.05000,True,1.00000
-CGMacros-045,cardapio,busca aleatória,9,0.00000,False,0.00000
+CGMacros-045,cardapio,um_ponto,8,2.08480,True,1.00000
+CGMacros-045,cardapio,dois_pontos,8,2.08480,True,1.00000
+CGMacros-045,cardapio,dia,8,2.08480,True,1.00000
+CGMacros-045,cardapio,busca aleatória,8,0.00000,True,0.00017
+CGMacros-045,cardapio,um_ponto,9,2.08480,True,1.00000
+CGMacros-045,cardapio,dois_pontos,9,2.08480,True,1.00000
+CGMacros-045,cardapio,dia,9,2.08480,True,1.00000
+CGMacros-045,cardapio,busca aleatória,9,0.80502,True,0.00050
 CGMacros-046,quantidades,aritmetico,0,3.26935,True,
 CGMacros-046,quantidades,blocos,0,3.28768,True,
 CGMacros-046,quantidades,aritmetico,1,3.19082,True,
@@ -2419,45 +2419,45 @@ CGMacros-046,quantidades,aritmetico,8,3.26811,True,
 CGMacros-046,quantidades,blocos,8,3.29053,True,
 CGMacros-046,quantidades,aritmetico,9,3.27410,True,
 CGMacros-046,quantidades,blocos,9,3.28788,True,
-CGMacros-046,cardapio,um_ponto,0,7.99169,True,1.00000
-CGMacros-046,cardapio,dois_pontos,0,7.72349,True,1.00000
-CGMacros-046,cardapio,dia,0,7.72349,True,1.00000
+CGMacros-046,cardapio,um_ponto,0,5.05694,True,1.00000
+CGMacros-046,cardapio,dois_pontos,0,6.05375,True,1.00000
+CGMacros-046,cardapio,dia,0,2.65106,True,1.00000
 CGMacros-046,cardapio,busca aleatória,0,0.00000,False,0.00000
-CGMacros-046,cardapio,um_ponto,1,7.72349,True,1.00000
-CGMacros-046,cardapio,dois_pontos,1,7.72349,True,1.00000
-CGMacros-046,cardapio,dia,1,7.72349,True,1.00000
+CGMacros-046,cardapio,um_ponto,1,5.71226,True,1.00000
+CGMacros-046,cardapio,dois_pontos,1,2.65106,True,1.00000
+CGMacros-046,cardapio,dia,1,2.64661,True,1.00000
 CGMacros-046,cardapio,busca aleatória,1,0.00000,False,0.00000
-CGMacros-046,cardapio,um_ponto,2,7.99169,True,1.00000
-CGMacros-046,cardapio,dois_pontos,2,7.72349,True,1.00000
-CGMacros-046,cardapio,dia,2,7.72349,True,1.00000
+CGMacros-046,cardapio,um_ponto,2,5.53718,True,1.00000
+CGMacros-046,cardapio,dois_pontos,2,5.53718,True,1.00000
+CGMacros-046,cardapio,dia,2,2.65106,True,1.00000
 CGMacros-046,cardapio,busca aleatória,2,0.00000,False,0.00000
-CGMacros-046,cardapio,um_ponto,3,7.99169,True,1.00000
-CGMacros-046,cardapio,dois_pontos,3,7.72349,True,1.00000
-CGMacros-046,cardapio,dia,3,7.72349,True,1.00000
-CGMacros-046,cardapio,busca aleatória,3,0.00000,False,0.00000
-CGMacros-046,cardapio,um_ponto,4,7.72349,True,1.00000
-CGMacros-046,cardapio,dois_pontos,4,7.72349,True,1.00000
-CGMacros-046,cardapio,dia,4,7.72349,True,1.00000
+CGMacros-046,cardapio,um_ponto,3,2.75989,True,1.00000
+CGMacros-046,cardapio,dois_pontos,3,5.32923,True,1.00000
+CGMacros-046,cardapio,dia,3,1.84253,True,1.00000
+CGMacros-046,cardapio,busca aleatória,3,0.00000,True,0.00017
+CGMacros-046,cardapio,um_ponto,4,6.05306,True,1.00000
+CGMacros-046,cardapio,dois_pontos,4,4.99830,True,1.00000
+CGMacros-046,cardapio,dia,4,6.32719,True,1.00000
 CGMacros-046,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-046,cardapio,um_ponto,5,7.72349,True,1.00000
-CGMacros-046,cardapio,dois_pontos,5,7.72349,True,1.00000
-CGMacros-046,cardapio,dia,5,7.72349,True,1.00000
-CGMacros-046,cardapio,busca aleatória,5,0.00000,False,0.00000
-CGMacros-046,cardapio,um_ponto,6,7.99169,True,1.00000
-CGMacros-046,cardapio,dois_pontos,6,7.72349,True,1.00000
-CGMacros-046,cardapio,dia,6,7.72349,True,1.00000
+CGMacros-046,cardapio,um_ponto,5,4.99830,True,1.00000
+CGMacros-046,cardapio,dois_pontos,5,2.64661,True,1.00000
+CGMacros-046,cardapio,dia,5,1.69744,True,1.00000
+CGMacros-046,cardapio,busca aleatória,5,0.00000,True,0.00017
+CGMacros-046,cardapio,um_ponto,6,2.64661,True,1.00000
+CGMacros-046,cardapio,dois_pontos,6,6.32814,True,1.00000
+CGMacros-046,cardapio,dia,6,3.40415,True,1.00000
 CGMacros-046,cardapio,busca aleatória,6,0.00000,False,0.00000
-CGMacros-046,cardapio,um_ponto,7,7.72349,True,1.00000
-CGMacros-046,cardapio,dois_pontos,7,7.72349,True,1.00000
-CGMacros-046,cardapio,dia,7,7.72349,True,1.00000
+CGMacros-046,cardapio,um_ponto,7,3.19062,True,1.00000
+CGMacros-046,cardapio,dois_pontos,7,4.38571,True,1.00000
+CGMacros-046,cardapio,dia,7,4.82436,True,1.00000
 CGMacros-046,cardapio,busca aleatória,7,0.00000,False,0.00000
-CGMacros-046,cardapio,um_ponto,8,7.99169,True,1.00000
-CGMacros-046,cardapio,dois_pontos,8,7.72349,True,1.00000
-CGMacros-046,cardapio,dia,8,7.72349,True,1.00000
+CGMacros-046,cardapio,um_ponto,8,4.27021,True,1.00000
+CGMacros-046,cardapio,dois_pontos,8,2.65106,True,1.00000
+CGMacros-046,cardapio,dia,8,4.16518,True,1.00000
 CGMacros-046,cardapio,busca aleatória,8,0.00000,False,0.00000
-CGMacros-046,cardapio,um_ponto,9,7.72349,True,1.00000
-CGMacros-046,cardapio,dois_pontos,9,7.72349,True,1.00000
-CGMacros-046,cardapio,dia,9,7.72349,True,1.00000
+CGMacros-046,cardapio,um_ponto,9,4.99830,True,1.00000
+CGMacros-046,cardapio,dois_pontos,9,1.69744,True,1.00000
+CGMacros-046,cardapio,dia,9,3.19281,True,1.00000
 CGMacros-046,cardapio,busca aleatória,9,0.00000,False,0.00000
 CGMacros-047,quantidades,aritmetico,0,3.29080,True,
 CGMacros-047,quantidades,blocos,0,3.30076,True,
@@ -2479,46 +2479,46 @@ CGMacros-047,quantidades,aritmetico,8,3.29352,True,
 CGMacros-047,quantidades,blocos,8,3.30840,True,
 CGMacros-047,quantidades,aritmetico,9,3.28970,True,
 CGMacros-047,quantidades,blocos,9,3.30049,True,
-CGMacros-047,cardapio,um_ponto,0,5.89938,True,1.00000
-CGMacros-047,cardapio,dois_pontos,0,4.73868,True,1.00000
-CGMacros-047,cardapio,dia,0,5.90139,True,1.00000
-CGMacros-047,cardapio,busca aleatória,0,1.09511,True,0.00066
-CGMacros-047,cardapio,um_ponto,1,7.35160,True,1.00000
-CGMacros-047,cardapio,dois_pontos,1,7.09655,True,1.00000
-CGMacros-047,cardapio,dia,1,7.35160,True,1.00000
-CGMacros-047,cardapio,busca aleatória,1,0.00000,False,0.00000
-CGMacros-047,cardapio,um_ponto,2,5.65112,True,1.00000
-CGMacros-047,cardapio,dois_pontos,2,5.90249,True,1.00000
-CGMacros-047,cardapio,dia,2,5.39786,True,1.00000
-CGMacros-047,cardapio,busca aleatória,2,0.00000,False,0.00000
-CGMacros-047,cardapio,um_ponto,3,6.30942,True,1.00000
-CGMacros-047,cardapio,dois_pontos,3,5.89938,True,1.00000
-CGMacros-047,cardapio,dia,3,6.87847,True,1.00000
-CGMacros-047,cardapio,busca aleatória,3,0.00000,False,0.00000
-CGMacros-047,cardapio,um_ponto,4,5.76046,True,1.00000
-CGMacros-047,cardapio,dois_pontos,4,5.90330,True,1.00000
-CGMacros-047,cardapio,dia,4,5.90249,True,1.00000
-CGMacros-047,cardapio,busca aleatória,4,1.35984,True,0.00017
-CGMacros-047,cardapio,um_ponto,5,6.08690,True,1.00000
-CGMacros-047,cardapio,dois_pontos,5,6.87336,True,1.00000
-CGMacros-047,cardapio,dia,5,6.30740,True,1.00000
-CGMacros-047,cardapio,busca aleatória,5,0.99053,True,0.00017
-CGMacros-047,cardapio,um_ponto,6,6.28104,True,1.00000
-CGMacros-047,cardapio,dois_pontos,6,5.90139,True,1.00000
-CGMacros-047,cardapio,dia,6,5.90249,True,1.00000
-CGMacros-047,cardapio,busca aleatória,6,1.04774,True,0.00033
-CGMacros-047,cardapio,um_ponto,7,2.54270,True,1.00000
-CGMacros-047,cardapio,dois_pontos,7,4.74133,True,1.00000
-CGMacros-047,cardapio,dia,7,4.73868,True,1.00000
-CGMacros-047,cardapio,busca aleatória,7,0.00000,False,0.00000
-CGMacros-047,cardapio,um_ponto,8,4.74133,True,1.00000
-CGMacros-047,cardapio,dois_pontos,8,6.30942,True,1.00000
-CGMacros-047,cardapio,dia,8,6.87847,True,1.00000
-CGMacros-047,cardapio,busca aleatória,8,2.82059,True,0.00050
-CGMacros-047,cardapio,um_ponto,9,5.90249,True,1.00000
-CGMacros-047,cardapio,dois_pontos,9,5.90226,True,1.00000
-CGMacros-047,cardapio,dia,9,7.09655,True,1.00000
-CGMacros-047,cardapio,busca aleatória,9,0.33726,True,0.00050
+CGMacros-047,cardapio,um_ponto,0,3.84565,True,1.00000
+CGMacros-047,cardapio,dois_pontos,0,5.45036,True,1.00000
+CGMacros-047,cardapio,dia,0,2.38224,True,1.00000
+CGMacros-047,cardapio,busca aleatória,0,0.00000,True,0.00033
+CGMacros-047,cardapio,um_ponto,1,4.44737,True,1.00000
+CGMacros-047,cardapio,dois_pontos,1,3.41100,True,1.00000
+CGMacros-047,cardapio,dia,1,4.79088,True,1.00000
+CGMacros-047,cardapio,busca aleatória,1,0.07535,True,0.00050
+CGMacros-047,cardapio,um_ponto,2,5.68298,True,1.00000
+CGMacros-047,cardapio,dois_pontos,2,3.75490,True,1.00000
+CGMacros-047,cardapio,dia,2,5.18472,True,1.00000
+CGMacros-047,cardapio,busca aleatória,2,1.24690,True,0.00099
+CGMacros-047,cardapio,um_ponto,3,5.10129,True,1.00000
+CGMacros-047,cardapio,dois_pontos,3,3.23666,True,1.00000
+CGMacros-047,cardapio,dia,3,5.45036,True,1.00000
+CGMacros-047,cardapio,busca aleatória,3,0.68273,True,0.00033
+CGMacros-047,cardapio,um_ponto,4,4.79088,True,1.00000
+CGMacros-047,cardapio,dois_pontos,4,3.71452,True,1.00000
+CGMacros-047,cardapio,dia,4,3.23666,True,1.00000
+CGMacros-047,cardapio,busca aleatória,4,1.74235,True,0.00132
+CGMacros-047,cardapio,um_ponto,5,2.38224,True,1.00000
+CGMacros-047,cardapio,dois_pontos,5,2.42592,True,1.00000
+CGMacros-047,cardapio,dia,5,4.19535,True,1.00000
+CGMacros-047,cardapio,busca aleatória,5,0.09210,True,0.00066
+CGMacros-047,cardapio,um_ponto,6,5.10129,True,1.00000
+CGMacros-047,cardapio,dois_pontos,6,4.66819,True,1.00000
+CGMacros-047,cardapio,dia,6,5.45906,True,1.00000
+CGMacros-047,cardapio,busca aleatória,6,0.10975,True,0.00017
+CGMacros-047,cardapio,um_ponto,7,3.23666,True,1.00000
+CGMacros-047,cardapio,dois_pontos,7,5.10129,True,1.00000
+CGMacros-047,cardapio,dia,7,5.59863,True,1.00000
+CGMacros-047,cardapio,busca aleatória,7,1.79138,True,0.00116
+CGMacros-047,cardapio,um_ponto,8,5.72132,True,1.00000
+CGMacros-047,cardapio,dois_pontos,8,3.23666,True,1.00000
+CGMacros-047,cardapio,dia,8,3.23666,True,1.00000
+CGMacros-047,cardapio,busca aleatória,8,1.80055,True,0.00083
+CGMacros-047,cardapio,um_ponto,9,5.23774,True,1.00000
+CGMacros-047,cardapio,dois_pontos,9,5.45036,True,1.00000
+CGMacros-047,cardapio,dia,9,5.59863,True,1.00000
+CGMacros-047,cardapio,busca aleatória,9,0.19649,True,0.00083
 CGMacros-048,quantidades,aritmetico,0,0.00000,True,
 CGMacros-048,quantidades,blocos,0,0.00000,True,
 CGMacros-048,quantidades,aritmetico,1,0.00000,True,
@@ -2550,23 +2550,23 @@ CGMacros-048,cardapio,busca aleatória,1,0.00000,True,0.00033
 CGMacros-048,cardapio,um_ponto,2,0.00000,True,1.00000
 CGMacros-048,cardapio,dois_pontos,2,0.00000,True,1.00000
 CGMacros-048,cardapio,dia,2,0.00000,True,1.00000
-CGMacros-048,cardapio,busca aleatória,2,0.00000,True,0.00050
+CGMacros-048,cardapio,busca aleatória,2,0.00000,True,0.00099
 CGMacros-048,cardapio,um_ponto,3,0.00000,True,1.00000
 CGMacros-048,cardapio,dois_pontos,3,0.00000,True,1.00000
 CGMacros-048,cardapio,dia,3,0.00000,True,1.00000
-CGMacros-048,cardapio,busca aleatória,3,0.00000,False,0.00000
+CGMacros-048,cardapio,busca aleatória,3,0.00000,True,0.00083
 CGMacros-048,cardapio,um_ponto,4,0.00000,True,1.00000
 CGMacros-048,cardapio,dois_pontos,4,0.00000,True,1.00000
 CGMacros-048,cardapio,dia,4,0.00000,True,1.00000
-CGMacros-048,cardapio,busca aleatória,4,0.00000,False,0.00000
+CGMacros-048,cardapio,busca aleatória,4,0.00000,True,0.00017
 CGMacros-048,cardapio,um_ponto,5,0.00000,True,1.00000
 CGMacros-048,cardapio,dois_pontos,5,0.00000,True,1.00000
 CGMacros-048,cardapio,dia,5,0.00000,True,1.00000
-CGMacros-048,cardapio,busca aleatória,5,0.00000,True,0.00017
+CGMacros-048,cardapio,busca aleatória,5,0.00000,True,0.00033
 CGMacros-048,cardapio,um_ponto,6,0.00000,True,1.00000
 CGMacros-048,cardapio,dois_pontos,6,0.00000,True,1.00000
 CGMacros-048,cardapio,dia,6,0.00000,True,1.00000
-CGMacros-048,cardapio,busca aleatória,6,0.00000,False,0.00000
+CGMacros-048,cardapio,busca aleatória,6,0.00000,True,0.00050
 CGMacros-048,cardapio,um_ponto,7,0.00000,True,1.00000
 CGMacros-048,cardapio,dois_pontos,7,0.00000,True,1.00000
 CGMacros-048,cardapio,dia,7,0.00000,True,1.00000
@@ -2574,7 +2574,7 @@ CGMacros-048,cardapio,busca aleatória,7,0.00000,False,0.00000
 CGMacros-048,cardapio,um_ponto,8,0.00000,True,1.00000
 CGMacros-048,cardapio,dois_pontos,8,0.00000,True,1.00000
 CGMacros-048,cardapio,dia,8,0.00000,True,1.00000
-CGMacros-048,cardapio,busca aleatória,8,0.00000,True,0.00066
+CGMacros-048,cardapio,busca aleatória,8,0.00000,True,0.00132
 CGMacros-048,cardapio,um_ponto,9,0.00000,True,1.00000
 CGMacros-048,cardapio,dois_pontos,9,0.00000,True,1.00000
 CGMacros-048,cardapio,dia,9,0.00000,True,1.00000
@@ -2599,43 +2599,43 @@ CGMacros-049,quantidades,aritmetico,8,3.26684,True,
 CGMacros-049,quantidades,blocos,8,3.29706,True,
 CGMacros-049,quantidades,aritmetico,9,3.27349,True,
 CGMacros-049,quantidades,blocos,9,3.28945,True,
-CGMacros-049,cardapio,um_ponto,0,1.05000,True,1.00000
-CGMacros-049,cardapio,dois_pontos,0,1.05000,True,1.00000
-CGMacros-049,cardapio,dia,0,1.05000,True,1.00000
-CGMacros-049,cardapio,busca aleatória,0,0.00000,True,0.00017
-CGMacros-049,cardapio,um_ponto,1,1.05000,True,1.00000
-CGMacros-049,cardapio,dois_pontos,1,1.05000,True,1.00000
-CGMacros-049,cardapio,dia,1,1.05000,True,1.00000
-CGMacros-049,cardapio,busca aleatória,1,0.00000,False,0.00000
-CGMacros-049,cardapio,um_ponto,2,1.05000,True,1.00000
-CGMacros-049,cardapio,dois_pontos,2,1.05000,True,1.00000
-CGMacros-049,cardapio,dia,2,1.05000,True,1.00000
-CGMacros-049,cardapio,busca aleatória,2,0.00000,False,0.00000
-CGMacros-049,cardapio,um_ponto,3,1.05000,True,1.00000
-CGMacros-049,cardapio,dois_pontos,3,1.05000,True,1.00000
-CGMacros-049,cardapio,dia,3,1.05000,True,1.00000
-CGMacros-049,cardapio,busca aleatória,3,0.00000,False,0.00000
-CGMacros-049,cardapio,um_ponto,4,1.05000,True,1.00000
-CGMacros-049,cardapio,dois_pontos,4,1.05000,True,1.00000
-CGMacros-049,cardapio,dia,4,1.05000,True,1.00000
-CGMacros-049,cardapio,busca aleatória,4,0.00000,False,0.00000
-CGMacros-049,cardapio,um_ponto,5,1.05000,True,1.00000
-CGMacros-049,cardapio,dois_pontos,5,1.05000,True,1.00000
-CGMacros-049,cardapio,dia,5,1.05000,True,1.00000
-CGMacros-049,cardapio,busca aleatória,5,0.00000,False,0.00000
-CGMacros-049,cardapio,um_ponto,6,1.05000,True,1.00000
-CGMacros-049,cardapio,dois_pontos,6,1.05000,True,1.00000
-CGMacros-049,cardapio,dia,6,1.05000,True,1.00000
-CGMacros-049,cardapio,busca aleatória,6,0.00000,False,0.00000
-CGMacros-049,cardapio,um_ponto,7,1.05000,True,1.00000
-CGMacros-049,cardapio,dois_pontos,7,1.05000,True,1.00000
-CGMacros-049,cardapio,dia,7,1.05000,True,1.00000
-CGMacros-049,cardapio,busca aleatória,7,0.00000,False,0.00000
-CGMacros-049,cardapio,um_ponto,8,1.05000,True,1.00000
-CGMacros-049,cardapio,dois_pontos,8,1.05000,True,1.00000
-CGMacros-049,cardapio,dia,8,1.05000,True,1.00000
-CGMacros-049,cardapio,busca aleatória,8,0.00000,False,0.00000
-CGMacros-049,cardapio,um_ponto,9,1.05000,True,1.00000
-CGMacros-049,cardapio,dois_pontos,9,1.05000,True,1.00000
-CGMacros-049,cardapio,dia,9,1.05000,True,1.00000
-CGMacros-049,cardapio,busca aleatória,9,0.00000,False,0.00000
+CGMacros-049,cardapio,um_ponto,0,7.54332,True,1.00000
+CGMacros-049,cardapio,dois_pontos,0,7.54332,True,1.00000
+CGMacros-049,cardapio,dia,0,7.54332,True,1.00000
+CGMacros-049,cardapio,busca aleatória,0,0.00000,False,0.00000
+CGMacros-049,cardapio,um_ponto,1,7.54332,True,1.00000
+CGMacros-049,cardapio,dois_pontos,1,7.54332,True,1.00000
+CGMacros-049,cardapio,dia,1,7.54332,True,1.00000
+CGMacros-049,cardapio,busca aleatória,1,2.14212,True,0.00083
+CGMacros-049,cardapio,um_ponto,2,7.54332,True,1.00000
+CGMacros-049,cardapio,dois_pontos,2,7.54332,True,1.00000
+CGMacros-049,cardapio,dia,2,7.54332,True,1.00000
+CGMacros-049,cardapio,busca aleatória,2,1.99495,True,0.00066
+CGMacros-049,cardapio,um_ponto,3,7.54332,True,1.00000
+CGMacros-049,cardapio,dois_pontos,3,7.54332,True,1.00000
+CGMacros-049,cardapio,dia,3,7.54332,True,1.00000
+CGMacros-049,cardapio,busca aleatória,3,1.92130,True,0.00066
+CGMacros-049,cardapio,um_ponto,4,7.54332,True,1.00000
+CGMacros-049,cardapio,dois_pontos,4,7.54332,True,1.00000
+CGMacros-049,cardapio,dia,4,7.54332,True,1.00000
+CGMacros-049,cardapio,busca aleatória,4,0.67596,True,0.00017
+CGMacros-049,cardapio,um_ponto,5,7.54332,True,1.00000
+CGMacros-049,cardapio,dois_pontos,5,7.54332,True,1.00000
+CGMacros-049,cardapio,dia,5,7.54332,True,1.00000
+CGMacros-049,cardapio,busca aleatória,5,0.78764,True,0.00083
+CGMacros-049,cardapio,um_ponto,6,7.54332,True,1.00000
+CGMacros-049,cardapio,dois_pontos,6,7.54332,True,1.00000
+CGMacros-049,cardapio,dia,6,7.54332,True,1.00000
+CGMacros-049,cardapio,busca aleatória,6,0.93057,True,0.00017
+CGMacros-049,cardapio,um_ponto,7,7.54332,True,1.00000
+CGMacros-049,cardapio,dois_pontos,7,7.54332,True,1.00000
+CGMacros-049,cardapio,dia,7,7.54332,True,1.00000
+CGMacros-049,cardapio,busca aleatória,7,0.90207,True,0.00017
+CGMacros-049,cardapio,um_ponto,8,7.54332,True,1.00000
+CGMacros-049,cardapio,dois_pontos,8,7.54332,True,1.00000
+CGMacros-049,cardapio,dia,8,7.54332,True,1.00000
+CGMacros-049,cardapio,busca aleatória,8,0.00000,True,0.00017
+CGMacros-049,cardapio,um_ponto,9,7.54332,True,1.00000
+CGMacros-049,cardapio,dois_pontos,9,7.54332,True,1.00000
+CGMacros-049,cardapio,dia,9,7.54332,True,1.00000
+CGMacros-049,cardapio,busca aleatória,9,1.38754,True,0.00050

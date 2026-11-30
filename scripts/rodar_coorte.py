@@ -31,7 +31,7 @@ def main():
     modelo = carregar_modelo()
     janelas = coorte.janelas.set_index("subject")
     ids = janelas.index[janelas.elegivel_inferencia].tolist()
-    linhas = []
+    linhas, tipicos, manter_q = [], [], {}
     for s in ids:
         serie = serie_d1_d6(coorte, s)
         for modo in ("quantidades", "cardapio"):
@@ -42,6 +42,15 @@ def main():
                     "em_treino": bool(janelas.loc[s, "elegivel_treino"]),
                     "glicose_manter": (rec.previsoes.loc["Manter hábito", "glicose_d9_prevista"]
                                        if rec.previsoes is not None else np.nan)}
+            if modo == "cardapio" and rec.diferenca_tipico:
+                dt = rec.diferenca_tipico
+                tipicos.append({"subject": s, **{f"dif_{k}": dt[k] for k in ("energia", *C.MACROS)},
+                                "combinacoes": dt["combinacoes"], "vagas_por_dia": dt["vagas"],
+                                "refeicoes_dia_mediana": dt["refeicoes_dia"], "refeicoes_extras": dt["refeicoes_extras"],
+                                "glicose_manter_cardapio": base["glicose_manter"],
+                                "glicose_manter_quantidades": manter_q.get(s, np.nan)})
+            if modo == "quantidades":
+                manter_q[s] = base["glicose_manter"]
             if rec.status != "plano":
                 linhas.append(base)
                 continue
@@ -54,6 +63,9 @@ def main():
                                "esforco": r.esforco,
                                "trocas": (int((~rec.cardapios[plano]["refeicao"].isin(["demais", "atividade"])).sum())
                                           if plano in rec.cardapios else np.nan)})
+    t = pd.DataFrame(tipicos)
+    t["dif_glicose_manter"] = t["glicose_manter_cardapio"] - t["glicose_manter_quantidades"]
+    t.to_csv(RES / "cardapio_tipico_vs_dia_medio.csv", index=False, float_format="%.4f")
     d = pd.DataFrame(linhas)
     d.to_csv(RES / "coorte_recomendacoes.csv", index=False, float_format="%.4f")
     resumo = {}
@@ -69,7 +81,16 @@ def main():
             "tempo_mediano_s": float(g["tempo_s"].median()), "tempo_max_s": float(g["tempo_s"].max())}
         if modo == "cardapio":
             resumo[modo]["trocas_medianas"] = pl.groupby("plano")["trocas"].median().to_dict()
-    saida = {"pessoas": len(ids), "resumo": resumo, "tempo_total_s": round(time.perf_counter() - t0, 1)}
+    tipico = {"energia_mediana": float(t["dif_energia"].median()),
+              "energia_absoluta_mediana": float(t["dif_energia"].abs().median()),
+              "carboidratos_mediana": float(t["dif_carboidratos_g"].median()),
+              "pessoas_com_energia_fora_de_10pct": int((t["dif_energia"].abs() > C.DESVIO_ENERGIA).sum()),
+              "pessoas_com_refeicoes_extras": int(t["refeicoes_extras"].sum()),
+              "glicose_manter_cardapio_menos_quantidades_mediana": float(t["dif_glicose_manter"].median()),
+              "glicose_manter_diferenca_absoluta_mediana": float(t["dif_glicose_manter"].abs().median()),
+              "combinacoes_medianas": float(t["combinacoes"].median()),
+              "combinacoes_max": int(t["combinacoes"].max())}
+    saida = {"pessoas": len(ids), "resumo": resumo, "cardapio_tipico_vs_dia_medio": tipico, "tempo_total_s": round(time.perf_counter() - t0, 1)}
     (RES / "coorte_execucao.json").write_text(json.dumps(saida, indent=2, ensure_ascii=False))
     print(json.dumps(saida, indent=2, ensure_ascii=False))
     return 0

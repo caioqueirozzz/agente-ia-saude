@@ -273,10 +273,17 @@ with abas[3]:
                     st.markdown("**Cardápio**")
                     for linha in rec.cardapios[nome]["texto"]:
                         st.markdown(f"- {linha}")
+        dif = rec.diferenca_tipico.get("energia") if rec.diferenca_tipico else None
+        if dif is not None and abs(dif) > C.DESVIO_ENERGIA:
+            st.warning(f"Seu cardápio típico difere {pct(dif)} do seu dia médio em energia. As reduções são "
+                       "medidas a partir do cardápio típico.")
+        if rec.diferenca_tipico.get("refeicoes_extras"):
+            st.info("O cardápio típico não inclui as refeições extras que você costuma fazer.")
         ref_nome = "padrão D1–D6" if rec.modo == "quantidades" else "cardápio típico"
         st.caption(f"Mudanças em relação ao {ref_nome}; variações menores que 5% ficam só na tabela abaixo.")
         if rec.cardapio_tipico:
-            with st.expander("Cardápio típico (o \"manter\" deste modo)"):
+            with st.expander("Cardápio típico (o \"manter\" deste modo: a combinação de refeições suas que mais "
+                             "se aproxima do seu dia médio)"):
                 for linha in rec.cardapio_tipico:
                     st.markdown(f"- {linha}")
         with st.expander("Totais diários de cada plano (g; Fitbit em kcal)"):

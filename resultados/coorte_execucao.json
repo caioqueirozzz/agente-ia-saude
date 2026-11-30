@@ -3,27 +3,27 @@
   "resumo": {
     "cardapio": {
       "status": {
-        "plano": 24,
-        "manter": 20
+        "plano": 29,
+        "manter": 15
       },
       "reducao_mediana": {
-        "Conservador": 2.42,
-        "Equilibrado": 4.23,
-        "Intenso": 6.162
+        "Conservador": 2.462,
+        "Equilibrado": 4.397,
+        "Intenso": 5.66
       },
       "esforco_mediano": {
-        "Conservador": 0.1011,
-        "Equilibrado": 0.1793,
-        "Intenso": 0.3069
+        "Conservador": 0.0909,
+        "Equilibrado": 0.156,
+        "Intenso": 0.2042
       },
-      "largura_pareada_mediana": 4.445598304414864,
-      "largura_marginal_mediana": 35.32500807091946,
-      "tempo_mediano_s": 0.6561072379990947,
-      "tempo_max_s": 0.8213731859996187,
+      "largura_pareada_mediana": 5.006826792639205,
+      "largura_marginal_mediana": 33.767106495198945,
+      "tempo_mediano_s": 0.6598747844991522,
+      "tempo_max_s": 0.8303856289985561,
       "trocas_medianas": {
         "Conservador": 1.0,
         "Equilibrado": 2.0,
-        "Intenso": 4.0
+        "Intenso": 2.0
       }
     },
     "quantidades": {
@@ -43,9 +43,20 @@
       },
       "largura_pareada_mediana": 5.751172095873763,
       "largura_marginal_mediana": 34.068245827026225,
-      "tempo_mediano_s": 0.34635510299995076,
-      "tempo_max_s": 0.4397495399989566
+      "tempo_mediano_s": 0.34523849850029364,
+      "tempo_max_s": 0.5378228819990909
     }
   },
-  "tempo_total_s": 33.8
+  "cardapio_tipico_vs_dia_medio": {
+    "energia_mediana": 0.0005383905654592347,
+    "energia_absoluta_mediana": 0.02474603349021809,
+    "carboidratos_mediana": 0.011800631497666636,
+    "pessoas_com_energia_fora_de_10pct": 4,
+    "pessoas_com_refeicoes_extras": 2,
+    "glicose_manter_cardapio_menos_quantidades_mediana": 0.33053943424988574,
+    "glicose_manter_diferenca_absoluta_mediana": 0.9053936770972086,
+    "combinacoes_medianas": 1065.0,
+    "combinacoes_max": 291600
+  },
+  "tempo_total_s": 37.2
 }

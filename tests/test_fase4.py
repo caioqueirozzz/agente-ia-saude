@@ -87,3 +87,26 @@ def test_cardapio_tipico_e_manter_e_so_trocas_sao_descritas(modelo_sintetico):
     assert len(texto) == 2 and texto[0].startswith("D7") and texto[1] == "Demais refeições: como de costume."
     assert np.isclose(card.esforco(um[None], livres)[0] - 0.5 * np.abs(
         card.desvios(um[None], livres) - card.desvios(card.tipica[None], livres)).mean(), 1 / card.n_vagas_total)
+
+
+def test_cardapio_tipico_e_a_combinacao_mais_proxima_do_dia_medio():
+    import itertools
+    from cgm.atributos import padrao_pessoal, totais_diarios
+    from cgm.cardapio import PESOS_TIPICO, montar_cardapio
+    from cgm.dados import selecionar_entrada
+    serie, _ = selecionar_entrada(gerar_serie(n_dias=6, semente=24))
+    padrao, _, confiavel = (t.iloc[0] for t in padrao_pessoal(totais_diarios(serie)))
+    card = montar_cardapio(serie, padrao, confiavel)
+    M = card.opcoes[C.MACROS].to_numpy(dtype=float)
+    p = padrao[C.MACROS].to_numpy(dtype=float)
+    alvo = np.r_[p[:3] @ C.PESOS_ENERGIA[:3], p]
+    w = np.array([PESOS_TIPICO[k] for k in ("energia", *C.MACROS)])
+
+    def dist(ids):
+        tot = M[list(ids)].sum(axis=0)
+        return (w * (np.r_[tot[:3] @ C.PESOS_ENERGIA[:3], tot] / alvo - 1) ** 2).sum()
+
+    melhor = min(dist(c) for c in itertools.product(*card.indices_por_vaga) if len(set(c)) == len(c))
+    escolhido = [ix[k] for ix, k in zip(card.indices_por_vaga, card.tipica[:len(card.vagas)])]
+    assert np.isclose(dist(escolhido), melhor)
+    assert card.info_tipico["combinacoes"] == np.prod([len(ix) for ix in card.indices_por_vaga])

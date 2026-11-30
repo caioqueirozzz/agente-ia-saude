@@ -5,8 +5,9 @@ lanche...) e um gene de atividade em 3 níveis (−10%, 0, +10% do Fitbit habitu
 Cada gene de refeição é o índice de uma refeição observada daquele tipo; nos lanches, o último
 índice significa "pular o lanche". Os totais diários resultantes alimentam o mesmo modelo.
 
-"Manter" no cardápio = cardápio típico: em cada vaga, a refeição observada mais próxima da média
-daquele tipo (distância euclidiana nos macros padronizados), e o Fitbit em 0%. Esforço = fração de
+"Manter" no cardápio = cardápio típico: a COMBINAÇÃO de uma refeição observada por vaga cujos totais
+diários ficam mais perto do dia médio de D1–D6 (busca exaustiva; distância relativa ao quadrado com
+peso 2 em energia e carboidratos e peso 1 em proteína, gordura e fibra), e o Fitbit em 0%. Esforço = fração de
 vagas trocadas (refeições e atividade) + 0,5 × média dos |desvios| dos totais em relação ao típico;
 o segundo termo só desempata cardápios com o mesmo número de trocas.
 Representação inteira → operadores dos slides para inteiros: um ponto, dois pontos, por dia
@@ -37,6 +38,7 @@ class Cardapio:
     fitbit_livre: bool
     padrao: np.ndarray            # (5,) padrão D1–D6 (NaN → 0 nos cálculos)
     tipica: np.ndarray = None     # cromossomo do cardápio típico ("manter")
+    info_tipico: dict = None      # diferença típico × dia médio, combinações avaliadas, refeições extras
 
     @property
     def tamanho_bloco(self):
@@ -130,8 +132,10 @@ class Cardapio:
                 if not troca[d, v]:
                     continue
                 nome = NOMES_TIPO.get(tipo, tipo)
+                if self.vagas.count(tipo) > 1:                       # ex.: "lanche 2"
+                    nome += f" {self.vagas[:v + 1].count(tipo)}"
                 t = self.opcoes.loc[tip[d, v]]
-                tipico = f"o {nome} típico é o do D{t.dia_estudo}, com {t.carboidratos_g:.0f} g de carboidrato"
+                tipico = f"no cardápio típico é o do D{t.dia_estudo}, com {t.carboidratos_g:.0f} g de carboidrato"
                 if ids[d, v] < 0:
                     linhas.append({"dia": f"D{dia}", "refeicao": nome, "origem": "—", **vazio, "foto": None,
                                    "texto": f"D{dia} — {nome}: pular ({tipico})."})
@@ -139,7 +143,7 @@ class Cardapio:
                 o = self.opcoes.loc[ids[d, v]]
                 linhas.append({"dia": f"D{dia}", "refeicao": nome, "origem": f"D{o.dia_estudo} {o.hora}",
                                **{m: o[m] for m in C.MACROS}, "foto": o.get("image_path"),
-                               "texto": (f"D{dia} — {nome}: repetir o {nome} do D{o.dia_estudo} "
+                               "texto": (f"D{dia} — {nome}: repetir o {NOMES_TIPO.get(tipo, tipo)} do D{o.dia_estudo} "
                                          f"({o.carboidratos_g:.0f} g de carboidrato; {tipico}).")})
             if self.fitbit_livre and troca[d, -1]:
                 linhas.append({"dia": f"D{dia}", "refeicao": "atividade", "origem": "—", **vazio, "foto": None,
@@ -152,15 +156,24 @@ class Cardapio:
         return pd.DataFrame(linhas)
 
     def descrever_tipico(self):
-        """Uma linha por tipo de vaga: qual refeição observada é a típica."""
-        linhas = []
+        """Uma linha por vaga: qual refeição observada entra no cardápio típico, e quanto ele difere do dia médio."""
+        linhas, vistos = [], {}
         for v, tipo in enumerate(self.vagas):
-            if tipo in self.vagas[:v]:
-                continue
+            vistos[tipo] = vistos.get(tipo, 0) + 1
+            n_tipo = self.vagas.count(tipo)
+            nome = NOMES_TIPO.get(tipo, tipo).capitalize() + (f" {vistos[tipo]}" if n_tipo > 1 else "")
             o = self.opcoes.loc[self.indices_por_vaga[v][self.tipica[v]]]
-            linhas.append(f"{NOMES_TIPO.get(tipo, tipo).capitalize()} típico: o do D{o.dia_estudo} às {o.hora} "
-                          f"({o.carboidratos_g:.0f} g de carboidrato, {o.proteinas_g:.0f} g de proteína, "
-                          f"{o.gorduras_g:.0f} g de gordura).")
+            linhas.append(f"{nome}: o do D{o.dia_estudo} às {o.hora} ({o.carboidratos_g:.0f} g de carboidrato, "
+                          f"{o.proteinas_g:.0f} g de proteína, {o.gorduras_g:.0f} g de gordura).")
+        if self.info_tipico:
+            d = self.info_tipico
+            linhas.append(f"Diferença em relação ao dia médio de D1–D6: energia {100 * d['energia']:+.0f}%, "
+                          f"carboidratos {100 * d['carboidratos_g']:+.0f}%, proteínas {100 * d['proteinas_g']:+.0f}%, "
+                          f"gorduras {100 * d['gorduras_g']:+.0f}%"
+                          + (f", fibras {100 * d['fibras_g']:+.0f}%" if np.isfinite(d["fibras_g"]) else "") + ".")
+            if d["refeicoes_extras"]:
+                linhas.append(f"Você registrou em mediana {d['refeicoes_dia']:.0f} refeições por dia; o cardápio "
+                              f"tem {len(self.vagas)} vagas e não inclui as refeições extras.")
         return linhas
 
 
@@ -181,27 +194,68 @@ def montar_cardapio(serie_d1_d6, padrao, confiavel):
     # Vagas por dia: mediana de ocorrências diárias de cada tipo (dias sem o tipo contam como 0).
     contagem = (ref.groupby(["dia_estudo", "tipo"]).size().unstack(fill_value=0)
                 .reindex(index=list(C.HISTORICO), fill_value=0))
-    vagas = []
+    n_tipo = {}
     tipos = sorted(contagem.columns, key=lambda t: ORDEM_TIPO.index(t) if t in ORDEM_TIPO else 99)
     for t in tipos:
         n = int(np.round(contagem[t].median()))
         if n == 0 and (contagem[t] > 0).sum() >= 3:
             n = 1
-        vagas += [t] * n
+        n_tipo[t] = n
+    # Quem come mais refeições por dia do que há vagas ganha uma segunda vaga de lanche.
+    refeicoes_dia = float(contagem.sum(axis=1).median())
+    if "snack" in n_tipo and n_tipo["snack"] < 2 and refeicoes_dia > sum(n_tipo.values()) \
+            and (contagem["snack"] > 0).sum() >= 3:
+        n_tipo["snack"] += 1
+    vagas = [t for t in tipos for _ in range(n_tipo[t])]
     if not vagas:
         return None
     indices = [opcoes.index[opcoes["tipo"].eq(t)].to_numpy() for t in vagas]
-    tipica_dia = [refeicao_tipica(opcoes.loc[ix, C.MACROS].to_numpy(dtype=float)) for ix in indices]
-    tipica = np.tile(tipica_dia + [1], len(C.FUTURO))            # Fitbit no nível 1 = 0%
+    tipica_dia, info = cardapio_tipico(opcoes, indices, padrao, confiavel)
+    info["refeicoes_dia"] = refeicoes_dia
+    info["refeicoes_extras"] = refeicoes_dia > len(vagas)
+    info["vagas"] = len(vagas)
+    tipica = np.tile(list(tipica_dia) + [1], len(C.FUTURO))      # Fitbit no nível 1 = 0%
     return Cardapio(opcoes, vagas, indices, np.array([t in PULAVEIS for t in vagas]),
-                    bool(confiavel["fitbit_kcal"]), padrao.to_numpy(dtype=float), tipica)
+                    bool(confiavel["fitbit_kcal"]), padrao.to_numpy(dtype=float), tipica, info)
 
 
-def refeicao_tipica(macros):
-    """Índice da refeição mais próxima da média do tipo, com os macros padronizados (z)."""
-    dp = macros.std(axis=0)
-    z = (macros - macros.mean(axis=0)) / np.where(dp > 0, dp, 1.0)
-    return int(np.argmin((z ** 2).sum(axis=1)))
+PESOS_TIPICO = {"energia": 2.0, "carboidratos_g": 2.0, "proteinas_g": 1.0, "gorduras_g": 1.0, "fibras_g": 1.0}
+MAX_COMBINACOES = 300_000
+
+
+def cardapio_tipico(opcoes, indices, padrao, confiavel):
+    """Busca exaustiva: uma refeição observada por vaga, totais diários mais perto do dia médio.
+
+    Distância = Σ peso × (total / dia médio − 1)², com energia = 4·carb + 4·prot + 9·gord.
+    A mesma refeição não ocupa duas vagas no mesmo dia. Devolve (posição escolhida em cada vaga, info).
+    """
+    macros = opcoes[C.MACROS].to_numpy(dtype=float)
+    opcoes_vaga = [np.asarray(ix) for ix in indices]
+    while np.prod([len(o) for o in opcoes_vaga], dtype=float) > MAX_COMBINACOES:   # segurança; raro
+        k = int(np.argmax([len(o) for o in opcoes_vaga]))
+        opcoes_vaga[k] = opcoes_vaga[k][:-1]
+    grade = np.stack(np.meshgrid(*[np.arange(len(o)) for o in opcoes_vaga], indexing="ij"), -1)
+    grade = grade.reshape(-1, len(opcoes_vaga))
+    ids = np.column_stack([o[grade[:, v]] for v, o in enumerate(opcoes_vaga)])
+    tot = macros[ids].sum(axis=1)                                            # (K, 4)
+    p = padrao.reindex(C.MACROS).to_numpy(dtype=float)
+    alvo = np.r_[p[:3] @ C.PESOS_ENERGIA[:3], p]
+    total = np.column_stack([tot[:, :3] @ C.PESOS_ENERGIA[:3], tot])
+    nomes = ["energia", *C.MACROS]
+    pesos = np.array([PESOS_TIPICO[n] for n in nomes])
+    pesos[-1] *= float(bool(confiavel["fibras_g"]))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rel = total / alvo - 1
+    ok = np.isfinite(alvo) & (alvo > 0)
+    dist = (pesos[ok] * rel[:, ok] ** 2).sum(axis=1)
+    if len(opcoes_vaga) > 1:                                                 # sem repetir refeição no dia
+        s = np.sort(ids, axis=1)
+        dist = np.where((s[:, 1:] == s[:, :-1]).any(axis=1), np.inf, dist)
+    melhor = int(np.argmin(dist))
+    escolha = np.array([int(np.flatnonzero(indices[v] == ids[melhor, v])[0]) for v in range(len(indices))])
+    info = {n: float(rel[melhor, k]) if ok[k] else np.nan for k, n in enumerate(nomes)}
+    info["combinacoes"] = int(len(ids))
+    return escolha, info
 
 
 def gerador_filhos(card, cruzamento="dia", taxa_troca=None, taxa_swap=0.2):
