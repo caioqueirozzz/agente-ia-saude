@@ -78,6 +78,7 @@ PISO_GLICOSE = 90.0       # hipótese acadêmica: abaixo disso o custo satura (n
 POPULACAO_NSGA = 60
 GERACOES_NSGA = 100
 TAXA_MUTACAO_NSGA = 0.20
-CRUZAMENTO_QUANTIDADES = "aritmetico"   # ou "blocos" (troca dias inteiros)
+CRUZAMENTO_QUANTIDADES = "blocos"   # troca dias inteiros; venceu o aritmético em hipervolume
+                                     # em 32/44 pessoas (resultados/rigor_cruzamento.csv)
 FRACAO_CONSERVADOR = 0.25  # conservador: menor esforço com ≥ 25% da maior redução da frente
 REDUCAO_MINIMA = 0.1      # mg/dL; abaixo disso a frente não traz redução e recomendamos manter

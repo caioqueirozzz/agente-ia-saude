@@ -48,3 +48,10 @@ def test_cardapio_usa_refeicoes_reais_respeita_restricoes(modelo_sintetico):
         assert comidas.groupby(["origem", "refeicao"]).size().max() <= 2    # repetição ≤ 2
         energia = rec.planos[nome][C.MACROS[:3]].to_numpy() @ C.PESOS_ENERGIA[:3]
         assert (np.abs(energia / e0 - 1) <= C.DESVIO_ENERGIA + 1e-9).all()
+
+
+def test_glicose_abaixo_do_piso_recomenda_manter(modelo_sintetico):
+    serie = gerar_serie(n_dias=6, semente=23)
+    serie["Libre GL"] = 75.0                       # histórico baixo: previsão já abaixo de 90 mg/dL
+    rec = recomendar(serie, modelo=modelo_sintetico, geracoes=5)
+    assert rec.status == "manter" and "piso" in rec.motivo and not rec.planos

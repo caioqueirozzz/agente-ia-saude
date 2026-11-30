@@ -1,0 +1,177 @@
+subject,estrategia,reducao,esforco,custo,dentro_do_dominio,plausivel
+CGMacros-001,Manter o padrão,0.0000,0.0000,97.4336,True,True
+CGMacros-001,Cortar 10% dos carboidratos,2.9701,0.0200,94.6635,True,True
+CGMacros-001,Busca aleatória,7.6330,0.1010,90.8105,True,True
+CGMacros-001,AG (objetivo único),8.9103,0.0593,89.1159,True,True
+CGMacros-002,Manter o padrão,0.0000,0.0000,82.8755,True,True
+CGMacros-002,Cortar 10% dos carboidratos,2.9701,0.0200,80.1054,True,True
+CGMacros-002,Busca aleatória,7.8233,0.1103,76.1554,True,True
+CGMacros-002,AG (objetivo único),8.9059,0.0525,74.4945,True,True
+CGMacros-003,Manter o padrão,0.0000,0.0000,113.0043,True,True
+CGMacros-003,Cortar 10% dos carboidratos,2.9701,0.0200,110.2341,True,True
+CGMacros-003,Busca aleatória,8.0907,0.1529,106.4427,True,True
+CGMacros-003,AG (objetivo único),8.9102,0.0616,104.7097,True,True
+CGMacros-004,Manter o padrão,0.0000,0.0000,84.5353,True,True
+CGMacros-004,Cortar 10% dos carboidratos,2.9701,0.0200,81.7652,True,True
+CGMacros-004,Busca aleatória,8.1914,0.1462,77.8056,True,True
+CGMacros-004,AG (objetivo único),8.9054,0.0612,76.2417,True,True
+CGMacros-005,Manter o padrão,0.0000,0.0000,116.7308,True,True
+CGMacros-005,Cortar 10% dos carboidratos,2.9701,0.0200,113.9607,True,True
+CGMacros-005,Busca aleatória,7.8851,0.1282,110.1276,True,True
+CGMacros-005,AG (objetivo único),8.9104,0.0601,108.4214,True,True
+CGMacros-006,Manter o padrão,0.0000,0.0000,91.2349,True,True
+CGMacros-006,Cortar 10% dos carboidratos,2.9701,0.0200,88.4648,True,True
+CGMacros-006,Busca aleatória,7.7254,0.1003,84.5127,True,True
+CGMacros-006,AG (objetivo único),8.9104,0.0625,82.9500,True,True
+CGMacros-008,Manter o padrão,0.0000,0.0000,100.6041,True,True
+CGMacros-008,Cortar 10% dos carboidratos,2.9701,0.0200,97.8339,True,True
+CGMacros-008,Busca aleatória,7.8972,0.1023,93.7296,True,True
+CGMacros-008,AG (objetivo único),8.9103,0.0520,92.2137,True,True
+CGMacros-009,Manter o padrão,0.0000,0.0000,117.3676,True,True
+CGMacros-009,Cortar 10% dos carboidratos,2.9701,0.0200,114.5974,True,True
+CGMacros-009,Busca aleatória,7.9381,0.1282,110.7112,True,True
+CGMacros-009,AG (objetivo único),8.9057,0.0602,109.0637,True,True
+CGMacros-010,Manter o padrão,0.0000,0.0000,93.8041,True,True
+CGMacros-010,Cortar 10% dos carboidratos,2.9701,0.0200,91.0340,True,True
+CGMacros-010,Busca aleatória,7.8851,0.1282,87.2010,True,True
+CGMacros-010,AG (objetivo único),8.9097,0.0616,85.5103,True,True
+CGMacros-011,Manter o padrão,0.0000,0.0000,110.2331,True,True
+CGMacros-011,Cortar 10% dos carboidratos,2.9701,0.0200,107.4629,True,True
+CGMacros-011,Busca aleatória,8.0316,0.1353,103.5549,True,True
+CGMacros-011,AG (objetivo único),8.9062,0.0565,101.8923,True,True
+CGMacros-012,Manter o padrão,0.0000,0.0000,174.7511,True,True
+CGMacros-012,Cortar 10% dos carboidratos,2.9701,0.0200,171.9809,True,True
+CGMacros-012,Busca aleatória,7.8851,0.1282,168.1479,True,True
+CGMacros-012,AG (objetivo único),8.8997,0.0590,166.4418,True,True
+CGMacros-013,Manter o padrão,0.0000,0.0000,123.5770,True,True
+CGMacros-013,Cortar 10% dos carboidratos,2.9701,0.0200,120.8068,True,True
+CGMacros-013,Busca aleatória,7.8851,0.1218,116.9101,True,True
+CGMacros-013,AG (objetivo único),8.9078,0.0581,115.2505,True,True
+CGMacros-014,Manter o padrão,0.0000,0.0000,112.0926,True,True
+CGMacros-014,Cortar 10% dos carboidratos,2.9701,0.0200,109.3224,True,True
+CGMacros-014,Busca aleatória,8.0240,0.1355,105.4233,True,True
+CGMacros-014,AG (objetivo único),8.9096,0.0567,103.7503,True,True
+CGMacros-015,Manter o padrão,0.0000,0.0000,54.1830,True,True
+CGMacros-015,Cortar 10% dos carboidratos,2.9701,0.0200,51.4128,True,True
+CGMacros-015,Busca aleatória,7.8851,0.1191,47.4888,True,True
+CGMacros-015,AG (objetivo único),8.9096,0.0629,45.9025,True,True
+CGMacros-016,Manter o padrão,0.0000,0.0000,81.5113,True,True
+CGMacros-016,Cortar 10% dos carboidratos,2.9701,0.0200,78.7412,True,True
+CGMacros-016,Busca aleatória,5.8013,0.1043,76.7528,True,True
+CGMacros-016,AG (objetivo único),6.2686,0.0301,75.5441,True,True
+CGMacros-017,Manter o padrão,0.0000,0.0000,79.9942,True,True
+CGMacros-017,Cortar 10% dos carboidratos,2.9701,0.0200,77.2241,True,True
+CGMacros-017,Busca aleatória,7.8851,0.1172,73.2810,True,True
+CGMacros-017,AG (objetivo único),8.9036,0.0591,71.6815,True,True
+CGMacros-018,Manter o padrão,0.0000,0.0000,103.6821,True,True
+CGMacros-018,Cortar 10% dos carboidratos,2.9701,0.0200,100.9120,True,True
+CGMacros-018,Busca aleatória,8.0240,0.1386,97.0437,True,True
+CGMacros-018,AG (objetivo único),8.9104,0.0556,95.3272,True,True
+CGMacros-019,Manter o padrão,0.0000,0.0000,86.5689,True,True
+CGMacros-019,Cortar 10% dos carboidratos,2.9701,0.0200,83.7988,True,True
+CGMacros-019,Busca aleatória,8.3603,0.1474,79.6830,True,True
+CGMacros-019,AG (objetivo único),8.9102,0.0549,78.2078,True,True
+CGMacros-020,Manter o padrão,0.0000,0.0000,142.9112,True,True
+CGMacros-020,Cortar 10% dos carboidratos,2.9701,0.0200,140.1411,True,True
+CGMacros-020,Busca aleatória,7.9967,0.1020,135.9349,True,True
+CGMacros-020,AG (objetivo único),8.9064,0.0587,134.5923,True,True
+CGMacros-021,Manter o padrão,0.0000,0.0000,107.0688,True,True
+CGMacros-021,Cortar 10% dos carboidratos,2.9701,0.0200,104.2987,True,True
+CGMacros-021,Busca aleatória,8.0197,0.1432,100.4809,True,True
+CGMacros-021,AG (objetivo único),8.9031,0.0892,99.0581,True,True
+CGMacros-022,Manter o padrão,0.0000,0.0000,103.6282,True,True
+CGMacros-022,Cortar 10% dos carboidratos,2.9701,0.0200,100.8581,True,True
+CGMacros-022,Busca aleatória,8.3603,0.1652,96.9203,True,True
+CGMacros-022,AG (objetivo único),8.9095,0.0636,95.3550,True,True
+CGMacros-023,Manter o padrão,0.0000,0.0000,119.6912,True,True
+CGMacros-023,Cortar 10% dos carboidratos,2.9701,0.0200,116.9210,True,True
+CGMacros-023,Busca aleatória,7.8972,0.1011,112.8046,True,True
+CGMacros-023,AG (objetivo único),8.9099,0.0545,111.3265,True,True
+CGMacros-026,Manter o padrão,0.0000,0.0000,94.1113,True,True
+CGMacros-026,Cortar 10% dos carboidratos,2.9701,0.0200,91.3412,True,True
+CGMacros-026,Busca aleatória,8.0240,0.1368,87.4555,True,True
+CGMacros-026,AG (objetivo único),8.9104,0.0661,85.8615,True,True
+CGMacros-027,Manter o padrão,0.0000,0.0000,84.1469,True,True
+CGMacros-027,Cortar 10% dos carboidratos,2.9701,0.0200,81.3768,True,True
+CGMacros-027,Busca aleatória,8.0907,0.1529,77.5853,True,True
+CGMacros-027,AG (objetivo único),8.9093,0.0688,75.9259,True,True
+CGMacros-028,Manter o padrão,0.0000,0.0000,117.3919,True,True
+CGMacros-028,Cortar 10% dos carboidratos,2.9701,0.0200,114.6218,True,True
+CGMacros-028,Busca aleatória,7.8851,0.1282,110.7888,True,True
+CGMacros-028,AG (objetivo único),8.9095,0.0574,109.0561,True,True
+CGMacros-029,Manter o padrão,0.0000,0.0000,115.3263,True,True
+CGMacros-029,Cortar 10% dos carboidratos,2.9701,0.0200,112.5562,True,True
+CGMacros-029,Busca aleatória,7.8851,0.1281,108.7222,True,True
+CGMacros-029,AG (objetivo único),8.9100,0.0582,106.9981,True,True
+CGMacros-030,Manter o padrão,0.0000,0.0000,155.8276,True,True
+CGMacros-030,Cortar 10% dos carboidratos,2.9701,0.0200,153.0574,True,True
+CGMacros-030,Busca aleatória,7.0821,0.0973,149.7182,True,True
+CGMacros-030,AG (objetivo único),8.0452,0.0454,148.2362,True,True
+CGMacros-031,Manter o padrão,0.0000,0.0000,86.0722,True,True
+CGMacros-031,Cortar 10% dos carboidratos,2.9701,0.0200,83.3021,True,True
+CGMacros-031,Busca aleatória,8.0907,0.1529,79.5106,True,True
+CGMacros-031,AG (objetivo único),8.9102,0.0615,77.7766,True,True
+CGMacros-032,Manter o padrão,0.0000,0.0000,69.6684,True,True
+CGMacros-032,Cortar 10% dos carboidratos,2.9701,0.0200,66.8982,True,True
+CGMacros-032,Busca aleatória,3.4648,0.0925,67.1281,True,True
+CGMacros-032,AG (objetivo único),3.8360,0.0210,66.0426,True,True
+CGMacros-033,Manter o padrão,0.0000,0.0000,126.2385,True,True
+CGMacros-033,Cortar 10% dos carboidratos,2.9701,0.0200,123.4683,True,True
+CGMacros-033,Busca aleatória,7.5883,0.0995,119.6449,True,True
+CGMacros-033,AG (objetivo único),8.7908,0.0550,117.9974,True,True
+CGMacros-034,Manter o padrão,0.0000,0.0000,82.4879,True,True
+CGMacros-034,Cortar 10% dos carboidratos,2.9701,0.0200,79.7177,True,True
+CGMacros-034,Busca aleatória,7.8314,0.1008,75.6642,True,True
+CGMacros-034,AG (objetivo único),8.9103,0.0535,74.1127,True,True
+CGMacros-035,Manter o padrão,0.0000,0.0000,201.3633,True,True
+CGMacros-035,Cortar 10% dos carboidratos,2.9701,0.0200,198.5932,True,True
+CGMacros-035,Busca aleatória,4.3051,0.0952,198.0098,True,True
+CGMacros-035,AG (objetivo único),4.7016,0.0267,196.9283,True,True
+CGMacros-036,Manter o padrão,0.0000,0.0000,110.6284,True,True
+CGMacros-036,Cortar 10% dos carboidratos,2.9701,0.0200,107.8582,True,True
+CGMacros-036,Busca aleatória,8.2562,0.1586,103.9583,True,True
+CGMacros-036,AG (objetivo único),8.9033,0.0771,102.4962,True,True
+CGMacros-038,Manter o padrão,0.0000,0.0000,117.5330,True,True
+CGMacros-038,Cortar 10% dos carboidratos,2.9701,0.0200,114.7628,True,True
+CGMacros-038,Busca aleatória,8.0240,0.1389,110.8977,True,True
+CGMacros-038,AG (objetivo único),8.8976,0.0644,109.2798,True,True
+CGMacros-039,Manter o padrão,0.0000,0.0000,135.6653,True,True
+CGMacros-039,Cortar 10% dos carboidratos,2.9701,0.0200,132.8951,True,True
+CGMacros-039,Busca aleatória,7.8851,0.1203,128.9831,True,True
+CGMacros-039,AG (objetivo único),8.9104,0.0669,127.4239,True,True
+CGMacros-041,Manter o padrão,0.0000,0.0000,139.4281,True,True
+CGMacros-041,Cortar 10% dos carboidratos,2.9701,0.0200,136.6580,True,True
+CGMacros-041,Busca aleatória,8.3603,0.1662,132.7300,True,True
+CGMacros-041,AG (objetivo único),8.9101,0.0602,131.1199,True,True
+CGMacros-042,Manter o padrão,0.0000,0.0000,131.2709,True,True
+CGMacros-042,Cortar 10% dos carboidratos,2.9701,0.0200,128.5008,True,True
+CGMacros-042,Busca aleatória,2.8482,0.0893,129.3153,True,True
+CGMacros-042,AG (objetivo único),3.2011,0.0184,128.2533,True,True
+CGMacros-043,Manter o padrão,0.0000,0.0000,88.6974,True,True
+CGMacros-043,Cortar 10% dos carboidratos,2.9701,0.0200,85.9272,True,True
+CGMacros-043,Busca aleatória,8.4805,0.1199,81.4158,True,True
+CGMacros-043,AG (objetivo único),8.9103,0.0602,80.3892,True,True
+CGMacros-044,Manter o padrão,0.0000,0.0000,114.2808,True,True
+CGMacros-044,Cortar 10% dos carboidratos,2.9701,0.0200,111.5107,True,True
+CGMacros-044,Busca aleatória,7.7188,0.1080,107.6418,True,True
+CGMacros-044,AG (objetivo único),8.9088,0.0604,105.9758,True,True
+CGMacros-045,Manter o padrão,0.0000,0.0000,131.4014,True,True
+CGMacros-045,Cortar 10% dos carboidratos,2.9701,0.0200,128.6313,True,True
+CGMacros-045,Busca aleatória,7.7799,0.1009,124.6309,True,True
+CGMacros-045,AG (objetivo único),8.9104,0.0573,123.0638,True,True
+CGMacros-046,Manter o padrão,0.0000,0.0000,174.3714,True,True
+CGMacros-046,Cortar 10% dos carboidratos,2.9701,0.0200,171.6013,True,True
+CGMacros-046,Busca aleatória,7.8851,0.1279,167.7652,True,True
+CGMacros-046,AG (objetivo único),8.8968,0.0597,166.0716,True,True
+CGMacros-047,Manter o padrão,0.0000,0.0000,160.2495,True,True
+CGMacros-047,Cortar 10% dos carboidratos,2.9701,0.0200,157.4794,True,True
+CGMacros-047,Busca aleatória,7.8972,0.1014,153.3660,True,True
+CGMacros-047,AG (objetivo único),8.9099,0.0502,151.8417,True,True
+CGMacros-048,Manter o padrão,0.0000,0.0000,81.5117,True,True
+CGMacros-048,Cortar 10% dos carboidratos,2.9701,0.0200,78.7416,True,True
+CGMacros-048,Busca aleatória,7.8887,0.1017,74.6405,True,True
+CGMacros-048,AG (objetivo único),8.9020,0.0503,73.1132,True,True
+CGMacros-049,Manter o padrão,0.0000,0.0000,146.4412,True,True
+CGMacros-049,Cortar 10% dos carboidratos,2.9701,0.0200,143.6711,True,True
+CGMacros-049,Busca aleatória,7.8972,0.1026,139.5705,True,True
+CGMacros-049,AG (objetivo único),8.9104,0.0580,138.1108,True,True

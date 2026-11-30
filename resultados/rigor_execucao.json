@@ -1,0 +1,14 @@
+{
+  "tempos": {
+    "sementes_e_lp_s": 71.3,
+    "varredura_s": 22.1,
+    "sensibilidade_estrategias_s": 10.4,
+    "cruzamentos_s": 198.6,
+    "total_s": 306.1
+  },
+  "nucleos": 16,
+  "n_participantes": 44,
+  "n_sementes": 20,
+  "orcamento_varredura": 2000,
+  "exemplo": "CGMacros-018"
+}

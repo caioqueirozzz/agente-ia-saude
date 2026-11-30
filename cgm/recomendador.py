@@ -115,7 +115,8 @@ def montar_dominio(padrao, confiavel, limites_treino, preferencias):
 
 
 def otimizar_quantidades(avaliar, dominio, semente, geracoes=C.GERACOES, populacao=C.POPULACAO,
-                         paciencia=C.PACIENCIA_AG, ao_gerar=None):
+                         paciencia=C.PACIENCIA_AG, ao_gerar=None, taxa_mutacao=C.TAXA_MUTACAO,
+                         torneio=C.TORNEIO):
     """AG de objetivo único (custo = glicose prevista + penalidade de esforço) com parada por estagnação."""
     lo, hi = dominio["lo"], dominio["hi"]
     reparo = (lo, hi, dominio["pesos"], dominio["e_lo"], dominio["e_hi"])
@@ -124,10 +125,10 @@ def otimizar_quantidades(avaliar, dominio, semente, geracoes=C.GERACOES, populac
 
     def gerar(pop, custos, geracao, rng):
         n = len(pop) - C.ELITES
-        pai = pop[ag.selecao_torneio(custos, n, C.TORNEIO, rng)]
-        mae = pop[ag.selecao_torneio(custos, n, C.TORNEIO, rng)]
+        pai = pop[ag.selecao_torneio(custos, n, torneio, rng)]
+        mae = pop[ag.selecao_torneio(custos, n, torneio, rng)]
         filhos = ag.cruzamento_aritmetico(pai, mae, rng)
-        filhos = ag.mutacao_gaussiana(filhos, C.TAXA_MUTACAO, escala, rng)
+        filhos = ag.mutacao_gaussiana(filhos, taxa_mutacao, escala, rng)
         return ag.reparar(filhos, *reparo)
 
     inicial = ag.reparar(rng.uniform(lo, hi, size=(populacao, len(lo))), *reparo)
@@ -317,19 +318,14 @@ def escolher_planos(F, glicose, glicose_manter):
     return {"Conservador": conservador, "Equilibrado": equilibrado, "Intenso": intenso}
 
 
-def recomendar(serie_6_dias: pd.DataFrame, bio: dict | None = None, preferencias: dict | None = None,
-               modelo=None, semente: int = C.SEMENTE, modo: str = "quantidades",
-               geracoes: int | None = None, populacao: int | None = None, cruzamento: str | None = None,
-               ao_gerar=None) -> Recomendacao:
-    preferencias = preferencias or {}
-    geracoes = geracoes or C.GERACOES_NSGA
-    populacao = populacao or C.POPULACAO_NSGA
-    avisos = []
-    if modo not in {"quantidades", "cardapio"}:
-        raise ValueError("modo deve ser 'quantidades' ou 'cardapio'")
-    if modelo is None:
-        modelo = carregar_modelo()
+def preparar_contexto(serie_6_dias, bio=None, preferencias=None, modelo=None, modo="quantidades"):
+    """Valida a entrada e calcula atributos, padrão, domínio e referência de "manter o hábito".
 
+    Devolve (Contexto, serie D1–D6, campos comuns) ou uma Recomendacao de abstenção.
+    """
+    preferencias = preferencias or {}
+    modelo = modelo if modelo is not None else carregar_modelo()
+    avisos = []
     serie, info = selecionar_entrada(serie_6_dias)
     if serie is None:
         return _abster(f"são necessários {C.DIAS_HISTORICO} dias completos e consecutivos "
@@ -364,12 +360,40 @@ def recomendar(serie_6_dias: pd.DataFrame, bio: dict | None = None, preferencias
             return _abster("nenhum gene livre para otimizar (todos travados ou pouco confiáveis).", **comum)
 
     base = att[C.BASE]
-    zero = np.zeros((1, len(C.GENES)))
-    principal0, membros0 = modelo.prever_membros(h, zero)
+    principal0, membros0 = modelo.prever_membros(h, np.zeros((1, len(C.GENES))))
     plaus = getattr(modelo, "plausibilidade_", None)
     ctx = Contexto(modelo, h, base, padrao, confiavel, dominio, plaus,
                    plaus.limite_pessoal() if plaus is not None else np.inf,
                    membros0[:, 0], base + principal0[0])
+    return ctx, serie, comum
+
+
+def recomendar(serie_6_dias: pd.DataFrame, bio: dict | None = None, preferencias: dict | None = None,
+               modelo=None, semente: int = C.SEMENTE, modo: str = "quantidades",
+               geracoes: int | None = None, populacao: int | None = None, cruzamento: str | None = None,
+               ao_gerar=None) -> Recomendacao:
+    preferencias = preferencias or {}
+    geracoes = geracoes or C.GERACOES_NSGA
+    populacao = populacao or C.POPULACAO_NSGA
+    if modo not in {"quantidades", "cardapio"}:
+        raise ValueError("modo deve ser 'quantidades' ou 'cardapio'")
+    if modelo is None:
+        modelo = carregar_modelo()
+
+    prep = preparar_contexto(serie_6_dias, bio, preferencias, modelo, modo)
+    if isinstance(prep, Recomendacao):
+        return prep
+    ctx, serie, comum = prep
+    h, padrao, confiavel, dominio, avisos = ctx.h, ctx.padrao, ctx.confiavel, ctx.dominio, comum["avisos"]
+    base = ctx.base
+    zero = np.zeros((1, len(C.GENES)))
+    principal0 = np.array([ctx.glicose_manter - base])
+
+    if ctx.glicose_manter <= C.PISO_GLICOSE:
+        return Recomendacao(
+            status="manter", motivo=(f"a glicose média de D9 prevista mantendo o hábito ({ctx.glicose_manter:.1f} mg/dL) "
+                                     f"já está abaixo do piso de {C.PISO_GLICOSE:.0f} mg/dL; não buscamos reduzir mais."),
+            **comum)
 
     card = None
     if modo == "quantidades":
@@ -406,7 +430,7 @@ def recomendar(serie_6_dias: pd.DataFrame, bio: dict | None = None, preferencias
     if not len(frente):
         return _abster("nenhum plano viável (restrições de energia, repetição ou plausibilidade).",
                        historico=res.historico, parada=parada, **comum)
-    F_frente = res.F[frente]
+    F_frente = ctx.avaliar(X[frente])[0]          # objetivos já com o polimento aplicado
     fronteira = pd.DataFrame({"glicose_d9_prevista": glic_frente, "reducao_prevista": ctx.glicose_manter - glic_frente,
                               "esforco": F_frente[:, 1], "incerteza": F_frente[:, 2], "plano": ""})
     escolhidos = escolher_planos(F_frente, glic_frente, ctx.glicose_manter)
