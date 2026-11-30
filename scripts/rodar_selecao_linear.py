@@ -100,6 +100,31 @@ def dobra(tabela, i):
             **{f"usa_{g}": bool(b) for g, b in zip(GRUPOS, melhor)}}
 
 
+def figura_otimismo():
+    """Figura do slide de otimismo, lida de resultados/otimismo_selecao.csv."""
+    plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": CINZA,
+                         "font.size": 10, "axes.titlesize": 11})
+    ot = pd.read_csv(RES / "otimismo_selecao.csv", index_col=0)
+    ot.index = ["MLP evoluída\n(neuroevolução)", "Linear com\nseleção por AG"]
+    fig, ax = plt.subplots(figsize=(7.5, 3.8), layout="constrained")
+    y = np.arange(len(ot))
+    ax.barh(y + 0.19, ot["mae_interno_media"], height=0.36, color=CINZA, label="Por dentro (5-fold interno)")
+    ax.barh(y - 0.19, ot["mae_externo"], height=0.36, color=AZUL, label="Por fora (dobra externa)")
+    for yy, (a, b) in enumerate(zip(ot["mae_interno_media"], ot["mae_externo"])):
+        ax.text(a + 0.15, yy + 0.19, f"{a:.2f}", va="center", color=TEXTO)
+        ax.text(b + 0.15, yy - 0.19, f"{b:.2f}", va="center", color=TEXTO)
+    ax.axvline(9.18, color=TEXTO, linestyle=":", linewidth=1)
+    ax.text(9.18, -0.62, "persistência 9,18 ", color=TEXTO, ha="right", va="center", fontsize=9)
+    ax.set_yticks(y, ot.index)
+    ax.set(xlabel="MAE (mg/dL), média nas 39 dobras externas", xlim=(0, 15), ylim=(-0.8, len(ot) - 0.4))
+    ax.set_title("Otimismo da seleção: a rede parecia boa por dentro e piorou por fora", loc="left")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, frameon=False)
+    ax.grid(axis="x", color="#e6e6e6", linewidth=0.6)
+    ax.set_axisbelow(True)
+    fig.savefig(FIG / "otimismo_selecao.png", dpi=150)
+    plt.close(fig)
+
+
 def main():
     t0 = time.perf_counter()
     tabela = casos_completos(preparar_coorte().tabela)
@@ -142,23 +167,7 @@ def main():
         modelos.loc[alvo, "mae_interno_selecao"] = linha["mae_interno_media"]
     modelos.to_csv(RES / "modelos_comparacao.csv", float_format="%.4f")
 
-    # Figura para o slide do otimismo
-    fig, ax = plt.subplots(figsize=(7, 3.6), layout="constrained")
-    y = np.arange(len(otimismo))
-    ax.barh(y + 0.18, otimismo["mae_interno_media"], height=0.34, color=CINZA, label="Por dentro (5-fold interno)")
-    ax.barh(y - 0.18, otimismo["mae_externo"], height=0.34, color=AZUL, label="Por fora (dobra externa)")
-    for yy, (a, b) in enumerate(zip(otimismo["mae_interno_media"], otimismo["mae_externo"])):
-        ax.text(a + 0.15, yy + 0.18, f"{a:.2f}", va="center", color=TEXTO)
-        ax.text(b + 0.15, yy - 0.18, f"{b:.2f}", va="center", color=TEXTO)
-    ax.axvline(9.18, color=CINZA, linestyle="--", linewidth=1)
-    ax.text(9.18, len(otimismo) - 0.45, " persistência 9,18", color=TEXTO, va="bottom")
-    ax.set_yticks(y, otimismo.index)
-    ax.set(xlabel="MAE (mg/dL), média nas 39 dobras externas", xlim=(0, otimismo.to_numpy().max() * 1.2),
-           title="Otimismo da seleção: o que parecia bom por dentro piorou por fora")
-    ax.legend(loc="lower right", frameon=False)
-    ax.grid(axis="y", visible=False)
-    fig.savefig(FIG / "otimismo_selecao.png", dpi=150)
-    plt.close(fig)
+    figura_otimismo()
 
     freq = dobras[[f"usa_{g}" for g in GRUPOS]].mean().set_axis(ROTULOS)
     execucao = {
@@ -177,4 +186,7 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--figuras"]:
+        figura_otimismo()
+        sys.exit(0)
     sys.exit(main())
