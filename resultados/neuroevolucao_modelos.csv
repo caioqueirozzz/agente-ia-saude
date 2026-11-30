@@ -1,0 +1,9 @@
+modelo,n,MAE,RMSE,erro_mediano,vies,MAE Saudável,MAE Pré-diabetes,MAE Diabetes tipo 2,usa_genes,fonte
+Persistência,39,9.1820,14.3156,5.5766,1.0852,7.8175,6.7612,12.6748,False,recalculado neste script
+Ridge: histórico,39,10.0426,16.6810,6.4029,0.5447,7.6736,8.9366,13.0098,False,recalculado neste script
+Ridge: histórico + 15 genes,39,11.2318,16.7779,8.5131,1.0762,9.6735,9.7051,13.9828,True,recalculado neste script
+Linear com sinais,39,10.0455,15.3600,6.2288,0.4628,10.3027,6.8927,12.9962,True,recalculado neste script
+"MLP fixa (8 ReLU, sklearn)",39,14.0856,19.1925,9.6104,1.9071,16.6408,9.6825,16.4812,True,recalculado neste script
+MLP evoluída,39,12.6199,19.0243,6.8457,0.1499,15.5480,8.7901,14.1491,True,recalculado neste script
+Ensemble de 7 MLPs evoluídas,39,11.5078,18.4512,6.5175,1.1796,15.3870,6.7650,13.2026,True,recalculado neste script
+MLP fixa Keras (notebook antigo),39,15.2100,20.1900,,,,,,True,"notebook antigo (Keras), não reexecutado"

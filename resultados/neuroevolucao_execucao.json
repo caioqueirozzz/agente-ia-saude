@@ -1,0 +1,40 @@
+{
+  "tempo_total_s": 194.4,
+  "tempo_loo_aninhado_s": 154.1,
+  "tempo_neuroevolucao_producao_s": 23.3,
+  "nucleos": 16,
+  "n_casos": 39,
+  "semente": 42,
+  "orcamento": {
+    "populacao": 10,
+    "geracoes": 8,
+    "elites": 2,
+    "torneio": 2,
+    "k_interno": 5,
+    "max_iter": 500,
+    "lambda_parametros": 0.001,
+    "n_ensemble": 7
+  },
+  "arquiteturas_avaliadas_por_dobra_mediana": 73.0,
+  "producao": {
+    "grupos": [
+      "hist_basico",
+      "gorduras"
+    ],
+    "neuronios": 10,
+    "camadas": 1,
+    "log_alpha": -2.95,
+    "ativacao": "relu",
+    "descricao": "10 relu, alpha=10^-3.0, 14 entradas",
+    "fitness": 9.94946933599593,
+    "mae_interno": 9.78846933599593
+  },
+  "versoes": {
+    "python": "3.11.2",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "joblib": "1.6.0"
+  }
+}

@@ -137,6 +137,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pytest                       # testes com dados sintéticos
 .venv/bin/python -m cgm.treinar_producao         # treina e salva models/modelo_producao.joblib
 .venv/bin/python scripts/exportar_6_dias.py CGMacros-001   # gera data/entradas/CGMacros-001_d1_d6.csv
+.venv/bin/python scripts/rodar_neuroevolucao.py      # Fase 2: LOO aninhado (~3 min em 16 núcleos) → resultados/ e figuras/
 ```
 
 ```python

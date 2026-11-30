@@ -1,0 +1,11 @@
+atributos,modelo,n_genes,n,MAE,RMSE,erro_mediano,vies
+Histórico,Ridge,0,39,10.0426,16.6810,6.4029,0.5447
+Histórico,MLP fixa,0,39,19.1693,24.4626,15.0947,-1.4837
+Histórico + carboidratos D7–D9,Ridge,3,39,9.4801,14.8612,6.0934,0.5365
+Histórico + carboidratos D7–D9,MLP fixa,3,39,15.0510,21.6257,10.8435,0.8059
+Histórico + Fitbit D7–D9,Ridge,3,39,10.2152,16.8167,6.8856,0.3149
+Histórico + Fitbit D7–D9,MLP fixa,3,39,11.4639,16.2568,8.8717,-2.5163
+Histórico + 5 genes de D9,Ridge,5,39,10.4855,16.4596,6.5165,0.2565
+Histórico + 5 genes de D9,MLP fixa,5,39,13.0441,16.7195,9.5353,2.1182
+Histórico + 15 genes,Ridge,15,39,10.7905,15.8303,7.5111,0.2166
+Histórico + 15 genes,MLP fixa,15,39,14.0856,19.1925,9.6104,1.9071
