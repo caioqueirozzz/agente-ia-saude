@@ -1,12 +1,12 @@
 {
   "tempos": {
-    "sementes_e_lp_s": 67.6,
-    "varredura_s": 22.3,
-    "sensibilidade_estrategias_s": 9.9,
-    "cruzamentos_s": 232.2,
-    "total_s": 337.2
+    "sementes_e_lp_s": 116.2,
+    "varredura_s": 37.8,
+    "sensibilidade_estrategias_s": 15.9,
+    "cruzamentos_s": 164.6,
+    "total_s": 340.4
   },
-  "nucleos": 16,
+  "nucleos": 8,
   "n_participantes": 44,
   "n_sementes": 20,
   "orcamento_varredura": 2000,

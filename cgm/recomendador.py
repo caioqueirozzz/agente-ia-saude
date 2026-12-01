@@ -3,10 +3,11 @@
 Dois modos:
 - "quantidades": 15 genes contínuos (5 totais diários × D7–D9) em desvio relativo ao padrão;
 - "cardapio": genes inteiros que escolhem refeições reais da própria pessoa em D1–D6.
-Objetivos (minimizar): glicose média de D9 prevista (saturada em PISO_GLICOSE) e esforço de mudança
+Objetivos (minimizar): glicose média de D9 prevista e esforço de mudança
 (no cardápio: fração de vagas trocadas em relação ao cardápio típico). Com n_objetivos=3 entra também
 a incerteza da redução (desvio-padrão, entre os membros do bootstrap, da diferença manter − plano);
-o padrão é 2 (ver C.N_OBJETIVOS_NSGA). A incerteza sempre aparece na saída como faixa de 80% da redução. Plausibilidade (Mahalanobis) entra como restrição.
+o padrão é 2 (ver C.N_OBJETIVOS_NSGA). A incerteza sempre aparece na saída como faixa de 80% da redução.
+Plausibilidade (Mahalanobis) e o piso para a previsão de D9 entram como restrições.
 
 Nada aqui lê D7–D9 ou o D9 observado: a entrada é recortada para seis dias antes de qualquer cálculo.
 """
@@ -217,14 +218,14 @@ class Contexto:
     x_manter: np.ndarray | None = None   # desvios de "manter" (zeros; no cardápio, o cardápio típico)
 
     def avaliar(self, x):
-        """x: (n, 15) desvios. Devolve F (n, 3) = [glicose saturada, esforço, incerteza], violação (n,)
+        """x: (n, 15) desvios. Devolve F (n, 3) = [glicose prevista, esforço, incerteza], violação (n,)
         e glicose prevista (n,). O NSGA-II usa as n_objetivos primeiras colunas de F."""
         principal, membros = self.modelo.prever_membros(self.h, x)
         glicose = self.base + principal
-        F = np.column_stack([np.maximum(glicose, C.PISO_GLICOSE), np.abs(x).mean(axis=1),
+        F = np.column_stack([glicose, np.abs(x).mean(axis=1),
                              (self.membros_manter[:, None] - membros).std(axis=0)])
         viol = self.plaus.violacao(x, self.limite_plaus) if self.plaus is not None else np.zeros(len(x))
-        return F, viol, glicose
+        return F, viol + np.clip(C.PISO_GLICOSE - glicose, 0, None), glicose
 
 
 def nsga_quantidades(ctx, semente, populacao, geracoes, cruzamento=C.CRUZAMENTO_QUANTIDADES, ao_gerar=None):
@@ -319,23 +320,20 @@ def nsga_cardapio(ctx, card, preferencias, semente, populacao, geracoes, cruzame
     return res, card.desvios(res.populacao, ctx.confiavel.to_numpy())
 
 
-def reducao_saturada(glicose, glicose_manter):
-    return glicose_manter - np.maximum(np.asarray(glicose, dtype=float), C.PISO_GLICOSE)
-
-
 def escolher_planos(F, glicose, glicose_manter):
     """Índices (na frente) dos planos Conservador, Equilibrado e Intenso, ou {} se não há redução.
 
     A escolha usa só o compromisso redução × esforço: primeiro filtramos os pontos não dominados
     nesses dois eixos (com 3 objetivos a frente tem pontos que só estão nela por terem incerteza menor).
-    A redução é saturada no piso, como no objetivo do NSGA-II: glicose_manter − max(glicose, PISO).
-    Abaixo do piso não há ganho; entre pontos empatados pela saturação, fica o de menor esforço.
+    Só considera planos cuja previsão respeita o piso, como na busca do NSGA-II.
+    Se a frente tiver poucas alternativas, o mesmo plano pode ocupar mais de um rótulo.
     - Intenso: maior redução prevista (empate: menor esforço);
     - Conservador: menor esforço entre os que alcançam ≥ FRACAO_CONSERVADOR da maior redução;
     - Equilibrado: joelho da curva redução × esforço, no trecho entre o conservador e o intenso.
     """
-    reducao = reducao_saturada(glicose, glicose_manter)
-    com_reducao = np.flatnonzero(reducao > C.REDUCAO_MINIMA)
+    glicose = np.asarray(glicose, dtype=float)
+    reducao = glicose_manter - glicose
+    com_reducao = np.flatnonzero((glicose >= C.PISO_GLICOSE) & (reducao > C.REDUCAO_MINIMA))
     if not len(com_reducao):
         return {}
     F2 = np.column_stack([-reducao[com_reducao], F[com_reducao, 1]])
@@ -462,6 +460,7 @@ def recomendar(serie_6_dias: pd.DataFrame, bio: dict | None = None, preferencias
             F0, v0, g0 = ctx.avaliar(X[i][None])
             F1, v1, g1 = ctx.avaliar(xp[None])
             if (ag.dentro_do_dominio(xp[None], *reparo)[0] and v1[0] <= v0[0] + 1e-9
+                    and g1[0] >= C.PISO_GLICOSE
                     and g1[0] <= g0[0] + 1e-9 and F1[0, 1] <= F0[0, 1] + 1e-9):
                 X[i], compensacoes[i] = xp, cp
         Fp, vp, _ = ctx.avaliar(X[frente])
@@ -474,17 +473,17 @@ def recomendar(serie_6_dias: pd.DataFrame, bio: dict | None = None, preferencias
     parada = {"geracoes": int(res.historico["geracao"].iloc[-1]), "avaliacoes": res.avaliacoes,
               "n_frente": len(frente)}
     if not len(frente):
-        return _abster("nenhum plano viável (restrições de energia, repetição, limite por gene ou plausibilidade).",
+        return _abster("nenhum plano viável respeita o piso de glicose e as demais restrições.",
                        historico=res.historico, parada=parada, contexto=ctx, **comum)
     F_frente = ctx.avaliar(X[frente])[0]          # objetivos já com o polimento aplicado
     if card is not None:
         F_frente[:, 1] = card.esforco(res.populacao[frente], confiavel.to_numpy())
     fronteira = pd.DataFrame({"glicose_d9_prevista": glic_frente,
-                              "reducao_prevista": reducao_saturada(glic_frente, ctx.glicose_manter),
+                              "reducao_prevista": ctx.glicose_manter - glic_frente,
                               "esforco": F_frente[:, 1], "incerteza": F_frente[:, 2], "plano": ""})
     escolhidos = escolher_planos(F_frente, glic_frente, ctx.glicose_manter)
     if not escolhidos:
-        return Recomendacao(status="manter", motivo="nenhum plano da frente reduz a glicose prevista.",
+        return Recomendacao(status="manter", motivo="nenhum plano viável reduz a glicose prevista sem cruzar o piso",
                             fronteira=fronteira, historico=res.historico, parada=parada, contexto=ctx, **comum)
 
     cenarios, planos, cardapios, explicacoes, shapley, restricoes, esforcos = {}, {}, {}, {}, {}, {}, {}

@@ -33,6 +33,9 @@ def test_demonstracao_completa(modo):
     textos = " ".join(m.value for m in at.markdown)
     assert "Redução prevista pelo modelo" in textos                   # frases do "Por quê?"
     at.radio(key="plano_porque").set_value("Intenso").run()
+    legenda = next(c.value for c in at.caption if "Contribuições por Shapley exato" in c.value)
+    assert "A soma das contribuições é a diferença na glicose de D9 prevista: plano − manter." in legenda
+    assert "A redução exibida usa o sinal oposto: manter − plano." in legenda
     sliders = [s for s in at.slider if s.key and s.key.startswith("sim_")]
     assert sliders
     antes = at.metric[-3].value

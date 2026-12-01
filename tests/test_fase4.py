@@ -115,14 +115,13 @@ def test_cardapio_tipico_e_a_combinacao_mais_proxima_do_dia_medio():
 
 def test_piso_na_escolha_dos_planos():
     from cgm.recomendador import escolher_planos
-    glicose = np.array([92.0, 89.0, 85.0])
-    F = np.column_stack([np.maximum(glicose, C.PISO_GLICOSE), [0.01, 0.02, 0.03]])
+    glicose = np.array([92.0, 89.0, 85.0, C.PISO_GLICOSE])
+    F = np.column_stack([glicose, [0.01, 0.02, 0.03, 0.04]])
     planos = escolher_planos(F, glicose, glicose_manter=95.0)
-    assert planos["Intenso"] == 1                    # 89 com menos esforço; nunca o 85 só por ser mais baixo
-    F[:, 1] = [0.01, 0.04, 0.03]                     # o de 89 custa mais que o de 85: empate saturado → menor esforço
-    assert escolher_planos(F, glicose, 95.0)["Intenso"] == 2
-    F[:, 1] = [0.01, 0.04, 0.05]                     # 89 custa mais e 85 mais ainda: fica o de 89 (maior redução)
-    assert escolher_planos(F, glicose, 95.0)["Intenso"] == 1
+    assert planos["Intenso"] == 3
+    assert set(planos.values()) <= {0, 3}
+    assert set(escolher_planos(F[:3], glicose[:3], 95.0).values()) == {0}
+    assert escolher_planos(F[1:3], glicose[1:3], 95.0) == {}
 
 
 def test_mudanca_relativa_do_cardapio():

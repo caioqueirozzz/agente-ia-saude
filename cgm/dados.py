@@ -1,5 +1,6 @@
 """Leitura, limpeza, cobertura e seleção de dias (Fase 1 do notebook 00)."""
 import re
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -59,9 +60,10 @@ def carregar_bio(pasta=C.PASTA_CSV):
 
 
 def carregar_coorte(pasta=C.PASTA_CSV, cache=True):
-    """Lê todos os CSVs de participantes. Guarda um Parquet em data/processed (fora do Git)."""
-    pasta = Path(pasta)
-    arquivo_cache = C.PASTA_PROCESSADOS / "series_limpas.parquet"
+    """Lê todos os CSVs de participantes e guarda um Parquet por pasta de origem."""
+    pasta = Path(pasta).expanduser().resolve()
+    chave = sha256(str(pasta).encode()).hexdigest()
+    arquivo_cache = C.PASTA_PROCESSADOS / f"series_limpas_{chave}.parquet"
     if cache and arquivo_cache.is_file():
         return pd.read_parquet(arquivo_cache)
     arquivos = sorted(pasta.glob("CGMacros-*/CGMacros-*.csv"))

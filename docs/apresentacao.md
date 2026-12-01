@@ -88,13 +88,13 @@ Há ainda um quarto AG, de objetivo único, só para medir o gap até o `linprog
   - a busca aleatória com o mesmo orçamento fica em 81,6% e 76,6%;
   - o AG vence em 100% das 880 execuções.
 - Legenda da tabela: % do ótimo = (custo de manter − custo do AG) / (custo de manter − custo do `linprog`).
-- **O cardápio é combinatório:** escolher refeições reais por vaga e por dia, com energia, repetição e plausibilidade. Só 0,05% dos cardápios sorteados ao acaso são viáveis; aí não há solver exato simples, e o AG é a ferramenta.
+- **O cardápio é combinatório:** escolher refeições reais por vaga e por dia, com energia, repetição, plausibilidade e o piso de glicose prevista. Em média só 0,034% dos cardápios sorteados ao acaso são viáveis; aí não há solver exato simples, e o AG é a ferramenta.
 
 ## 7. NSGA-II e os três planos — *Roberto* (1:15)
 
 Figura: `figuras/ag_pareto_exemplo.png`.
 
-- **Dois objetivos:** a glicose de D9 prevista (saturada no piso de 90 mg/dL) e o esforço.
+- **Dois objetivos:** a glicose de D9 prevista e o esforço. Planos com previsão abaixo de 90 mg/dL são inviáveis.
   - A incerteza era o 3º objetivo. Saiu porque acompanha o esforço (correlação de 0,95 no modo quantidades) e porque uma fronteira 2D se explica melhor.
   - Ela continua em cada plano como faixa de 80% da redução. A faixa da redução não inclui o erro do modelo comum aos dois cenários nem mede o efeito real.
 - **Restrições:**
@@ -124,7 +124,7 @@ Plano B: `figuras/app_evolucao.png`, `app_planos.png`, `app_porque.png`, `app_si
 **Segunda opção de pessoa nunca vista** (se perguntarem, ou se o 018 der problema).
 - O `CGMacros-001` tem 9 dias, mas falta a fibra de D9; por isso não está nos 39 casos do treino.
 - Para usá-lo, gerar o arquivo com `python scripts/exportar_6_dias.py CGMacros-001` e enviar `data/entradas/CGMacros-001_d1_d6.csv` em "Enviar CSV".
-- No modo quantidades: Conservador 2,2, Equilibrado 4,7 e Intenso 7,5 mg/dL. No cardápio, o Conservador troca 1 refeição (2,1 mg/dL).
+- No modo quantidades: Conservador 2,0, Equilibrado 4,7 e Intenso 7,4 mg/dL. No cardápio, o Conservador troca 1 refeição (2,1 mg/dL).
 - Para mostrar o "manter": o `CGMacros-019` (também nunca visto) tem previsão de 86,6 mg/dL e recebe "glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida".
 
 **2. Mostrar o "Por quê?" (~0:30).** No Equilibrado, carboidratos respondem pela redução inteira.

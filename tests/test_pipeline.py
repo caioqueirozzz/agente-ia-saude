@@ -5,10 +5,31 @@ import pytest
 from cgm import ag
 from cgm import config as C
 from cgm.atributos import atributos_historicos, padrao_pessoal, totais_diarios
+from cgm.coorte import preparar_coorte
 from cgm.dados import numerar_dias, preparar_serie
 from cgm.recomendador import montar_dominio, otimizar_quantidades, recomendar
 
 from conftest import gerar_serie
+
+
+def test_cache_de_series_respeita_pasta_dos_csvs(tmp_path, monkeypatch):
+    monkeypatch.setattr(C, "PASTA_PROCESSADOS", tmp_path / "processed")
+    a, b = tmp_path / "a", tmp_path / "b"
+    for pasta, glicose, hba1c in ((a, 100, 5.2), (b, 140, 7.1)):
+        participante = pasta / "CGMacros-001"
+        participante.mkdir(parents=True)
+        gerar_serie().assign(**{"Libre GL": glicose}).to_csv(
+            participante / "CGMacros-001.csv", index=False)
+        pd.DataFrame({"subject": [1], "a1c_pdl_lab": [hba1c]}).to_csv(pasta / "bio.csv", index=False)
+
+    assert preparar_coorte(a).series["libre_gl"].eq(100).all()
+    esperado = preparar_coorte(b, cache=False)
+    assert esperado.series["libre_gl"].eq(140).all()
+    assert esperado.bio["hba1c"].item() == 7.1
+    atual = preparar_coorte(b)
+    assert atual.bio["hba1c"].item() == 7.1
+    pd.testing.assert_frame_equal(atual.series, esperado.series)
+    assert preparar_coorte(a).series["libre_gl"].eq(100).all()
 
 
 def test_recomenda_a_partir_de_csv_de_6_dias(tmp_path, modelo_sintetico):

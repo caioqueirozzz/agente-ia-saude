@@ -8,7 +8,11 @@ Usamos o [CGMacros v1.0.0](https://doi.org/10.13026/3z8q-x658) (PhysioNet). As r
 
 ## Como rodar
 
+**Entrega ao professor:** envie apenas [`Notebooks/projeto_completo_final.ipynb`](Notebooks/projeto_completo_final.ipynb). Ele inclui o código das cinco fases e as saídas da execução. Para reexecutá-lo fora do repositório, use as dependências indicadas no próprio notebook e ajuste `PASTA_CSV` para a pasta extraída do CGMacros v1.0.0 (com `bio.csv` e as subpastas dos participantes). Não são necessários `cgm/`, scripts, modelos ou resultados prontos. A neuroevolução roda por padrão; para omitir essa etapa demorada, use `RODAR_NEUROEVOLUCAO = False`.
+
 É preciso **Python ≥ 3.11**, porque o pandas 3 exige essa versão. O arquivo `.python-version` fixa a 3.11, e testamos com a 3.11.2.
+
+Para reproduzir os MAEs da neuroevolução, use **Python 3.11.2** e as versões exatas de `requirements.txt`. A reprodução com os CSVs oficiais usou NumPy 2.4.6, pandas 3.1.2, SciPy 1.17.1 e scikit-learn 1.9.1, com `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1` no comando de neuroevolução. Versões diferentes podem selecionar arquiteturas diferentes.
 
 ```sh
 python3.11 -m venv .venv
@@ -18,7 +22,7 @@ python3.11 -m venv .venv
 Os dados brutos não estão no Git. Baixe o CGMacros do PhysioNet e extraia os CSVs em `cgmacros/CGMacros/`, com uma pasta por participante e o `bio.csv`. Depois, na raiz do projeto:
 
 ```sh
-.venv/bin/python -m pytest                            # 34 testes (os do app pulam sem models/ e data/entradas/)
+.venv/bin/python -m pytest                            # 36 testes (os do app pulam sem models/ e data/entradas/)
 .venv/bin/python scripts/rodar_neuroevolucao.py       # LOO aninhado da neuroevolução (~3 min em 16 núcleos)
 .venv/bin/python scripts/rodar_selecao_linear.py      # AG de seleção de atributos do modelo linear (~8 s)
 .venv/bin/python -m cgm.treinar_producao              # salva models/modelo_producao.joblib e modelo_alternativo.joblib
@@ -31,7 +35,11 @@ Os dados brutos não estão no Git. Baixe o CGMacros do PhysioNet e extraia os C
 .venv/bin/python scripts/capturar_app.py              # prints das abas em figuras/app_*.png (usa o Chrome do sistema)
 ```
 
-O [notebook](Notebooks/00_projeto_completo.ipynb) importa `cgm/` e lê `resultados/`. Com `RECALCULAR = False`, roda num kernel limpo em segundos; com `True`, roda antes os scripts acima.
+Em um clone limpo, instale `requirements-dev.txt` e aponte `PASTA_CSV` na primeira célula do [notebook](Notebooks/00_projeto_completo.ipynb) para os CSVs extraídos, se não estiverem no caminho padrão. Também é possível definir `CGMACROS_CSV_DIR` antes de iniciar o kernel. O notebook usa `cgm/` e os resultados que já vêm no repositório e gera automaticamente os modelos locais e os artefatos necessários que faltarem. Use `RECALCULAR = True` para refazer todos os experimentos.
+
+```sh
+.venv/bin/jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=1200 Notebooks/00_projeto_completo.ipynb
+```
 
 Para usar o agente direto no Python:
 
@@ -59,7 +67,7 @@ print(rec.resumo())
    - Comparamos persistência, Ridge, linear com sinais, MLPs e ensemble em LOO. Onde há escolha, usamos LOO aninhado.
    - O modelo de produção é linear com sinais, com 100 membros de bootstrap, e usa só carboidratos de D7–D9 (ver Resultados).
 4. **Otimizador** (`cgm/ag.py`, `cgm/nsga2.py`, `cgm/recomendador.py`)
-   - O NSGA-II foi escrito à mão com NumPy e minimiza a glicose de D9 prevista (saturada em 90 mg/dL) e o esforço.
+   - O NSGA-II foi escrito à mão com NumPy e minimiza a glicose de D9 prevista e o esforço. Planos com previsão abaixo de 90 mg/dL são inviáveis nos dois modos.
    - Restrições: ±30% por medida e por dia, faixa P5–P95 do treino, energia diária a ±10% e plausibilidade por distância de Mahalanobis.
    - Os três planos saem da frente de Pareto:
      - Intenso: a maior redução;
@@ -129,23 +137,23 @@ print(rec.resumo())
 - **Limite por gene:** com ±10%, ±20% e ±30%, o Intenso mediano prevê 3,0, 5,9 e 8,9 mg/dL (`figuras/ag_sensibilidade_limites.png`).
 - **Cruzamento:**
   - no modo quantidades, o cruzamento por blocos diários venceu o aritmético em hipervolume em 32 de 44 pessoas;
-  - no cardápio, só 0,05% dos cardápios sorteados ao acaso são viáveis, contra 100% da população final do NSGA-II.
+  - no cardápio, em média só 0,034% dos candidatos sorteados ao acaso são viáveis, contra 89,3% da população final do NSGA-II com cruzamento por dia (mediana de 100%).
 - **2 objetivos, não 3:**
   - a incerteza saiu dos objetivos porque, no modo quantidades, a correlação dela com o esforço nos pontos da frente é 0,95; no cardápio é 0,40, e mesmo assim preferimos uma fronteira 2D, que é mais fácil de explicar;
-  - o custo medido no cardápio é de 5,88 contra 6,24 de hipervolume mediano; 2 objetivos venceram em 8 de 31 pessoas (`resultados/fase3_objetivos_2x3.csv`);
+  - no cardápio, o hipervolume mediano com 2 objetivos é de 5,76, contra 6,24 com 3; 2 objetivos venceram em 7 de 31 pessoas (`resultados/fase3_objetivos_2x3.csv`);
   - a incerteza continua em cada plano como faixa de 80% da redução.
 - **Mahalanobis:**
   - no modo quantidades, 0 de 193.920 avaliações violaram a restrição; os limites de ±30% seguram antes;
-  - no cardápio, ela barrou 1.311 de 193.920 avaliações durante a busca, e nenhum plano final mudaria sem ela.
+  - no cardápio, 1.320 de 193.920 candidatos avaliados violaram a restrição. Nenhum plano selecionado na ablação sem a restrição a violaria, mas a trajetória da busca pode mudar.
 
 ### O agente na coorte (`resultados/coorte_recomendacoes.csv`)
 
 | Modo | Planos | "Manter" | Redução mediana C / E / I (mg/dL) | Tempo por pessoa |
 | --- | ---: | ---: | --- | ---: |
-| Quantidades | 32 | 12 (piso de 90 mg/dL) | 2,3 / 5,1 / 8,9 | 0,33 s |
-| Cardápio | 29 | 15 (12 pelo piso, 3 sem plano que reduza) | 2,7 / 5,1 / 5,9 | 0,62 s |
+| Quantidades | 32 | 12 (piso de 90 mg/dL) | 2,3 / 5,1 / 8,9 | 1,09 s |
+| Cardápio | 29 | 15 (12 pelo piso, 3 sem plano que reduza) | 2,7 / 4,8 / 5,9 | 2,01 s |
 
-- No cardápio, o Conservador mediano troca 1 refeição, o Equilibrado 2 e o Intenso 3.
+- No cardápio, o Conservador mediano troca 1 refeição, o Equilibrado 2 e o Intenso 4. Nenhum dos 183 planos rotulados nos dois modos prevê D9 abaixo de 90 mg/dL.
 - No modo quantidades, a faixa de 80% da redução tem largura mediana de 5,8 mg/dL, e o intervalo de previsão de 80% da glicose de cada cenário tem 34,0. A diferença vem do pareamento: manter e plano vêm do mesmo membro do bootstrap. A faixa da redução não inclui o erro do modelo comum aos dois cenários nem mede o efeito real.
 
 ### Exemplo: CGMacros-018
@@ -163,7 +171,7 @@ O cardápio completo e as explicações estão em [`resultados/exemplo_cardapio.
 
 - **Persistência como referência.** Qualquer modelo precisa ser comparado com "D9 = média de D1–D6". Mostramos isso mesmo com o resultado contra nós.
 - **Linear com sinais no otimizador.** O sinal forçado impede o AG de explorar efeitos implausíveis do tipo "comer mais carboidrato baixa a glicose". O ensemble de MLPs fica no app como modelo alternativo, com o MAE dele visível.
-- **Piso de 90 mg/dL.** É uma hipótese acadêmica: abaixo disso o custo satura, para não premiar hipoglicemia. Quem já está abaixo recebe "glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida".
+- **Piso de 90 mg/dL.** É uma restrição acadêmica sobre a previsão pontual de D9, não uma garantia clínica. Se manter já está no piso ou abaixo, o agente não sugere mudança. Se não encontra alternativa viável com redução, também não propõe um plano.
 - **Dois nomes, duas faixas.**
   - A glicose de cada cenário tem um **intervalo de previsão de 80%**: resíduos do LOO externo mais a dispersão entre membros.
   - A redução tem uma **faixa de 80% da redução (incerteza do ajuste do modelo, bootstrap pareado)**: para cada membro do bootstrap, manter − plano. O erro comum aos dois cenários cancela.
