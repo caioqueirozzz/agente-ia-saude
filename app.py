@@ -352,9 +352,10 @@ with abas[4]:
         else:
             st.caption("Nenhuma restrição está no limite: o plano parou porque o esforço extra não compensava.")
         st.caption("Contribuições por Shapley exato entre grupos (32 combinações por medida, 8 por dia). "
-                   "A soma das contribuições é igual à redução prevista. No modelo linear, mudar uma medida por vez "
-                   "dá o mesmo número; no ensemble de MLPs há interação entre medidas e o Shapley reparte essa "
-                   "interação.")
+                   "A soma das contribuições é a diferença na glicose de D9 prevista: plano − manter. "
+                   "A redução exibida usa o sinal oposto: manter − plano. "
+                   "No modelo linear, mudar uma medida por vez dá a mesma contribuição; "
+                   "no ensemble de MLPs, o Shapley reparte a interação entre medidas.")
 
 # ------------------------------------------------------------------ Simulador
 
