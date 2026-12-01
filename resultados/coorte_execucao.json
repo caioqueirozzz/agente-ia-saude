@@ -20,22 +20,22 @@
       },
       "reducao_mediana": {
         "Conservador": 2.677,
-        "Equilibrado": 5.092,
+        "Equilibrado": 4.797,
         "Intenso": 5.855
       },
       "esforco_mediano": {
         "Conservador": 0.0776,
-        "Equilibrado": 0.1834,
-        "Intenso": 0.2248
+        "Equilibrado": 0.1907,
+        "Intenso": 0.2433
       },
-      "largura_pareada_mediana": 5.2255176521958475,
+      "largura_pareada_mediana": 5.0324230273425075,
       "largura_marginal_mediana": 33.65626285643921,
-      "tempo_mediano_s": 0.6247438125001281,
-      "tempo_max_s": 0.667395698999826,
+      "tempo_mediano_s": 2.0111303479970957,
+      "tempo_max_s": 3.195494913001312,
       "trocas_medianas": {
         "Conservador": 1.0,
         "Equilibrado": 2.0,
-        "Intenso": 3.0
+        "Intenso": 4.0
       }
     },
     "quantidades": {
@@ -54,9 +54,9 @@
         "Intenso": 0.0498
       },
       "largura_pareada_mediana": 5.751172095873763,
-      "largura_marginal_mediana": 34.00415147444189,
-      "tempo_mediano_s": 0.3293906560002142,
-      "tempo_max_s": 0.35230103399953805
+      "largura_marginal_mediana": 34.03534556323711,
+      "tempo_mediano_s": 1.0865003839990095,
+      "tempo_max_s": 1.7727014489973953
     }
   },
   "cardapio_tipico_vs_dia_medio": {
@@ -70,5 +70,5 @@
     "combinacoes_medianas": 1065.0,
     "combinacoes_max": 291600
   },
-  "tempo_total_s": 33.4
+  "tempo_total_s": 112.8
 }

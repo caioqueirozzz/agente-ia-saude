@@ -39,16 +39,16 @@ Números de `resultados/`. Se a pergunta for sobre outro número, abra o CSV ind
 
 **Por que um AG se existe `linprog`?**
 - O `linprog` só resolve o caso linear de objetivo único, e o usamos para medir o gap: o AG chega a 99,3% do ótimo.
-- O cardápio é combinatório e com restrições: só 0,05% dos cardápios aleatórios são viáveis. O NSGA-II também entrega a fronteira inteira, não um ponto.
+- O cardápio é combinatório e com restrições: em média só 0,034% dos cardápios aleatórios são viáveis. O NSGA-II também entrega a fronteira inteira, não um ponto.
 
 **Por que 2 objetivos e não 3?**
 - No modo quantidades, a incerteza tem correlação de 0,95 com o esforço nos pontos da frente: é quase redundante.
-- No cardápio, a correlação é 0,40, e o NSGA-II com 3 objetivos teve hipervolume um pouco maior (6,24 contra 5,88; 2 objetivos venceram em 8 de 31 pessoas). Preferimos uma fronteira 2D, que é mais clara.
+- No cardápio, a correlação é 0,40, e o NSGA-II com 3 objetivos teve hipervolume um pouco maior (6,24 contra 5,76; 2 objetivos venceram em 7 de 31 pessoas). Preferimos uma fronteira 2D, que é mais clara.
 - A incerteza continua em cada plano como faixa de 80% da redução.
 
 **A restrição de Mahalanobis serve para quê, se nunca fica ativa?**
 - No modo quantidades, 0 de 193.920 avaliações a violaram, porque os limites de ±30% seguram antes.
-- No cardápio, ela barrou 1.311 de 193.920 avaliações durante a busca, mas nenhum plano final mudaria sem ela.
+- No cardápio, 1.320 de 193.920 candidatos avaliados violaram a restrição. Na ablação, nenhum plano selecionado sem a restrição a violaria, embora a trajetória da busca possa mudar.
 - É uma salvaguarda para preferências mais soltas (por exemplo, "liberar limite por gene").
 
 **Por que o modelo dá mais peso a D7 que a D9?**

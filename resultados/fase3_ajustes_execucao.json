@@ -4,16 +4,16 @@
     "cardapio": {
       "pessoas_com_frente": 26,
       "mediana": 0.4025931457579892,
-      "p25": 0.3155070889124891,
+      "p25": 0.31643706965401514,
       "minimo": -0.01298137275522088,
-      "pessoas_acima_de_0_9": 1
+      "pessoas_acima_de_0_9": 2
     },
     "quantidades": {
       "pessoas_com_frente": 32,
       "mediana": 0.9525491071254106,
       "p25": 0.9499844916082263,
       "minimo": 0.7623711699151486,
-      "pessoas_acima_de_0_9": 30
+      "pessoas_acima_de_0_9": 29
     }
   },
   "correlacao_acima_do_limiar": {
@@ -45,11 +45,11 @@
     },
     "cardapio": {
       "pessoas": 31,
-      "intenso_mediano_2": 5.564858698255972,
+      "intenso_mediano_2": 5.273251504452429,
       "intenso_mediano_3": 6.192555115130404,
-      "hipervolume_mediano_2": 5.876821180607035,
+      "hipervolume_mediano_2": 5.7641195940686725,
       "hipervolume_mediano_3": 6.243042618782693,
-      "pessoas_hv_2_maior": 8
+      "pessoas_hv_2_maior": 7
     }
   },
   "mahalanobis": {
@@ -62,9 +62,9 @@
     "cardapio": {
       "pessoas": 32,
       "avaliacoes_nsga": 193920,
-      "avaliacoes_nsga_que_violam": 1311,
+      "avaliacoes_nsga_que_violam": 1320,
       "pessoas_com_alguma_violacao": 28,
-      "sorteios_que_cumprem_outras_restricoes": 81,
+      "sorteios_que_cumprem_outras_restricoes": 80,
       "desses_barrados_por_mahalanobis": 0,
       "frac_pop_final_sem_restricao_que_violaria_mediana": 0.0,
       "planos_sem_restricao_que_violariam": 0,
@@ -78,6 +78,6 @@
       "pessoas_com_diferenca_maior_que_0_5": 7
     }
   },
-  "tempo_s": 77.4,
-  "nucleos": 16
+  "tempo_s": 175.2,
+  "nucleos": 8
 }

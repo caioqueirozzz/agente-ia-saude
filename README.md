@@ -10,6 +10,8 @@ Usamos o [CGMacros v1.0.0](https://doi.org/10.13026/3z8q-x658) (PhysioNet). As r
 
 É preciso **Python ≥ 3.11**, porque o pandas 3 exige essa versão. O arquivo `.python-version` fixa a 3.11, e testamos com a 3.11.2.
 
+Para reproduzir os MAEs da neuroevolução, use **Python 3.11.2** e as versões exatas de `requirements.txt`. A reprodução com os CSVs oficiais usou NumPy 2.4.6, pandas 3.1.2, SciPy 1.17.1 e scikit-learn 1.9.1, com `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1` no comando de neuroevolução. Versões diferentes podem selecionar arquiteturas diferentes.
+
 ```sh
 python3.11 -m venv .venv
 .venv/bin/pip install -r requirements.txt          # requirements-dev.txt: + playwright, nbconvert, ipykernel
@@ -18,7 +20,7 @@ python3.11 -m venv .venv
 Os dados brutos não estão no Git. Baixe o CGMacros do PhysioNet e extraia os CSVs em `cgmacros/CGMacros/`, com uma pasta por participante e o `bio.csv`. Depois, na raiz do projeto:
 
 ```sh
-.venv/bin/python -m pytest                            # 34 testes (os do app pulam sem models/ e data/entradas/)
+.venv/bin/python -m pytest                            # 36 testes (os do app pulam sem models/ e data/entradas/)
 .venv/bin/python scripts/rodar_neuroevolucao.py       # LOO aninhado da neuroevolução (~3 min em 16 núcleos)
 .venv/bin/python scripts/rodar_selecao_linear.py      # AG de seleção de atributos do modelo linear (~8 s)
 .venv/bin/python -m cgm.treinar_producao              # salva models/modelo_producao.joblib e modelo_alternativo.joblib
@@ -133,23 +135,23 @@ print(rec.resumo())
 - **Limite por gene:** com ±10%, ±20% e ±30%, o Intenso mediano prevê 3,0, 5,9 e 8,9 mg/dL (`figuras/ag_sensibilidade_limites.png`).
 - **Cruzamento:**
   - no modo quantidades, o cruzamento por blocos diários venceu o aritmético em hipervolume em 32 de 44 pessoas;
-  - no cardápio, só 0,05% dos cardápios sorteados ao acaso são viáveis, contra 100% da população final do NSGA-II.
+  - no cardápio, em média só 0,034% dos candidatos sorteados ao acaso são viáveis, contra 89,3% da população final do NSGA-II com cruzamento por dia (mediana de 100%).
 - **2 objetivos, não 3:**
   - a incerteza saiu dos objetivos porque, no modo quantidades, a correlação dela com o esforço nos pontos da frente é 0,95; no cardápio é 0,40, e mesmo assim preferimos uma fronteira 2D, que é mais fácil de explicar;
-  - o custo medido no cardápio é de 5,88 contra 6,24 de hipervolume mediano; 2 objetivos venceram em 8 de 31 pessoas (`resultados/fase3_objetivos_2x3.csv`);
+  - no cardápio, o hipervolume mediano com 2 objetivos é de 5,76, contra 6,24 com 3; 2 objetivos venceram em 7 de 31 pessoas (`resultados/fase3_objetivos_2x3.csv`);
   - a incerteza continua em cada plano como faixa de 80% da redução.
 - **Mahalanobis:**
   - no modo quantidades, 0 de 193.920 avaliações violaram a restrição; os limites de ±30% seguram antes;
-  - no cardápio, ela barrou 1.311 de 193.920 avaliações durante a busca, e nenhum plano final mudaria sem ela.
+  - no cardápio, 1.320 de 193.920 candidatos avaliados violaram a restrição. Nenhum plano selecionado na ablação sem a restrição a violaria, mas a trajetória da busca pode mudar.
 
 ### O agente na coorte (`resultados/coorte_recomendacoes.csv`)
 
 | Modo | Planos | "Manter" | Redução mediana C / E / I (mg/dL) | Tempo por pessoa |
 | --- | ---: | ---: | --- | ---: |
-| Quantidades | 32 | 12 (piso de 90 mg/dL) | 2,3 / 5,1 / 8,9 | 0,33 s |
-| Cardápio | 29 | 15 (12 pelo piso, 3 sem plano que reduza) | 2,7 / 5,1 / 5,9 | 0,62 s |
+| Quantidades | 32 | 12 (piso de 90 mg/dL) | 2,3 / 5,1 / 8,9 | 1,09 s |
+| Cardápio | 29 | 15 (12 pelo piso, 3 sem plano que reduza) | 2,7 / 4,8 / 5,9 | 2,01 s |
 
-- No cardápio, o Conservador mediano troca 1 refeição, o Equilibrado 2 e o Intenso 3.
+- No cardápio, o Conservador mediano troca 1 refeição, o Equilibrado 2 e o Intenso 4. Nenhum dos 183 planos rotulados nos dois modos prevê D9 abaixo de 90 mg/dL.
 - No modo quantidades, a faixa de 80% da redução tem largura mediana de 5,8 mg/dL, e o intervalo de previsão de 80% da glicose de cada cenário tem 34,0. A diferença vem do pareamento: manter e plano vêm do mesmo membro do bootstrap. A faixa da redução não inclui o erro do modelo comum aos dois cenários nem mede o efeito real.
 
 ### Exemplo: CGMacros-018
