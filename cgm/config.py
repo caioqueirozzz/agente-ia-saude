@@ -1,11 +1,12 @@
 """Constantes do projeto. Valores herdados do notebook 00 (Fases 1–4)."""
+import os
 from math import ceil
 from pathlib import Path
 
 import numpy as np
 
 RAIZ = Path(__file__).resolve().parent.parent
-PASTA_CSV = RAIZ / "cgmacros" / "CGMacros"
+PASTA_CSV = Path(os.environ.get("CGMACROS_CSV_DIR", RAIZ / "cgmacros" / "CGMacros")).expanduser()
 PASTA_PROCESSADOS = RAIZ / "data" / "processed"
 PASTA_MODELOS = RAIZ / "models"
 PASTA_ENTRADAS = RAIZ / "data" / "entradas"
@@ -75,7 +76,7 @@ TORNEIO = 5
 TAXA_MUTACAO = 0.20
 ESCALA_MUTACAO = 0.10
 
-# NSGA-II (Fase 3): objetivos = glicose prevista (saturada) e esforço, nos dois modos. A incerteza da
+# NSGA-II (Fase 3): objetivos = glicose prevista e esforço, nos dois modos. A incerteza da
 # redução (desvio-padrão entre membros do bootstrap) foi o 3º objetivo; saiu porque acompanha o esforço
 # (correlação na frente em resultados/fase3_correlacao_incerteza.csv) e porque uma fronteira 2D é mais
 # fácil de explicar. Continua na saída como faixa de 80% da redução de cada plano. Comparação 2 × 3 objetivos:
@@ -87,7 +88,7 @@ NOME_INTERVALO = "intervalo de previsão de 80%"
 NOME_FAIXA_REDUCAO = "faixa de 80% da redução (incerteza do ajuste do modelo, bootstrap pareado)"
 AVISO_FAIXA_REDUCAO = ("A faixa da redução não inclui o erro do modelo comum aos dois cenários nem mede o "
                        "efeito real.")
-PISO_GLICOSE = 90.0       # hipótese acadêmica: abaixo disso o custo satura (não premiamos hipoglicemia)
+PISO_GLICOSE = 90.0       # hipótese acadêmica: planos com previsão menor são inviáveis
 POPULACAO_NSGA = 60
 GERACOES_NSGA = 100
 TAXA_MUTACAO_NSGA = 0.20

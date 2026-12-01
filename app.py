@@ -175,7 +175,7 @@ with abas[1]:
     preferencias = {"travar": travar, "mudanca_maxima": mudanca, "desvio_energia": energia,
                     "liberar_limite_gene": liberar}
     st.caption("Medidas com menos de 3 dias válidos em D1–D6 ficam fixas no padrão. "
-               f"Abaixo de {C.PISO_GLICOSE:.0f} mg/dL de glicose prevista o sistema não busca reduzir mais.")
+               f"Planos com glicose de D9 prevista abaixo de {C.PISO_GLICOSE:.0f} mg/dL são excluídos.")
 
 chave_entrada = (nome_pessoa, escolha_modelo, modo, tuple(travar), mudanca, energia, liberar, int(semente))
 
@@ -405,7 +405,7 @@ with abas[5]:
                 alertas.append("Combinação de mudanças pouco plausível (Mahalanobis acima do limite) em "
                                + ", ".join(f"D{d}" for d, v in zip(C.FUTURO, dist) if v > ctx.limite_plaus) + ".")
         if ctx.glicose_manter - r.reducao_prevista < C.PISO_GLICOSE:
-            alertas.append(f"Previsão abaixo do piso de {C.PISO_GLICOSE:.0f} mg/dL: o otimizador não premiaria isso.")
+            alertas.append(f"Previsão abaixo do piso de {C.PISO_GLICOSE:.0f} mg/dL: esse cenário não seria recomendado.")
         for a in alertas:
             st.warning(a)
         if not alertas:

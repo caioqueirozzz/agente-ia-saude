@@ -94,7 +94,7 @@ Há ainda um quarto AG, de objetivo único, só para medir o gap até o `linprog
 
 Figura: `figuras/ag_pareto_exemplo.png`.
 
-- **Dois objetivos:** a glicose de D9 prevista (saturada no piso de 90 mg/dL) e o esforço.
+- **Dois objetivos:** a glicose de D9 prevista e o esforço. Planos com previsão abaixo de 90 mg/dL são inviáveis.
   - A incerteza era o 3º objetivo. Saiu porque acompanha o esforço (correlação de 0,95 no modo quantidades) e porque uma fronteira 2D se explica melhor.
   - Ela continua em cada plano como faixa de 80% da redução. A faixa da redução não inclui o erro do modelo comum aos dois cenários nem mede o efeito real.
 - **Restrições:**

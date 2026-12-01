@@ -13,7 +13,7 @@ Números de `resultados/`. Se a pergunta for sobre outro número, abra o CSV ind
 - Assim a soma das contribuições é exatamente a redução prevista, e há teste para isso (`tests/test_fase4.py`). No modelo linear, o resultado coincide com mudar uma medida por vez.
 
 **Por que piso de 90 mg/dL?**
-- É uma hipótese acadêmica, não um alvo clínico: abaixo de 90, o custo satura e o otimizador não ganha nada reduzindo mais. Assim ele não premia hipoglicemia.
+- É uma restrição acadêmica, não um alvo clínico: o otimizador descarta planos cuja glicose de D9 prevista fica abaixo de 90 mg/dL. Isso não garante que a glicose real respeite o piso.
 - 12 das 44 pessoas já têm previsão abaixo do piso e recebem "nenhuma mudança sugerida".
 
 **Por que a faixa de 80% da redução é pareada? E qual a diferença para o intervalo de previsão?**

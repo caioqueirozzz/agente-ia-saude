@@ -31,7 +31,11 @@ Os dados brutos não estão no Git. Baixe o CGMacros do PhysioNet e extraia os C
 .venv/bin/python scripts/capturar_app.py              # prints das abas em figuras/app_*.png (usa o Chrome do sistema)
 ```
 
-O [notebook](Notebooks/00_projeto_completo.ipynb) importa `cgm/` e lê `resultados/`. Com `RECALCULAR = False`, roda num kernel limpo em segundos; com `True`, roda antes os scripts acima.
+Em um clone limpo, instale `requirements-dev.txt` e aponte `PASTA_CSV` na primeira célula do [notebook](Notebooks/00_projeto_completo.ipynb) para os CSVs extraídos, se não estiverem no caminho padrão. Também é possível definir `CGMACROS_CSV_DIR` antes de iniciar o kernel. O notebook usa `cgm/` e os resultados que já vêm no repositório e gera automaticamente os modelos locais e os artefatos necessários que faltarem. Use `RECALCULAR = True` para refazer todos os experimentos.
+
+```sh
+.venv/bin/jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=1200 Notebooks/00_projeto_completo.ipynb
+```
 
 Para usar o agente direto no Python:
 
@@ -59,7 +63,7 @@ print(rec.resumo())
    - Comparamos persistência, Ridge, linear com sinais, MLPs e ensemble em LOO. Onde há escolha, usamos LOO aninhado.
    - O modelo de produção é linear com sinais, com 100 membros de bootstrap, e usa só carboidratos de D7–D9 (ver Resultados).
 4. **Otimizador** (`cgm/ag.py`, `cgm/nsga2.py`, `cgm/recomendador.py`)
-   - O NSGA-II foi escrito à mão com NumPy e minimiza a glicose de D9 prevista (saturada em 90 mg/dL) e o esforço.
+   - O NSGA-II foi escrito à mão com NumPy e minimiza a glicose de D9 prevista e o esforço. Planos com previsão abaixo de 90 mg/dL são inviáveis nos dois modos.
    - Restrições: ±30% por medida e por dia, faixa P5–P95 do treino, energia diária a ±10% e plausibilidade por distância de Mahalanobis.
    - Os três planos saem da frente de Pareto:
      - Intenso: a maior redução;
@@ -163,7 +167,7 @@ O cardápio completo e as explicações estão em [`resultados/exemplo_cardapio.
 
 - **Persistência como referência.** Qualquer modelo precisa ser comparado com "D9 = média de D1–D6". Mostramos isso mesmo com o resultado contra nós.
 - **Linear com sinais no otimizador.** O sinal forçado impede o AG de explorar efeitos implausíveis do tipo "comer mais carboidrato baixa a glicose". O ensemble de MLPs fica no app como modelo alternativo, com o MAE dele visível.
-- **Piso de 90 mg/dL.** É uma hipótese acadêmica: abaixo disso o custo satura, para não premiar hipoglicemia. Quem já está abaixo recebe "glicose prevista já abaixo do piso de 90 mg/dL: nenhuma mudança sugerida".
+- **Piso de 90 mg/dL.** É uma restrição acadêmica sobre a previsão pontual de D9, não uma garantia clínica. Se manter já está no piso ou abaixo, o agente não sugere mudança. Se não encontra alternativa viável com redução, também não propõe um plano.
 - **Dois nomes, duas faixas.**
   - A glicose de cada cenário tem um **intervalo de previsão de 80%**: resíduos do LOO externo mais a dispersão entre membros.
   - A redução tem uma **faixa de 80% da redução (incerteza do ajuste do modelo, bootstrap pareado)**: para cada membro do bootstrap, manter − plano. O erro comum aos dois cenários cancela.

@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+import pytest
 
 from cgm import config as C
 from cgm import nsga2
@@ -25,13 +26,33 @@ def test_hipervolume_e_joelho():
     assert nsga2.joelho(F2) == 1
 
 
-def test_tres_planos_ordenados_e_glicose_saturada(modelo_sintetico):
+def test_tres_planos_ordenados(modelo_sintetico):
     rec = recomendar(gerar_serie(n_dias=6, semente=21), modelo=modelo_sintetico, geracoes=30)
     assert rec.status == "plano" and list(rec.planos) == ["Conservador", "Equilibrado", "Intenso"]
     r, e = rec.reducoes["reducao_prevista"], rec.reducoes["esforco"]
     assert r.is_monotonic_increasing and e.is_monotonic_increasing
     assert (rec.reducoes["faixa_inf_80"] <= rec.reducoes["faixa_sup_80"]).all()
     assert len(rec.historico) == 31
+
+
+@pytest.mark.parametrize("modo", ["quantidades", "cardapio"])
+def test_planos_respeitam_piso_com_habito_acima(modelo_sintetico, monkeypatch, modo):
+    serie = gerar_serie(n_dias=6, semente=22)
+    rec = recomendar(serie, modelo=modelo_sintetico, modo=modo, geracoes=40)
+    assert rec.status == "plano"
+    previsao = modelo_sintetico.prever_membros
+    deslocamento = C.PISO_GLICOSE - rec.contexto.glicose_manter + rec.reducoes.loc["Intenso", "reducao_prevista"] / 2
+
+    def com_deslocamento(h, x):
+        principal, membros = previsao(h, x)
+        return principal + deslocamento, membros + deslocamento
+
+    monkeypatch.setattr(modelo_sintetico, "prever_membros", com_deslocamento)
+    com_piso = recomendar(serie, modelo=modelo_sintetico, modo=modo, geracoes=40)
+    assert com_piso.contexto.glicose_manter > C.PISO_GLICOSE
+    assert com_piso.status == "plano"
+    assert (com_piso.previsoes["glicose_d9_prevista"] >= C.PISO_GLICOSE).all()
+    assert (com_piso.fronteira["glicose_d9_prevista"] >= C.PISO_GLICOSE).all()
 
 
 def test_cardapio_usa_refeicoes_reais_respeita_restricoes(modelo_sintetico):
