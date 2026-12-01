@@ -8,6 +8,8 @@ Usamos o [CGMacros v1.0.0](https://doi.org/10.13026/3z8q-x658) (PhysioNet). As r
 
 ## Como rodar
 
+**Entrega ao professor:** envie apenas [`Notebooks/projeto_completo_final.ipynb`](Notebooks/projeto_completo_final.ipynb). Ele inclui o código das cinco fases e as saídas da execução. Para reexecutá-lo fora do repositório, use as dependências indicadas no próprio notebook e ajuste `PASTA_CSV` para a pasta extraída do CGMacros v1.0.0 (com `bio.csv` e as subpastas dos participantes). Não são necessários `cgm/`, scripts, modelos ou resultados prontos. A neuroevolução roda por padrão; para omitir essa etapa demorada, use `RODAR_NEUROEVOLUCAO = False`.
+
 É preciso **Python ≥ 3.11**, porque o pandas 3 exige essa versão. O arquivo `.python-version` fixa a 3.11, e testamos com a 3.11.2.
 
 Para reproduzir os MAEs da neuroevolução, use **Python 3.11.2** e as versões exatas de `requirements.txt`. A reprodução com os CSVs oficiais usou NumPy 2.4.6, pandas 3.1.2, SciPy 1.17.1 e scikit-learn 1.9.1, com `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1` no comando de neuroevolução. Versões diferentes podem selecionar arquiteturas diferentes.
